@@ -68,6 +68,11 @@ var config_default = {
       enabled: true,
       interval_seconds: 1800
     },
+    fedrate: {
+      enabled: true,
+      interval_seconds: 21600,
+      history_days: 400
+    },
     tgju: {
       enabled: true,
       interval_seconds: 600,
@@ -502,8 +507,575 @@ var config_default = {
       bbg: "S32 AU Equity",
       bbg_mode: "sub",
       verified: false
+    },
+    {
+      id: "YANGSHAN_PREM",
+      unit: "USD/t",
+      freq: "w",
+      jump: 40
+    },
+    {
+      id: "CN_POWER",
+      unit: "CNY/kWh",
+      freq: "m",
+      jump: 25
+    },
+    {
+      id: "CAUSTIC_SODA",
+      unit: "CNY/t",
+      freq: "w",
+      jump: 20
+    },
+    {
+      id: "CN_AL_SOCIAL",
+      unit: "kt",
+      freq: "w",
+      jump: 25
+    },
+    {
+      id: "CN_AO_CAP",
+      unit: "Mt/y",
+      freq: "m",
+      jump: 10
+    },
+    {
+      id: "CN_AO_RUN",
+      unit: "Mt/y",
+      freq: "m",
+      jump: 10
+    },
+    {
+      id: "CN_AL_RUN",
+      unit: "Mt/y",
+      freq: "m",
+      jump: 10
+    },
+    {
+      id: "USDCNY_FIX",
+      unit: "CNY",
+      freq: "d",
+      jump: 3
+    },
+    {
+      id: "LME_IV_3M",
+      unit: "%",
+      freq: "d",
+      jump: 40
+    },
+    {
+      id: "AO_FOB_CN",
+      unit: "USD/t",
+      freq: "d",
+      jump: 10
+    },
+    {
+      id: "COTR_MM_NET",
+      unit: "lots",
+      freq: "w",
+      jump: 200
     }
-  ]
+  ],
+  analysis: {
+    enabled: true,
+    recompute_seconds: 60,
+    windows: {
+      z_short: 60,
+      z_long: 250,
+      pct_days: 250,
+      vol: 20,
+      corr: 90,
+      attribution: 120,
+      granger_maxlag: 5,
+      min_obs: 60,
+      break_short: 20,
+      break_long: 120,
+      break_vol_ratio: 2
+    },
+    quality_weights: {
+      LIVE: 1,
+      EOD: 1,
+      LAST: 1,
+      MAN: 0.8,
+      DLY: 0.7,
+      SNAP: 0.4,
+      STALE: 0.3,
+      MIS: 0.2,
+      SIM: 0,
+      NA: 0,
+      DIV_FACTOR: 0.7
+    },
+    freshness_days: {
+      rt: 35e-4,
+      d: 4,
+      w: 10,
+      m: 40,
+      q: 100
+    },
+    div_tolerance_pct: {
+      rt: 0.6,
+      d: 1.5
+    },
+    derived_tolerance_days: {
+      default: 1
+    },
+    publication_lag_days: {},
+    params: {
+      cn_vat: {
+        v: 0.13,
+        unit: "frac",
+        verified_at: null,
+        note: "VAT \u0686\u06CC\u0646 \u2014 \u0641\u0642\u0637 \u0628\u0631\u0627\u06CC \u062A\u0628\u062F\u06CC\u0644 \u0642\u06CC\u0645\u062A\u200C\u0647\u0627\u06CC \u06CC\u0648\u0627\u0646\u06CC (\u062C\u0627\u0646\u0634\u06CC\u0646 SHFE_AO\u060C \u0622\u0631\u0628\u06CC\u062A\u0631\u0627\u0698)\u061B \u0631\u0648\u06CC FOB \u062F\u0644\u0627\u0631\u06CC \u0627\u0639\u0645\u0627\u0644 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F \u2014 [\u062F\u0627\u0646\u0634 \u0628\u06CC\u0631\u0648\u0646\u06CC \u2014 \u0646\u06CC\u0627\u0632 \u0628\u0647 \u062A\u0623\u06CC\u06CC\u062F]"
+      },
+      cn_tariff_al_import: {
+        v: null,
+        unit: "frac",
+        verified_at: null,
+        note: "\u062A\u0639\u0631\u0641\u0647\u0654 \u0648\u0627\u0631\u062F\u0627\u062A \u0634\u0645\u0634 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 \u0686\u06CC\u0646 (\u0627\u062E\u062A\u06CC\u0627\u0631\u06CC\u061B \u062A\u0639\u0631\u06CC\u0641\u200C\u0646\u0634\u062F\u0647 = \u06F0 \u0648 \u0646\u062A\u06CC\u062C\u0647 \u062C\u0632\u0626\u06CC)"
+      },
+      cn_tariff_ao_import: {
+        v: null,
+        unit: "frac",
+        verified_at: null,
+        note: "\u062A\u0639\u0631\u0641\u0647\u0654 \u0648\u0627\u0631\u062F\u0627\u062A \u0622\u0644\u0648\u0645\u06CC\u0646\u0627"
+      },
+      cn_port_cost_al_cny_t: {
+        v: null,
+        unit: "CNY/t",
+        verified_at: null,
+        note: "\u0647\u0632\u06CC\u0646\u0647\u0654 \u0628\u0646\u062F\u0631/\u062A\u0631\u062E\u06CC\u0635 \u0634\u0645\u0634"
+      },
+      cn_port_cost_ao_cny_t: {
+        v: null,
+        unit: "CNY/t",
+        verified_at: null,
+        note: "\u0647\u0632\u06CC\u0646\u0647\u0654 \u0628\u0646\u062F\u0631/\u062A\u0631\u062E\u06CC\u0635 \u0622\u0644\u0648\u0645\u06CC\u0646\u0627"
+      },
+      al_import_freight_usd_t: {
+        v: null,
+        unit: "USD/t",
+        verified_at: null,
+        note: "\u062D\u0645\u0644 \u0634\u0645\u0634 \u0628\u0647 \u0686\u06CC\u0646 (\u062F\u0631 \u0645\u062D\u0627\u0633\u0628\u0647\u0654 \u0622\u0631\u0628\u06CC\u062A\u0631\u0627\u0698)"
+      },
+      carry_days: {
+        v: 91,
+        unit: "day",
+        verified_at: null,
+        note: "\u0642\u0631\u0627\u0631\u062F\u0627\u062F 3M \u2248 \u06F9\u06F1 \u0631\u0648\u0632 \u062A\u0642\u0648\u06CC\u0645\u06CC (\u0642\u0631\u0627\u0631\u062F\u0627\u062F \u0628\u0627\u0632\u0627\u0631)"
+      },
+      lme_storage_usd_t_day: {
+        v: null,
+        unit: "USD/t/d",
+        verified_at: null,
+        note: "\u0627\u062C\u0627\u0631\u0647\u0654 \u0627\u0646\u0628\u0627\u0631 LME (\u0627\u062E\u062A\u06CC\u0627\u0631\u06CC)"
+      },
+      smelt_ao_t_per_t: {
+        v: 1.92,
+        unit: "t/t",
+        verified_at: null,
+        note: "\u03B1: \u062A\u0646 \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 \u0628\u0647 \u0627\u0632\u0627\u06CC \u0647\u0631 \u062A\u0646 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645"
+      },
+      smelt_kwh_per_t: {
+        v: 13500,
+        unit: "kWh/t",
+        verified_at: null,
+        note: "\u03B2: \u0645\u0635\u0631\u0641 \u0628\u0631\u0642 \u0648\u06CC\u0698\u0647"
+      },
+      smelt_anode_t_per_t: {
+        v: 0.45,
+        unit: "t/t",
+        verified_at: null,
+        note: "\u03B3: \u0645\u0635\u0631\u0641 \u0622\u0646\u062F \u062E\u0627\u0644\u0635"
+      },
+      smelt_other_cny_t: {
+        v: null,
+        unit: "CNY/t",
+        verified_at: null,
+        note: "\u0633\u0627\u06CC\u0631 \u0647\u0632\u06CC\u0646\u0647\u200C\u0647\u0627\u06CC \u0646\u0642\u062F\u06CC \u0630\u0648\u0628 (\u06A9\u0627\u0631\u060C \u0646\u06AF\u0647\u062F\u0627\u0631\u06CC\u060C \u0641\u0644\u0648\u0631\u0627\u06CC\u062F\u2026)"
+      },
+      cn_power_cny_kwh: {
+        v: null,
+        unit: "CNY/kWh",
+        verified_at: null,
+        note: "\u062F\u0631 \u0635\u0648\u0631\u062A \u0646\u0628\u0648\u062F \u0633\u0631\u06CC CN_POWER"
+      },
+      refine_baux_t_per_t: {
+        v: 2.75,
+        unit: "t/t",
+        verified_at: null,
+        note: "\u03B4: \u0628\u0648\u06A9\u0633\u06CC\u062A \u0628\u0647 \u0627\u0632\u0627\u06CC \u0647\u0631 \u062A\u0646 \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 (\u0628\u0627\u0632\u0647\u0654 \u06F2\u066B\u06F5\u2013\u06F3)"
+      },
+      refine_caustic_t_per_t: {
+        v: null,
+        unit: "t/t",
+        verified_at: null,
+        note: "\u0645\u0635\u0631\u0641 \u0633\u0648\u062F \u0633\u0648\u0632\u0622\u0648\u0631 (\u067E\u0627\u06CC\u0647\u0654 \u06F1\u06F0\u06F0\u066A)"
+      },
+      refine_energy_cny_t: {
+        v: null,
+        unit: "CNY/t",
+        verified_at: null,
+        note: "\u0627\u0646\u0631\u0698\u06CC \u067E\u0627\u0644\u0627\u06CC\u0634"
+      },
+      refine_other_cny_t: {
+        v: null,
+        unit: "CNY/t",
+        verified_at: null
+      },
+      cn_smelter_cap_mt: {
+        v: 45,
+        unit: "Mt/y",
+        verified_at: null,
+        note: "\u0633\u0642\u0641 \u0638\u0631\u0641\u06CC\u062A \u0630\u0648\u0628 \u0686\u06CC\u0646 \u2014 [\u062F\u0627\u0646\u0634 \u0628\u06CC\u0631\u0648\u0646\u06CC \u2014 \u0646\u06CC\u0627\u0632 \u0628\u0647 \u062A\u0623\u06CC\u06CC\u062F]"
+      }
+    },
+    trader: {
+      sell_ref: "LME_CASH",
+      sell_qp: "M+1_avg",
+      buy_fob: {
+        mode: "series",
+        fixed_usd_t: null,
+        formula: {
+          ref: null,
+          mult: null,
+          add_usd_t: null
+        }
+      },
+      buy_ref: "AO_FOB_CN",
+      buy_ref_fallback: "SHFE_AO",
+      buy_qp: "M_avg",
+      tolling_fee_usd_t: null,
+      logistics_usd_t_al: null,
+      alumina_freight_usd_t: null,
+      finance_rate: {
+        mode: "floating",
+        fixed_pct: null
+      },
+      finance_days: null,
+      finance_spread_pct: null,
+      hedge_cost_usd_t: null,
+      volume_t: null
+    },
+    horizons: [
+      {
+        h: 5,
+        label: "\u06F1 \u0647\u0641\u062A\u0647"
+      },
+      {
+        h: 21,
+        label: "\u06F1 \u0645\u0627\u0647"
+      },
+      {
+        h: 63,
+        label: "\u06F3 \u0645\u0627\u0647"
+      },
+      {
+        h: 126,
+        label: "\u06F6 \u0645\u0627\u0647"
+      },
+      {
+        h: 252,
+        label: "\u06F1\u06F2 \u0645\u0627\u0647"
+      }
+    ],
+    forecast_targets: [
+      "LME_CASH",
+      "LME_3M",
+      "SHFE_AL",
+      "SHFE_AO",
+      "USDCNY",
+      "X_C3"
+    ],
+    fundamental_drivers: {
+      LME_CASH: "LME_STOCK",
+      LME_3M: "LME_STOCK",
+      SHFE_AO: "AO_WARRANT",
+      SHFE_AL: "SHFE_STOCK"
+    },
+    monte_carlo: {
+      paths: 4e3,
+      seed: 20261214
+    },
+    ensemble_prior: {
+      curve: 0.3,
+      stat: 0.5,
+      fundamental: 0.2
+    },
+    confidence_weights: {
+      quality: 0.35,
+      agreement: 0.2,
+      regime: 0.2,
+      skill: 0.25
+    },
+    confidence_cuts: {
+      high: 0.7,
+      medium: 0.45
+    },
+    backtest: {
+      min_train: 120,
+      step: 5,
+      horizons: [
+        5,
+        21,
+        63
+      ],
+      max_origins: 80
+    },
+    scenario_sigma_bands: {
+      inner: 1,
+      outer: 2
+    },
+    attribution_factors: {
+      LME_3M: [
+        "DXY",
+        "BRENT",
+        "SHFE_AL",
+        "EQ_AA"
+      ],
+      SHFE_AO: [
+        "SHFE_AL",
+        "AO_WARRANT",
+        "USDCNY"
+      ],
+      X_C3: [
+        "LME_STOCK",
+        "LME_3M"
+      ]
+    },
+    alerts: {
+      enabled: true,
+      cooldown_minutes: 120
+    },
+    worker: {
+      monte_carlo_paths: 1500,
+      backtest_max_origins: 30,
+      forecast_targets: [
+        "LME_CASH",
+        "LME_3M",
+        "SHFE_AO"
+      ]
+    },
+    causal_prior: [
+      {
+        from: "GUINEA_SHIP",
+        to: "BAUX_CIF",
+        sign: "-",
+        lag_days: 10,
+        mechanism: "\u0627\u0641\u062A \u062D\u0645\u0644 \u06AF\u06CC\u0646\u0647 \u2192 \u062A\u0646\u06AF\u06CC \u0628\u0648\u06A9\u0633\u06CC\u062A \u062F\u0631\u06CC\u0627\u06CC\u06CC"
+      },
+      {
+        from: "BAUX_CIF",
+        to: "SMM_AO",
+        sign: "+",
+        lag_days: 10,
+        mechanism: "\u0647\u0632\u06CC\u0646\u0647\u0654 \u0628\u0648\u06A9\u0633\u06CC\u062A \u2192 \u0647\u0632\u06CC\u0646\u0647\u0654 \u067E\u0627\u0644\u0627\u06CC\u0634 \u2192 \u0642\u06CC\u0645\u062A \u0622\u0644\u0648\u0645\u06CC\u0646\u0627"
+      },
+      {
+        from: "SHFE_AO",
+        to: "SHFE_AL",
+        sign: "+",
+        lag_days: 5,
+        mechanism: "\u0622\u0644\u0648\u0645\u06CC\u0646\u0627 \u2248 \u06CC\u06A9\u200C\u0633\u0648\u0645 \u0647\u0632\u06CC\u0646\u0647\u0654 \u0630\u0648\u0628 \u2192 \u062D\u0627\u0634\u06CC\u0647\u0654 \u0630\u0648\u0628 \u2192 \u0639\u0631\u0636\u0647"
+      },
+      {
+        from: "SHFE_AL",
+        to: "LME_3M",
+        sign: "+",
+        lag_days: 1,
+        mechanism: "\u062C\u0644\u0633\u0647\u0654 \u0622\u0633\u06CC\u0627 \u067E\u06CC\u0634 \u0627\u0632 \u0644\u0646\u062F\u0646 \u0628\u0633\u062A\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F"
+      },
+      {
+        from: "DXY",
+        to: "LME_3M",
+        sign: "-",
+        lag_days: 1,
+        mechanism: "\u062F\u0644\u0627\u0631 \u0642\u0648\u06CC \u2192 \u06A9\u0627\u0644\u0627\u0647\u0627\u06CC \u062F\u0644\u0627\u0631\u06CC \u0627\u0631\u0632\u0627\u0646\u200C\u062A\u0631 \u0628\u0631\u0627\u06CC \u062E\u0631\u06CC\u062F\u0627\u0631 \u063A\u06CC\u0631\u0622\u0645\u0631\u06CC\u06A9\u0627\u06CC\u06CC"
+      },
+      {
+        from: "USDCNY",
+        to: "X_SHFE_LME",
+        sign: "?",
+        lag_days: 1,
+        mechanism: "\u06CC\u0648\u0627\u0646 \u0636\u0639\u06CC\u0641 \u2192 SHFE/LME \u0648 \u067E\u0646\u062C\u0631\u0647\u0654 \u0622\u0631\u0628\u06CC\u062A\u0631\u0627\u0698"
+      },
+      {
+        from: "USDCNY",
+        to: "X_IMP_ARB_UB",
+        sign: "-",
+        lag_days: 1,
+        mechanism: "\u06CC\u0648\u0627\u0646 \u0636\u0639\u06CC\u0641 \u2192 \u0648\u0627\u0631\u062F\u0627\u062A \u06AF\u0631\u0627\u0646\u200C\u062A\u0631"
+      },
+      {
+        from: "BRENT",
+        to: "LME_3M",
+        sign: "+",
+        lag_days: 2,
+        mechanism: "\u0627\u0646\u0631\u0698\u06CC \u2192 \u0647\u0632\u06CC\u0646\u0647\u0654 \u0630\u0648\u0628\u200C\u06AF\u0631\u0627\u0646 \u063A\u06CC\u0631\u0686\u06CC\u0646\u06CC \u2192 \u06A9\u0641 \u0642\u06CC\u0645\u062A"
+      },
+      {
+        from: "EUA",
+        to: "LME_3M",
+        sign: "+",
+        lag_days: 2,
+        mechanism: "\u06A9\u0631\u0628\u0646 \u0627\u0631\u0648\u067E\u0627 \u2192 \u0647\u0632\u06CC\u0646\u0647\u0654 \u0630\u0648\u0628 \u0627\u0631\u0648\u067E\u0627"
+      },
+      {
+        from: "LME_STOCK",
+        to: "X_C3",
+        sign: "-",
+        lag_days: 3,
+        mechanism: "\u0627\u0641\u062A \u0645\u0648\u062C\u0648\u062F\u06CC \u2192 \u062A\u0646\u06AF\u06CC \u0646\u0632\u062F\u06CC\u06A9 \u2192 \u0628\u06A9\u200C\u0648\u0627\u0631\u0650\u06CC\u0634\u0646"
+      },
+      {
+        from: "X_CWR",
+        to: "X_C3",
+        sign: "+",
+        lag_days: 3,
+        mechanism: "\u0627\u0628\u0637\u0627\u0644 \u0648\u0627\u0631\u0627\u0646\u062A \u2192 \u062E\u0631\u0648\u062C \u0628\u0627\u0631 \u2192 \u062A\u0646\u06AF\u06CC Cash"
+      },
+      {
+        from: "AO_WARRANT",
+        to: "X_AO_BASIS",
+        sign: "-",
+        lag_days: 3,
+        mechanism: "\u0627\u0641\u062A \u0648\u0627\u0631\u0627\u0646\u062A \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 \u2192 \u062A\u0646\u06AF\u06CC \u0641\u06CC\u0632\u06CC\u06A9\u06CC \u2192 \u0645\u0628\u0646\u0627\u06CC \u0645\u062B\u0628\u062A"
+      },
+      {
+        from: "AO_WARRANT",
+        to: "SHFE_AO",
+        sign: "-",
+        lag_days: 3,
+        mechanism: "\u0645\u0648\u062C\u0648\u062F\u06CC \u0642\u0627\u0628\u0644\u200C\u062A\u062D\u0648\u06CC\u0644 \u06A9\u0645\u062A\u0631 \u2192 \u0641\u0634\u0627\u0631 \u0635\u0639\u0648\u062F\u06CC \u0628\u0631 \u0622\u062A\u06CC"
+      },
+      {
+        from: "LME_3M",
+        to: "EQ_AA",
+        sign: "+",
+        lag_days: 1,
+        mechanism: "\u0642\u06CC\u0645\u062A \u0641\u0644\u0632 \u2192 \u062F\u0631\u0622\u0645\u062F \u062A\u0648\u0644\u06CC\u062F\u06A9\u0646\u0646\u062F\u0647"
+      },
+      {
+        from: "EQ_AA",
+        to: "LME_3M",
+        sign: "+",
+        lag_days: 2,
+        mechanism: "\u0622\u0632\u0645\u0648\u0646 \u067E\u06CC\u0634\u200C\u0646\u06AF\u0631\u06CC \u0633\u0647\u0627\u0645 \u0646\u0633\u0628\u062A \u0628\u0647 \u06A9\u0627\u0644\u0627"
+      },
+      {
+        from: "EQ_CHALCO",
+        to: "SHFE_AO",
+        sign: "+",
+        lag_days: 2,
+        mechanism: "\u0633\u0647\u0627\u0645 Chalco \u067E\u06CC\u0634\u200C\u0646\u06AF\u0631 \u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u061F"
+      },
+      {
+        from: "EQ_HONGQ",
+        to: "SHFE_AL",
+        sign: "+",
+        lag_days: 2,
+        mechanism: "\u0633\u0647\u0627\u0645 Hongqiao \u067E\u06CC\u0634\u200C\u0646\u06AF\u0631 \u062D\u0627\u0634\u06CC\u0647\u0654 \u0630\u0648\u0628\u061F"
+      },
+      {
+        from: "LME_CASH",
+        to: "X_C3",
+        sign: "+",
+        kind: "identity",
+        mechanism: "\u062A\u0639\u0631\u06CC\u0641\u06CC"
+      }
+    ],
+    news_taxonomy: [
+      {
+        id: "lme_structure",
+        label: "\u0633\u0627\u062E\u062A\u0627\u0631 \u0628\u0627\u0632\u0627\u0631 LME/\u0627\u0633\u06A9\u0648\u0626\u06CC\u0632",
+        re: "squeez|backwardation|intervention|lending|warrant|LME stock|inventor|warehouse|spread cap|\u0628\u06A9\u200C\u0648\u0627\u0631\u062F\u06CC\u0634\u0646|\u0627\u0646\u0628\u0627\u0631",
+        nodes: [
+          "X_C3",
+          "LME_CASH",
+          "LME_STOCK",
+          "X_CWR"
+        ]
+      },
+      {
+        id: "bauxite",
+        label: "\u0639\u0631\u0636\u0647\u0654 \u0628\u0648\u06A9\u0633\u06CC\u062A/\u06AF\u06CC\u0646\u0647",
+        re: "bauxite|guinea|\u0628\u0648\u06A9\u0633\u06CC\u062A|\u06AF\u06CC\u0646\u0647",
+        nodes: [
+          "BAUX_CIF",
+          "GUINEA_SHIP",
+          "SHFE_AO"
+        ]
+      },
+      {
+        id: "cn_policy",
+        label: "\u0633\u06CC\u0627\u0633\u062A \u0686\u06CC\u0646",
+        re: "capacity cap|ceiling|energy (curb|control)|safety inspection|NDRC|MIIT|China (policy|government)|export (tax|rebate)|\u0633\u0642\u0641 \u0638\u0631\u0641\u06CC\u062A",
+        nodes: [
+          "SHFE_AL",
+          "SHFE_AO",
+          "X_IMP_ARB_UB"
+        ]
+      },
+      {
+        id: "capacity",
+        label: "\u0638\u0631\u0641\u06CC\u062A \u062C\u062F\u06CC\u062F/\u062A\u0639\u0637\u06CC\u0644\u06CC \u067E\u0627\u0644\u0627\u06CC\u0634 \u0648 \u0630\u0648\u0628",
+        re: "refinery|smelter|restart|curtail|shut|new (line|capacity)|commission|Tsingshan|Huafon|Indonesia|brand",
+        nodes: [
+          "SHFE_AO",
+          "SHFE_AL",
+          "LME_3M"
+        ]
+      },
+      {
+        id: "sanctions",
+        label: "\u062A\u062D\u0631\u06CC\u0645 \u0648 \u062A\u0639\u0631\u0641\u0647",
+        re: "sanction|tariff|232|CBAM|Rusal|Russian metal|duty|\u062A\u062D\u0631\u06CC\u0645|\u062A\u0639\u0631\u0641\u0647",
+        nodes: [
+          "LME_3M",
+          "MWP",
+          "ROT_DUP",
+          "EQ_RUSAL"
+        ]
+      },
+      {
+        id: "macro",
+        label: "\u062A\u0642\u0627\u0636\u0627 \u0648 \u06A9\u0644\u0627\u0646",
+        re: "\\bFed\\b|rate (hike|cut)|dollar|demand|PMI|GDP|stimulus|inflation|hawkish|dovish",
+        nodes: [
+          "DXY",
+          "LME_3M",
+          "UST10"
+        ]
+      },
+      {
+        id: "logistics",
+        label: "\u0644\u062C\u0633\u062A\u06CC\u06A9 \u0648 \u062D\u0645\u0644",
+        re: "freight|shipping|vessel|Baltic|\\bports?\\b|Red Sea|Hormuz|\u06A9\u0631\u0627\u06CC\u0647|\u062D\u0645\u0644",
+        nodes: [
+          "BDI",
+          "AUS_FRT"
+        ]
+      },
+      {
+        id: "alumina",
+        label: "\u0628\u0627\u0632\u0627\u0631 \u0622\u0644\u0648\u0645\u06CC\u0646\u0627",
+        re: "alumina|\u0622\u0644\u0648\u0645\u06CC\u0646\u0627",
+        nodes: [
+          "SHFE_AO",
+          "AO_WARRANT",
+          "WA_FOB"
+        ]
+      },
+      {
+        id: "premiums",
+        label: "\u067E\u0631\u06CC\u0645\u06CC\u0648\u0645\u200C\u0647\u0627\u06CC \u0641\u06CC\u0632\u06CC\u06A9\u06CC",
+        re: "premium|Midwest|Rotterdam|MJP|Japan",
+        nodes: [
+          "MWP",
+          "ROT_DP",
+          "MJP"
+        ]
+      }
+    ]
+  }
 };
 
 // src/hub.ts
@@ -521,8 +1093,12 @@ var SRC_PRIORITY = {
   CNBC: 4,
   NAVASAN: 4,
   CSV: 4,
+  SINA: 3,
+  NYFED: 4,
+  FRED: 4,
   YAHOO: 5,
   HTTP: 5,
+  EXCHANGERATE_API: 5,
   MANUAL: 6,
   SIM: 8
 };
@@ -538,8 +1114,8 @@ function toEpoch(ts) {
   const s = String(ts).trim();
   if (!s) return null;
   if (/^\d+(?:\.\d+)?$/.test(s)) {
-    const n = Number(s);
-    return n > 1e12 ? n / 1e3 : n;
+    const n2 = Number(s);
+    return n2 > 1e12 ? n2 / 1e3 : n2;
   }
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
     const ms2 = Date.parse(`${s}T16:00:00Z`);
@@ -562,20 +1138,22 @@ var Store = class {
   ticks = [];
   dailyMap = /* @__PURE__ */ new Map();
   newsMap = /* @__PURE__ */ new Map();
-  tick(q) {
+  /** optional persistence hook (src/storage/sqlite.ts); called for every daily value written */
+  onDaily;
+  tick(q2) {
     this.ticks.push({
-      id: q.id,
-      src: q.src,
-      ts: q.ts_epoch,
-      v: q.v,
-      bid: q.bid,
-      ask: q.ask,
-      flags: q.flags
+      id: q2.id,
+      src: q2.src,
+      ts: q2.ts_epoch,
+      v: q2.v,
+      bid: q2.bid,
+      ask: q2.ask,
+      flags: q2.flags
     });
     if (this.ticks.length > 5e4) {
       this.ticks.splice(0, this.ticks.length - 5e4);
     }
-    this.daily(q.id, dayKey(q.ts_epoch), q.src, q.v);
+    this.daily(q2.id, dayKey(q2.ts_epoch), q2.src, q2.v);
   }
   daily(iid, date, src, v) {
     let byDate = this.dailyMap.get(iid);
@@ -589,6 +1167,7 @@ var Store = class {
       byDate.set(date, bySrc);
     }
     bySrc.set(src, v);
+    if (this.onDaily) this.onDaily(iid, date, src, v);
   }
   commit() {
   }
@@ -621,17 +1200,17 @@ var Store = class {
   idsWithHistory() {
     return Array.from(this.dailyMap.keys());
   }
-  addNews(n) {
-    const key = n.url || n.title || "";
+  addNews(n2) {
+    const key = n2.url || n2.title || "";
     if (!key || this.newsMap.has(key)) return false;
-    const tEpoch = typeof n.t_epoch === "number" ? n.t_epoch : utcnow();
+    const tEpoch = typeof n2.t_epoch === "number" ? n2.t_epoch : utcnow();
     this.newsMap.set(key, {
       t_epoch: tEpoch,
       t: iso(tEpoch),
-      title: n.title || "",
-      src: n.src || "",
-      url: n.url || "",
-      summary: n.summary || ""
+      title: n2.title || "",
+      src: n2.src || "",
+      url: n2.url || "",
+      summary: n2.summary || ""
     });
     return true;
   }
@@ -724,9 +1303,9 @@ var Hub = class {
     }
     this.store = new Store();
     this.alerts = new AlertEngine(this, cfg2.alerts || {});
-    const q = cfg2.quality || {};
-    this.maxFuture = Number(q.max_future_seconds ?? 600);
-    this.defaultJump = Number(q.default_jump_pct ?? 8);
+    const q2 = cfg2.quality || {};
+    this.maxFuture = Number(q2.max_future_seconds ?? 600);
+    this.defaultJump = Number(q2.default_jump_pct ?? 8);
   }
   note(level, msg, iid = "") {
     this.events.unshift({ t: iso(utcnow()), level, id: iid, msg });
@@ -738,17 +1317,17 @@ var Hub = class {
     else if (level === "err") console.error(`ERR  ${prefix}${msg}`);
     else console.info(`INFO ${prefix}${msg}`);
   }
-  async publish(q) {
-    const iid = typeof q.id === "string" ? q.id : String(q.id ?? "");
+  async publish(q2) {
+    const iid = typeof q2.id === "string" ? q2.id : String(q2.id ?? "");
     if (!iid || !(iid in this.instruments)) {
-      this.note("warn", "unknown instrument id", String(q.id ?? ""));
+      this.note("warn", "unknown instrument id", String(q2.id ?? ""));
       return { ok: false, reason: "unknown-id" };
     }
-    const v = typeof q.v === "number" ? q.v : typeof q.v === "string" && q.v.trim() !== "" ? Number(q.v) : NaN;
+    const v = typeof q2.v === "number" ? q2.v : typeof q2.v === "string" && q2.v.trim() !== "" ? Number(q2.v) : NaN;
     if (!Number.isFinite(v)) {
       return { ok: false, reason: "nan" };
     }
-    const t = toEpoch(q.ts);
+    const t = toEpoch(q2.ts);
     if (t === null) {
       return { ok: false, reason: "bad-ts" };
     }
@@ -756,7 +1335,7 @@ var Hub = class {
       this.note("err", "future timestamp rejected", iid);
       return { ok: false, reason: "future" };
     }
-    const src = q.src || "GATEWAY";
+    const src = q2.src || "GATEWAY";
     let per = this.latest.get(iid);
     if (!per) {
       per = /* @__PURE__ */ new Map();
@@ -768,7 +1347,7 @@ var Hub = class {
     }
     const jump = Number(this.instruments[iid].jump ?? this.defaultJump);
     const key = `${iid}|${src}`;
-    if (prev && !q.force && srcBase(src) !== "SIM") {
+    if (prev && !q2.force && srcBase(src) !== "SIM") {
       const base = Math.abs(prev.v) || 1;
       const jp = Math.abs(v - prev.v) / base * 100;
       const pend = this.pending.get(key);
@@ -786,17 +1365,17 @@ var Hub = class {
       ts: iso(t),
       ts_epoch: t,
       src,
-      flags: Array.isArray(q.flags) ? [...q.flags] : []
+      flags: Array.isArray(q2.flags) ? [...q2.flags] : []
     };
-    if (q.bid !== void 0 && q.bid !== null) item.bid = q.bid;
-    if (q.ask !== void 0 && q.ask !== null) item.ask = q.ask;
-    if (q.high !== void 0 && q.high !== null) item.high = q.high;
-    if (q.low !== void 0 && q.low !== null) item.low = q.low;
-    if (q.open !== void 0 && q.open !== null) item.open = q.open;
-    if (q.prev !== void 0 && q.prev !== null) item.prev = q.prev;
-    if (q.cad !== void 0 && q.cad !== null) item.cad = q.cad;
-    if (q.note !== void 0 && q.note !== null) item.note = q.note;
-    if (q.delayed) item.delayed = true;
+    if (q2.bid !== void 0 && q2.bid !== null) item.bid = q2.bid;
+    if (q2.ask !== void 0 && q2.ask !== null) item.ask = q2.ask;
+    if (q2.high !== void 0 && q2.high !== null) item.high = q2.high;
+    if (q2.low !== void 0 && q2.low !== null) item.low = q2.low;
+    if (q2.open !== void 0 && q2.open !== null) item.open = q2.open;
+    if (q2.prev !== void 0 && q2.prev !== null) item.prev = q2.prev;
+    if (q2.cad !== void 0 && q2.cad !== null) item.cad = q2.cad;
+    if (q2.note !== void 0 && q2.note !== null) item.note = q2.note;
+    if (q2.delayed) item.delayed = true;
     per.set(src, item);
     if (srcBase(src) !== "SIM") {
       this.store.tick(item);
@@ -827,15 +1406,15 @@ var Hub = class {
   }
   async publishNews(items) {
     const fresh = [];
-    for (const n of items) {
-      const tEpoch = toEpoch(n.t) ?? utcnow();
-      if (this.store.addNews({ ...n, t_epoch: tEpoch })) {
+    for (const n2 of items) {
+      const tEpoch = toEpoch(n2.t) ?? utcnow();
+      if (this.store.addNews({ ...n2, t_epoch: tEpoch })) {
         fresh.push({
           t: iso(tEpoch),
-          title: n.title || "",
-          src: n.src || "",
-          url: n.url || "",
-          summary: n.summary || ""
+          title: n2.title || "",
+          src: n2.src || "",
+          url: n2.url || "",
+          summary: n2.summary || ""
         });
       }
     }
@@ -873,8 +1452,8 @@ var Hub = class {
     const pruneEvery = Math.max(1, Math.floor(3600 / everySec));
     this.pumpTimer = setInterval(() => {
       if (this.outQ.size > 0) {
-        const batch = Array.from(this.outQ.values()).map((q) => {
-          const { ts_epoch: _omit, ...rest } = q;
+        const batch = Array.from(this.outQ.values()).map((q2) => {
+          const { ts_epoch: _omit, ...rest } = q2;
           return rest;
         });
         this.outQ.clear();
@@ -907,8 +1486,8 @@ var Hub = class {
     );
     const quotes = [];
     for (const per of this.latest.values()) {
-      for (const q of per.values()) {
-        const { ts_epoch: _omit, ...rest } = q;
+      for (const q2 of per.values()) {
+        const { ts_epoch: _omit, ...rest } = q2;
         quotes.push(rest);
       }
     }
@@ -940,8 +1519,8 @@ var Hub = class {
     const out = {};
     for (const [iid, per] of this.latest.entries()) {
       const perObj = {};
-      for (const [s, q] of per.entries()) {
-        const { ts_epoch: _omit, ...rest } = q;
+      for (const [s, q2] of per.entries()) {
+        const { ts_epoch: _omit, ...rest } = q2;
         perObj[s] = rest;
       }
       out[iid] = perObj;
@@ -959,7 +1538,7 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 function decodeHtml(str) {
-  return str.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, " ").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+  return str.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, " ").replace(/&#(\d+);/g, (_, n2) => String.fromCharCode(Number(n2))).replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
 }
 var Adapter = class {
   hub;
@@ -990,8 +1569,8 @@ var Adapter = class {
     this.msg = msg;
     console.warn(`[${this.name}] ${msg}`);
   }
-  async emit(q) {
-    const res = await this.hub.publish({ ...q, src: q.src ?? this.src });
+  async emit(q2) {
+    const res = await this.hub.publish({ ...q2, src: q2.src ?? this.src });
     if (res.ok) this.count += 1;
     return res;
   }
@@ -1086,8 +1665,8 @@ var WestmetallAdapter = class _WestmetallAdapter extends Adapter {
     }
   }
 };
-function xmlTag(block, tag) {
-  const re = new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`, "i");
+function xmlTag(block, tag2) {
+  const re = new RegExp(`<${tag2}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag2}>`, "i");
   const m = re.exec(block);
   return m ? decodeHtml(m[1]).replace(/<[^>]+>/g, "").trim() : "";
 }
@@ -1143,7 +1722,7 @@ var RssAdapter = class _RssAdapter extends Adapter {
           let items = _RssAdapter.parse(text, f.name || "rss");
           if (include.length > 0) {
             items = items.filter(
-              (n) => include.some((k) => `${n.title || ""} ${n.summary || ""}`.toLowerCase().includes(k))
+              (n2) => include.some((k) => `${n2.title || ""} ${n2.summary || ""}`.toLowerCase().includes(k))
             );
           }
           await this.hub.publishNews(items);
@@ -1201,33 +1780,33 @@ var MetalChartsAdapter = class extends Adapter {
         const j = await r.json();
         const data = j.data || {};
         const rem = r.headers.get("x-ratelimit-month-remaining") || void 0;
-        let n = 0;
+        let n2 = 0;
         let lastSummary = "";
         this.lastFetchMs = Date.now();
         for (const [sym, iid] of Object.entries(mapping)) {
-          const q = data[sym];
-          if (!q || typeof q.price !== "number" || !Number.isFinite(q.price)) continue;
-          const prev = typeof q.change24h === "number" && Number.isFinite(q.change24h) ? Number((q.price - q.change24h).toFixed(4)) : void 0;
-          const quoteTs = q.timestamp || j.timestamp || (/* @__PURE__ */ new Date()).toISOString();
+          const q2 = data[sym];
+          if (!q2 || typeof q2.price !== "number" || !Number.isFinite(q2.price)) continue;
+          const prev = typeof q2.change24h === "number" && Number.isFinite(q2.change24h) ? Number((q2.price - q2.change24h).toFixed(4)) : void 0;
+          const quoteTs = q2.timestamp || j.timestamp || (/* @__PURE__ */ new Date()).toISOString();
           const tsMs = Date.parse(quoteTs) || Date.now();
           if (sym === "ALI" || iid === "LME_3M") {
-            const priceVal = Number(q.price.toFixed(4));
-            const bidVal = typeof q.bid === "number" ? Number(q.bid.toFixed(4)) : void 0;
-            const askVal = typeof q.ask === "number" ? Number(q.ask.toFixed(4)) : void 0;
+            const priceVal = Number(q2.price.toFixed(4));
+            const bidVal = typeof q2.bid === "number" ? Number(q2.bid.toFixed(4)) : void 0;
+            const askVal = typeof q2.ask === "number" ? Number(q2.ask.toFixed(4)) : void 0;
             this.latestQuote = {
-              symbol: q.symbol || sym,
+              symbol: q2.symbol || sym,
               price: priceVal,
-              change24h: typeof q.change24h === "number" ? Number(q.change24h.toFixed(4)) : void 0,
-              changePercent24h: typeof q.changePercent24h === "number" ? Number(q.changePercent24h.toFixed(4)) : void 0,
-              high24h: typeof q.high24h === "number" ? Number(q.high24h.toFixed(4)) : void 0,
-              low24h: typeof q.low24h === "number" ? Number(q.low24h.toFixed(4)) : void 0,
-              open24h: typeof q.open24h === "number" ? Number(q.open24h.toFixed(4)) : prev,
+              change24h: typeof q2.change24h === "number" ? Number(q2.change24h.toFixed(4)) : void 0,
+              changePercent24h: typeof q2.changePercent24h === "number" ? Number(q2.changePercent24h.toFixed(4)) : void 0,
+              high24h: typeof q2.high24h === "number" ? Number(q2.high24h.toFixed(4)) : void 0,
+              low24h: typeof q2.low24h === "number" ? Number(q2.low24h.toFixed(4)) : void 0,
+              open24h: typeof q2.open24h === "number" ? Number(q2.open24h.toFixed(4)) : prev,
               bid: bidVal,
               ask: askVal,
-              exchange: q.exchange || "LME",
-              currency: q.currency || "USD",
-              unit: q.unit || "mt",
-              stale: Boolean(q.stale),
+              exchange: q2.exchange || "LME",
+              currency: q2.currency || "USD",
+              unit: q2.unit || "mt",
+              stale: Boolean(q2.stale),
               timestamp: quoteTs,
               fetchedAt: (/* @__PURE__ */ new Date()).toISOString(),
               rateLimitRemaining: rem
@@ -1242,23 +1821,23 @@ var MetalChartsAdapter = class extends Adapter {
           }
           const res = await this.emit({
             id: iid,
-            v: Number(q.price.toFixed(4)),
+            v: Number(q2.price.toFixed(4)),
             ts: quoteTs,
-            bid: typeof q.bid === "number" ? Number(q.bid.toFixed(4)) : void 0,
-            ask: typeof q.ask === "number" ? Number(q.ask.toFixed(4)) : void 0,
-            high: typeof q.high24h === "number" ? Number(q.high24h.toFixed(4)) : void 0,
-            low: typeof q.low24h === "number" ? Number(q.low24h.toFixed(4)) : void 0,
-            open: typeof q.open24h === "number" ? Number(q.open24h.toFixed(4)) : prev,
+            bid: typeof q2.bid === "number" ? Number(q2.bid.toFixed(4)) : void 0,
+            ask: typeof q2.ask === "number" ? Number(q2.ask.toFixed(4)) : void 0,
+            high: typeof q2.high24h === "number" ? Number(q2.high24h.toFixed(4)) : void 0,
+            low: typeof q2.low24h === "number" ? Number(q2.low24h.toFixed(4)) : void 0,
+            open: typeof q2.open24h === "number" ? Number(q2.open24h.toFixed(4)) : prev,
             prev,
             cad: "rt",
-            note: `MetalCharts (${sym} \xB7 ${q.exchange || "LME"} ${q.unit || "mt"})`
+            note: `MetalCharts (${sym} \xB7 ${q2.exchange || "LME"} ${q2.unit || "mt"})`
           });
           if (res.ok) {
-            n++;
-            lastSummary = `${sym}\u2192${iid} ${q.price.toFixed(2)}`;
+            n2++;
+            lastSummary = `${sym}\u2192${iid} ${q2.price.toFixed(2)}`;
           }
         }
-        this.ok(`${lastSummary || `${n} quotes`}${rem ? ` \xB7 ${rem} left/mo` : ""}`);
+        this.ok(`${lastSummary || `${n2} quotes`}${rem ? ` \xB7 ${rem} left/mo` : ""}`);
       } catch (e) {
         this.err(e instanceof Error ? e.message : String(e));
       } finally {
@@ -1414,9 +1993,9 @@ var FinancialNewsAdapter = class extends Adapter {
     const queries = ["Alcoa", "AA", "CENX", "metals"];
     const dedup = /* @__PURE__ */ new Map();
     const results = await Promise.allSettled(
-      queries.map(async (q) => {
+      queries.map(async (q2) => {
         const u = new URL("https://query1.finance.yahoo.com/v1/finance/search");
-        u.searchParams.set("q", q);
+        u.searchParams.set("q", q2);
         u.searchParams.set("quotesCount", "0");
         u.searchParams.set("newsCount", "8");
         const r = await fetch(u.toString(), {
@@ -1508,6 +2087,10 @@ var FinancialNewsAdapter = class extends Adapter {
       await sleep(every * 1e3);
     }
   }
+};
+var RSS_HEADERS = {
+  "User-Agent": UA["User-Agent"],
+  Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml, */*"
 };
 
 // sites/gateway.ts
@@ -1637,7 +2220,7 @@ async function pullYahoo() {
   const start = (s.cursor ?? 0) % entries.length;
   const batch = [...entries.slice(start, start + YAHOO_BATCH), ...entries.slice(0, Math.max(0, start + YAHOO_BATCH - entries.length))];
   s.cursor = (start + batch.length) % entries.length;
-  let n = 0;
+  let n2 = 0;
   for (const [iid, sym] of batch) {
     try {
       const scale = Number(scales[iid] ?? 1);
@@ -1677,13 +2260,13 @@ async function pullYahoo() {
           src: "YAHOO",
           note: `Yahoo Finance (${sym})`
         });
-        n++;
+        n2++;
       }
     } catch {
     }
   }
   if ((s.histCount ?? 0) >= entries.length) s.histDone = true;
-  mark("yahoo", n > 0 ? "ok" : "err", `${n}/${batch.length} symbols (delayed, batch ${start + 1}-${start + batch.length}/${entries.length})`, n);
+  mark("yahoo", n2 > 0 ? "ok" : "err", `${n2}/${batch.length} symbols (delayed, batch ${start + 1}-${start + batch.length}/${entries.length})`, n2);
 }
 var SHFE_HEADERS = { ...UA2, Referer: "https://finance.sina.com.cn" };
 async function shfeKLine(sym) {
@@ -1749,8 +2332,8 @@ async function pullShfe() {
   const text = await r.text();
   const map = { nf_AL0: "SHFE_AL", nf_AO0: "SHFE_AO" };
   const numOrUndef = (v) => {
-    const n = Number(v);
-    return Number.isFinite(n) && n > 0 ? n : void 0;
+    const n2 = Number(v);
+    return Number.isFinite(n2) && n2 > 0 ? n2 : void 0;
   };
   for (const line of text.split(/\r?\n/)) {
     const m = /hq_str_(nf_\w+)="([^"]*)"/.exec(line);
@@ -1827,15 +2410,15 @@ async function pullSinaLme() {
 function splitCsvLine(line) {
   const out = [];
   let cur = "";
-  let q = false;
+  let q2 = false;
   for (let i = 0; i < line.length; i++) {
     const ch = line[i];
     if (ch === '"') {
-      if (q && line[i + 1] === '"') {
+      if (q2 && line[i + 1] === '"') {
         cur += '"';
         i++;
-      } else q = !q;
-    } else if (ch === "," && !q) {
+      } else q2 = !q2;
+    } else if (ch === "," && !q2) {
       out.push(cur);
       cur = "";
     } else cur += ch;
@@ -1933,8 +2516,8 @@ async function pullFred() {
   const pts = [];
   for (const line of lines.slice(1)) {
     const [d2, v2] = line.split(",");
-    const n = Number((v2 || "").trim());
-    if (/^\d{4}-\d{2}-\d{2}$/.test((d2 || "").trim()) && Number.isFinite(n)) pts.push([(d2 || "").trim(), n]);
+    const n2 = Number((v2 || "").trim());
+    if (/^\d{4}-\d{2}-\d{2}$/.test((d2 || "").trim()) && Number.isFinite(n2)) pts.push([(d2 || "").trim(), n2]);
   }
   if (pts.length === 0) throw new Error("no DFF rows parsed");
   pts.sort((a, b) => a[0].localeCompare(b[0]));
@@ -1950,23 +2533,23 @@ async function pullBdi() {
   const r = await fetch(url, { headers: UA2, signal: AbortSignal.timeout(15e3) });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const j = await r.json();
-  const q = j.FormattedQuoteResult?.FormattedQuote?.[0];
-  const n = (s) => {
+  const q2 = j.FormattedQuoteResult?.FormattedQuote?.[0];
+  const n2 = (s) => {
     if (!s) return void 0;
     const v = Number(s.replace(/,/g, ""));
     return Number.isFinite(v) ? v : void 0;
   };
-  const last = n(q?.last);
+  const last = n2(q2?.last);
   if (last === void 0) throw new Error("missing .BADI last");
-  const ts = q?.last_time && /^\d{4}-\d{2}-\d{2}/.test(q.last_time) ? q.last_time.slice(0, 10) : utcnow();
+  const ts = q2?.last_time && /^\d{4}-\d{2}-\d{2}/.test(q2.last_time) ? q2.last_time.slice(0, 10) : utcnow();
   await hub.publish({
     id: "BDI",
     v: last,
     ts,
-    open: n(q?.open),
-    high: n(q?.high),
-    low: n(q?.low),
-    prev: n(q?.previous_day_closing),
+    open: n2(q2?.open),
+    high: n2(q2?.high),
+    low: n2(q2?.low),
+    prev: n2(q2?.previous_day_closing),
     cad: "d",
     src: "CNBC",
     note: "Baltic Dry Index (CNBC .BADI)"
@@ -2004,7 +2587,7 @@ async function pullTgju() {
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const j = await r.json();
   const cur = j.current || {};
-  let n = 0;
+  let n2 = 0;
   for (const [slug, iid] of Object.entries(TGJU_MAP)) {
     const entry = cur[slug];
     if (!entry || entry.p === void 0) continue;
@@ -2022,9 +2605,9 @@ async function pullTgju() {
       }
     }
     await hub.publish({ id: iid, v: Math.round(v), ts: tsVal, cad: "d", src: "TGJU", note: `TGJU ${slug}` });
-    n++;
+    n2++;
   }
-  mark("tgju", "ok", `${n} rates (IRT)`, n);
+  mark("tgju", "ok", `${n2} rates (IRT)`, n2);
 }
 async function pullRss() {
   const hub = getHub();
@@ -2044,7 +2627,7 @@ async function pullRss() {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       let items = RssAdapter.parse(await r.text(), f.name || "rss");
       if (include.length > 0) {
-        items = items.filter((n) => include.some((k) => `${n.title || ""} ${n.summary || ""}`.toLowerCase().includes(k)));
+        items = items.filter((n2) => include.some((k) => `${n2.title || ""} ${n2.summary || ""}`.toLowerCase().includes(k)));
       }
       if (items.length > 0) {
         await hub.publishNews(items);
@@ -2209,7 +2792,7 @@ function serializeState() {
   const hub = getHub();
   const quotes = [];
   for (const per of Object.values(hub.snapshot())) {
-    for (const q of Object.values(per)) quotes.push(q);
+    for (const q2 of Object.values(per)) quotes.push(q2);
   }
   const history = {};
   for (const id of hub.store.idsWithHistory()) {
@@ -2249,8 +2832,8 @@ async function hydrateState(doc) {
     if (!h || !Array.isArray(h.points) || h.points.length === 0) continue;
     await hub.publishHistory(id, h.src || "GATEWAY", h.points.map((p) => [String(p[0]), Number(p[1])]));
   }
-  for (const q of doc.quotes || []) {
-    await hub.publish({ ...q, force: true });
+  for (const q2 of doc.quotes || []) {
+    await hub.publish({ ...q2, force: true });
   }
   if (Array.isArray(doc.news) && doc.news.length > 0) {
     await hub.publishNews(doc.news);
@@ -2308,7 +2891,7 @@ function snapshotQuotes() {
   const snap = hub.snapshot();
   const out = [];
   for (const per of Object.values(snap)) {
-    for (const q of Object.values(per)) out.push(q);
+    for (const q2 of Object.values(per)) out.push(q2);
   }
   return out;
 }
@@ -2425,9 +3008,9 @@ function scoreHeadlineSentiment(title, summary = "") {
       const contribution = entry.weight * factor;
       raw += contribution;
       absWeight += Math.abs(contribution);
-      const tag = `${negated ? "\xAC" : ""}${entry.term}`;
-      if (!matched.includes(tag) && matched.length < 6) {
-        matched.push(tag);
+      const tag2 = `${negated ? "\xAC" : ""}${entry.term}`;
+      if (!matched.includes(tag2) && matched.length < 6) {
+        matched.push(tag2);
       }
     }
   };
@@ -2442,8 +3025,8 @@ function scoreHeadlineSentiment(title, summary = "") {
   const score = Number(normalized.toFixed(4));
   const index = Math.round(score * 100);
   const label = score >= 0.14 ? "bull" : score <= -0.14 ? "bear" : "neutral";
-  const confidence = Number(Math.min(1, absWeight / 4.2).toFixed(2));
-  return { score, index, label, confidence, matchedTerms: matched };
+  const confidence2 = Number(Math.min(1, absWeight / 4.2).toFixed(2));
+  return { score, index, label, confidence: confidence2, matchedTerms: matched };
 }
 function computeRollingSentiment(items, windowSize = 20) {
   const sorted = [...items].sort((a, b) => b.tsMs - a.tsMs);
@@ -2635,14 +3218,14 @@ function jarvisRespondStream(env, input, maxOutputTokens, onDelta) {
   return respondWithFallback(env, input, maxOutputTokens, onDelta);
 }
 function formatMarketRows(rows, generatedAt) {
-  const fmt2 = (v, unit = "") => {
+  const fmt3 = (v, unit = "") => {
     if (v === null || v === void 0 || !Number.isFinite(Number(v))) return "\u2014";
     return `${Number(v)}${unit ? " " + unit : ""}`;
   };
   const pct = (v) => {
     if (v === null || v === void 0 || !Number.isFinite(Number(v))) return "\u2014";
-    const n = Number(v);
-    return `${n > 0 ? "+" : ""}${n}\u066A`;
+    const n2 = Number(v);
+    return `${n2 > 0 ? "+" : ""}${n2}\u066A`;
   };
   const lines = [];
   if (generatedAt) lines.push(`\u0632\u0645\u0627\u0646 \u062A\u0648\u0644\u06CC\u062F \u062F\u0627\u062F\u0647: ${generatedAt}`);
@@ -2652,12 +3235,12 @@ function formatMarketRows(rows, generatedAt) {
       continue;
     }
     lines.push(
-      `- ${r.label}${r.sub ? " (" + r.sub + ")" : ""}: ${fmt2(r.latest, String(r.unit || ""))} | \u062A\u063A\u06CC\u06CC\u0631 \u06F7\u0631\u0648\u0632\u0647: ${pct(r.change7)} | \u062A\u063A\u06CC\u06CC\u0631 \u06F3\u06F0\u0631\u0648\u0632\u0647: ${pct(r.change30)} | \u0645\u0646\u0628\u0639: ${r.src || "\u2014"} | \u0632\u0645\u0627\u0646: ${r.asOf || "\u2014"}`
+      `- ${r.label}${r.sub ? " (" + r.sub + ")" : ""}: ${fmt3(r.latest, String(r.unit || ""))} | \u062A\u063A\u06CC\u06CC\u0631 \u06F7\u0631\u0648\u0632\u0647: ${pct(r.change7)} | \u062A\u063A\u06CC\u06CC\u0631 \u06F3\u06F0\u0631\u0648\u0632\u0647: ${pct(r.change30)} | \u0645\u0646\u0628\u0639: ${r.src || "\u2014"} | \u0632\u0645\u0627\u0646: ${r.asOf || "\u2014"}`
     );
     const ex = r.extra;
     if (ex && ex.latest !== null && ex.latest !== void 0) {
       lines.push(
-        `  \u21B3 ${ex.label}: ${fmt2(ex.latest, String(ex.unit || ""))} | \u06F7\u0631\u0648\u0632\u0647: ${pct(ex.change7)} | \u06F3\u06F0\u0631\u0648\u0632\u0647: ${pct(ex.change30)}`
+        `  \u21B3 ${ex.label}: ${fmt3(ex.latest, String(ex.unit || ""))} | \u06F7\u0631\u0648\u0632\u0647: ${pct(ex.change7)} | \u06F3\u06F0\u0631\u0648\u0632\u0647: ${pct(ex.change30)}`
       );
     }
   }
@@ -2666,18 +3249,18 @@ function formatMarketRows(rows, generatedAt) {
 function formatNewsList(items, limit = 25) {
   const lines = [];
   let i = 0;
-  for (const n of items) {
-    const title = String(n.title || "").trim();
+  for (const n2 of items) {
+    const title = String(n2.title || "").trim();
     if (!title) continue;
     i++;
     if (i > limit) break;
     let when = "";
-    if (n.t !== void 0) {
-      const ms = typeof n.t === "number" ? n.t : Date.parse(String(n.t));
+    if (n2.t !== void 0) {
+      const ms = typeof n2.t === "number" ? n2.t : Date.parse(String(n2.t));
       if (Number.isFinite(ms)) when = new Date(ms).toISOString().slice(0, 16).replace("T", " ");
     }
-    const sum = String(n.summary || "").trim().replace(/\s+/g, " ").slice(0, 280);
-    lines.push(`${i}. ${when ? "[" + when + "] " : ""}${title}${sum ? " \u2014 " + sum : ""}${n.src ? " (" + n.src + ")" : ""}`);
+    const sum = String(n2.summary || "").trim().replace(/\s+/g, " ").slice(0, 280);
+    lines.push(`${i}. ${when ? "[" + when + "] " : ""}${title}${sum ? " \u2014 " + sum : ""}${n2.src ? " (" + n2.src + ")" : ""}`);
   }
   return lines.join("\n");
 }
@@ -2744,8 +3327,8 @@ ${prompt || "\u0648\u0636\u0639\u06CC\u062A \u0628\u0627\u0632\u0627\u0631 \u063
 var EXPLAIN_SYSTEM = SYSTEM + " \u062F\u0631 \u0627\u06CC\u0646 \u062D\u0627\u0644\u062A \u0641\u0642\u0637 \u062F\u0627\u062F\u0647\u0654 \u0627\u0631\u0627\u0626\u0647\u200C\u0634\u062F\u0647 \u0631\u0627 \u062A\u0648\u0636\u06CC\u062D \u0645\u06CC\u200C\u062F\u0647\u06CC. \u0647\u06CC\u0686 \u0639\u062F\u062F\u060C \u0642\u06CC\u0645\u062A\u060C \u062A\u0627\u0631\u06CC\u062E \u06CC\u0627 \u062F\u0631\u0635\u062F\u06CC \u06A9\u0647 \u062F\u0631 \u062F\u0627\u062F\u0647\u0654 \u0627\u0631\u0627\u0626\u0647\u200C\u0634\u062F\u0647 \u0646\u06CC\u0633\u062A \u0646\u0633\u0627\u0632. \u0627\u06AF\u0631 \u062F\u0627\u062F\u0647\u0654 \u0644\u0627\u0632\u0645 \u0646\u06CC\u0633\u062A \u0635\u0631\u06CC\u062D \u0628\u06AF\u0648.";
 function pctText(v) {
   if (v === null || v === void 0 || !Number.isFinite(Number(v))) return "\u2014";
-  const n = Number(v);
-  return `${n > 0 ? "+" : ""}${n}\u066A`;
+  const n2 = Number(v);
+  return `${n2 > 0 ? "+" : ""}${n2}\u066A`;
 }
 function seriesLine(pts, markDate) {
   if (!Array.isArray(pts) || !pts.length) return "\u2014";
@@ -2934,9 +3517,9 @@ function normalizeDigits(s) {
 function liveAllowedNumbers(rows) {
   const nums = [7, 30];
   const add = (v) => {
-    const n = Number(v);
-    if (Number.isFinite(n)) {
-      nums.push(n, -n);
+    const n2 = Number(v);
+    if (Number.isFinite(n2)) {
+      nums.push(n2, -n2);
     }
   };
   for (const r of rows) {
@@ -3012,8 +3595,8 @@ function checkGroundedText(text, rows, generatedAt) {
   const re = /\d+(?:\.\d+)?/g;
   let m;
   while (m = re.exec(s)) {
-    const n = Number(m[0]);
-    if (!isAllowedValue(n, nums)) return { ok: false, error: `\u0639\u062F\u062F ${m[0]} \u062F\u0631 \u062F\u0627\u062F\u0647\u0654 \u0632\u0646\u062F\u0647\u0654 \u062A\u0631\u0645\u06CC\u0646\u0627\u0644 \u0646\u06CC\u0633\u062A.` };
+    const n2 = Number(m[0]);
+    if (!isAllowedValue(n2, nums)) return { ok: false, error: `\u0639\u062F\u062F ${m[0]} \u062F\u0631 \u062F\u0627\u062F\u0647\u0654 \u0632\u0646\u062F\u0647\u0654 \u062A\u0631\u0645\u06CC\u0646\u0627\u0644 \u0646\u06CC\u0633\u062A.` };
   }
   return { ok: true };
 }
@@ -3032,8 +3615,8 @@ function extractJsonObject(text) {
 }
 function vizFmtPct(v) {
   if (v === null || v === void 0 || !Number.isFinite(Number(v))) return "\u2014";
-  const n = Number(v);
-  return `${n > 0 ? "+" : ""}${n}\u066A`;
+  const n2 = Number(v);
+  return `${n2 > 0 ? "+" : ""}${n2}\u066A`;
 }
 function vizSeriesText(pts) {
   if (!Array.isArray(pts) || !pts.length) return "\u2014";
@@ -3151,10 +3734,10 @@ function parseChartReply(reply, rows, generatedAt) {
     if (rawVals.length !== labels.length) return { ok: false, error: `\u0637\u0648\u0644 \u0633\u0631\u06CC \xAB${name}\xBB \u0628\u0627 \u0628\u0631\u0686\u0633\u0628\u200C\u0647\u0627 \u0628\u0631\u0627\u0628\u0631 \u0646\u06CC\u0633\u062A.` };
     const values = [];
     for (const rv of rawVals) {
-      const n = typeof rv === "number" ? rv : Number(String(rv).replace(/[,٬]/g, ""));
-      if (!Number.isFinite(n)) return { ok: false, error: "\u0645\u0642\u062F\u0627\u0631 \u063A\u06CC\u0631\u0639\u062F\u062F\u06CC \u062F\u0631 \u0633\u0631\u06CC \u0646\u0645\u0648\u062F\u0627\u0631 \u0647\u0633\u062A." };
-      if (!isAllowedValue(n, allowed)) return { ok: false, error: `\u0645\u0642\u062F\u0627\u0631 ${n} \u062F\u0631 \u062F\u0627\u062F\u0647\u0654 \u0632\u0646\u062F\u0647\u0654 \u062A\u0631\u0645\u06CC\u0646\u0627\u0644 \u0646\u06CC\u0633\u062A.` };
-      values.push(n);
+      const n2 = typeof rv === "number" ? rv : Number(String(rv).replace(/[,٬]/g, ""));
+      if (!Number.isFinite(n2)) return { ok: false, error: "\u0645\u0642\u062F\u0627\u0631 \u063A\u06CC\u0631\u0639\u062F\u062F\u06CC \u062F\u0631 \u0633\u0631\u06CC \u0646\u0645\u0648\u062F\u0627\u0631 \u0647\u0633\u062A." };
+      if (!isAllowedValue(n2, allowed)) return { ok: false, error: `\u0645\u0642\u062F\u0627\u0631 ${n2} \u062F\u0631 \u062F\u0627\u062F\u0647\u0654 \u0632\u0646\u062F\u0647\u0654 \u062A\u0631\u0645\u06CC\u0646\u0627\u0644 \u0646\u06CC\u0633\u062A.` };
+      values.push(n2);
     }
     const unit2 = String(so.unit ?? "").trim().slice(0, 30);
     if (unit2) units.push(unit2);
@@ -3308,24 +3891,24 @@ function pairCorrText(a, b) {
     }
   }
   if (xs.length < 6) return null;
-  const n = xs.length;
-  const mx = xs.reduce((s, v) => s + v, 0) / n;
-  const my = ys.reduce((s, v) => s + v, 0) / n;
+  const n2 = xs.length;
+  const mx = xs.reduce((s, v) => s + v, 0) / n2;
+  const my = ys.reduce((s, v) => s + v, 0) / n2;
   let num2 = 0;
   let dx = 0;
   let dy = 0;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n2; i++) {
     num2 += (xs[i] - mx) * (ys[i] - my);
     dx += (xs[i] - mx) ** 2;
     dy += (ys[i] - my) ** 2;
   }
   if (!dx || !dy) return null;
   const r = num2 / Math.sqrt(dx * dy);
-  return `\u0647\u0645\u0628\u0633\u062A\u06AF\u06CC \u0628\u0627\u0632\u062F\u0647 \u0631\u0648\u0632\u0627\u0646\u0647 ${a.label} \u0648 ${b.label}: ${r.toFixed(2)} (\u0631\u0648\u06CC ${n} \u0631\u0648\u0632 \u0645\u0634\u062A\u0631\u06A9)`;
+  return `\u0647\u0645\u0628\u0633\u062A\u06AF\u06CC \u0628\u0627\u0632\u062F\u0647 \u0631\u0648\u0632\u0627\u0646\u0647 ${a.label} \u0648 ${b.label}: ${r.toFixed(2)} (\u0631\u0648\u06CC ${n2} \u0631\u0648\u0632 \u0645\u0634\u062A\u0631\u06A9)`;
 }
 function finiteOrNull(v) {
-  const n = Number(v);
-  return Number.isFinite(n) ? n : null;
+  const n2 = Number(v);
+  return Number.isFinite(n2) ? n2 : null;
 }
 function buildInsightInput(body, ctx) {
   const task = String(body.task || "").toLowerCase();
@@ -3386,16 +3969,16 @@ ${focusLine}
     };
   }
   if (task === "anomaly") {
-    const anomalies = ctx.anomalies || [];
+    const anomalies2 = ctx.anomalies || [];
     const b = body;
     const wantId = String(b.id || "");
     const wantKey = String(b.key || "");
     const wantKind = String(b.kind || "");
     const wantDate = String(b.date || "");
     const wantKey2 = String(b.key2 || "");
-    let an = anomalies.find((x) => wantId && x.id === wantId);
-    if (!an) an = anomalies.find((x) => x.kind === wantKind && x.key === wantKey && (!wantDate || x.date === wantDate) && (!wantKey2 || x.key2 === wantKey2));
-    if (!an) an = anomalies.find((x) => x.key === wantKey && (!wantKind || x.kind === wantKind));
+    let an = anomalies2.find((x) => wantId && x.id === wantId);
+    if (!an) an = anomalies2.find((x) => x.kind === wantKind && x.key === wantKey && (!wantDate || x.date === wantDate) && (!wantKey2 || x.key2 === wantKey2));
+    if (!an) an = anomalies2.find((x) => x.key === wantKey && (!wantKind || x.kind === wantKind));
     if (!an) return { ok: false, status: 422, error: "\u0627\u06CC\u0646 \u0646\u0627\u0647\u0646\u062C\u0627\u0631\u06CC \u062F\u0631 \u062F\u0627\u062F\u0647\u0654 \u0632\u0646\u062F\u0647\u0654 \u0641\u0639\u0644\u06CC \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F. \u0645\u0645\u06A9\u0646 \u0627\u0633\u062A \u0628\u0627 \u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u062F\u0627\u062F\u0647 \u0631\u0641\u0639 \u0634\u062F\u0647 \u0628\u0627\u0634\u062F." };
     const kindFa = an.kind === "jump" ? "\u067E\u0631\u0634 \u0642\u06CC\u0645\u062A" : an.kind === "corr" ? "\u0634\u06A9\u0633\u062A \u0647\u0645\u0628\u0633\u062A\u06AF\u06CC" : "\u0648\u0627\u06AF\u0631\u0627\u06CC\u06CC \u0628\u06CC\u0646 \u0645\u0646\u0627\u0628\u0639 (DIV)";
     const anBlock = [
@@ -3621,23 +4204,23 @@ function corr(a, b) {
       ys.push(mb.get(d));
     }
   }
-  const n = xs.length;
-  if (n < 5) return null;
-  const mx = xs.reduce((s, v) => s + v, 0) / n;
-  const my = ys.reduce((s, v) => s + v, 0) / n;
+  const n2 = xs.length;
+  if (n2 < 5) return null;
+  const mx = xs.reduce((s, v) => s + v, 0) / n2;
+  const my = ys.reduce((s, v) => s + v, 0) / n2;
   let num2 = 0;
   let dx = 0;
   let dy = 0;
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n2; i++) {
     num2 += (xs[i] - mx) * (ys[i] - my);
     dx += (xs[i] - mx) ** 2;
     dy += (ys[i] - my) ** 2;
   }
   if (!dx || !dy) return null;
-  return { r: num2 / Math.sqrt(dx * dy), n };
+  return { r: num2 / Math.sqrt(dx * dy), n: n2 };
 }
-var fmt = (n, d = 2) => {
-  const v = Number(n);
+var fmt = (n2, d = 2) => {
+  const v = Number(n2);
   if (!Number.isFinite(v)) return "\u2014";
   const s = Math.abs(v) >= 1e3 ? v.toFixed(0) : v.toFixed(d);
   return s;
@@ -3655,8 +4238,8 @@ function detectAnomalies(rows, snapshot, instruments) {
     if (pts.length < 5) continue;
     const rets = dailyReturns(pts);
     const vals = rets.map((x) => x[1]);
-    const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
-    const sd = Math.sqrt(vals.reduce((a, b) => a + (b - mean) * (b - mean), 0) / vals.length);
+    const mean2 = vals.reduce((a, b) => a + b, 0) / vals.length;
+    const sd = Math.sqrt(vals.reduce((a, b) => a + (b - mean2) * (b - mean2), 0) / vals.length);
     const thr = Math.max(2.5, 2.2 * sd);
     let best = null;
     for (let i = 1; i < pts.length; i++) {
@@ -3725,12 +4308,12 @@ function detectAnomalies(rows, snapshot, instruments) {
     for (const [id, per] of Object.entries(snapshot)) {
       if (!per || typeof per !== "object") continue;
       const list = [];
-      for (const [src, q] of Object.entries(per)) {
-        if (!q || typeof q !== "object") continue;
-        const v = Number(q.v);
+      for (const [src, q2] of Object.entries(per)) {
+        if (!q2 || typeof q2 !== "object") continue;
+        const v = Number(q2.v);
         if (!Number.isFinite(v)) continue;
-        const ts = Date.parse(String(q.ts ?? "")) || 0;
-        list.push({ src, v, ts, cad: String(q.cad || "") });
+        const ts = Date.parse(String(q2.ts ?? "")) || 0;
+        list.push({ src, v, ts, cad: String(q2.cad || "") });
       }
       if (list.length < 2) continue;
       list.sort((x, y) => y.ts - x.ts);
@@ -3740,12 +4323,12 @@ function detectAnomalies(rows, snapshot, instruments) {
       const tol = unit === "%" ? 2 : freq === "rt" || best.cad === "rt" ? 0.6 : 1.5;
       const divs = [];
       for (let k = 1; k < list.length; k++) {
-        const q = list[k];
-        if (q.src === best.src) continue;
-        if (best.ts && q.ts && Math.abs(best.ts - q.ts) > 24 * 36e5) continue;
+        const q2 = list[k];
+        if (q2.src === best.src) continue;
+        if (best.ts && q2.ts && Math.abs(best.ts - q2.ts) > 24 * 36e5) continue;
         if (Math.abs(best.v) < 1e-9) continue;
-        const diffPct = Math.abs(q.v - best.v) / Math.abs(best.v) * 100;
-        if (diffPct > tol) divs.push({ src: q.src, v: q.v, diffPct: Number(diffPct.toFixed(2)) });
+        const diffPct = Math.abs(q2.v - best.v) / Math.abs(best.v) * 100;
+        if (diffPct > tol) divs.push({ src: q2.src, v: q2.v, diffPct: Number(diffPct.toFixed(2)) });
       }
       if (!divs.length) continue;
       const row = rows.find((r) => String(r.key) === id || String(r.key) === id.toLowerCase());
@@ -3767,7 +4350,4257 @@ function detectAnomalies(rows, snapshot, instruments) {
   return out;
 }
 
+// src/analysis/config.ts
+var Params = class {
+  constructor(cfg2) {
+    this.cfg = cfg2;
+  }
+  cfg;
+  get(key) {
+    const p = this.cfg.params?.[key];
+    if (!p) return { key, v: null, unit: "", verified_at: null, note: "not defined in config.yaml \u2192 analysis.params" };
+    return {
+      key,
+      v: typeof p.v === "number" && Number.isFinite(p.v) ? p.v : null,
+      unit: p.unit || "",
+      verified_at: p.verified_at ?? null,
+      note: p.note,
+      src: p.src
+    };
+  }
+  /** list of params that are used but unverified (verified_at null) */
+  unverified(keys) {
+    return keys.map((k) => this.get(k)).filter((p) => !p.verified_at);
+  }
+  all() {
+    return Object.keys(this.cfg.params || {}).map((k) => this.get(k));
+  }
+};
+function requireAnalysisConfig(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const c = raw;
+  if (!c.windows || !c.quality_weights || !c.horizons) return null;
+  return c;
+}
+
+// src/analysis/quality.ts
+var DAY_MS = 864e5;
+var SRC_PRIORITY2 = {
+  BBG: 1,
+  GATEWAY: 2,
+  WESTMETALL: 3,
+  METALCHARTS: 3,
+  SHFE: 3,
+  SINA: 3,
+  ECB: 4,
+  TREASURY: 4,
+  NYFED: 4,
+  FRED: 4,
+  TGJU: 4,
+  CNBC: 4,
+  NAVASAN: 4,
+  CSV: 4,
+  YAHOO: 5,
+  HTTP: 5,
+  EXCHANGERATE_API: 5,
+  MANUAL: 6,
+  STORED: 7,
+  SIM: 8,
+  SNAPSHOT: 9
+};
+var srcBase2 = (s) => String(s || "").split(":")[0].toUpperCase();
+var prio = (s) => SRC_PRIORITY2[srcBase2(s)] ?? 7;
+var LB_PER_T = 2204.62262;
+var uscLbToUsdT = (x) => x * LB_PER_T / 100;
+function classify(q2, meta, nowMs, cfg2, marketOpen) {
+  const s = srcBase2(q2.src);
+  if (s === "SIM") return "SIM";
+  if (s === "SNAPSHOT") return "SNAP";
+  const tsMs = Date.parse(q2.ts);
+  if (!Number.isFinite(tsMs)) return "NA";
+  const cad = q2.cad || meta?.freq || "d";
+  const freshDays = cfg2.freshness_days[cad] ?? cfg2.freshness_days[meta?.freq || "d"] ?? 4;
+  const age = nowMs - tsMs;
+  if (age > freshDays * DAY_MS) {
+    if (cad === "rt" && marketOpen !== true && age <= 4 * DAY_MS) return "LAST";
+    return "STALE";
+  }
+  if (q2.delayed || (q2.flags || []).includes("DLY")) return "DLY";
+  if (s === "MANUAL") return "MAN";
+  return cad === "rt" ? "LIVE" : "EOD";
+}
+function weightOf(f, cfg2, div = false) {
+  const w = cfg2.quality_weights[f] ?? 0;
+  return div ? w * (cfg2.quality_weights.DIV_FACTOR ?? 0.7) : w;
+}
+function bestQuote(id, quotes, meta, nowMs, cfg2) {
+  const usable = quotes.filter((q2) => srcBase2(q2.src) !== "SIM" && Number.isFinite(q2.v));
+  if (!usable.length) return null;
+  const graded = usable.map((q2) => ({ q: q2, f: classify(q2, meta, nowMs, cfg2) }));
+  const fresh = graded.filter((g) => ["LIVE", "EOD", "DLY", "MAN", "LAST"].includes(g.f));
+  const pool = fresh.length ? fresh : graded;
+  pool.sort(
+    (a, b) => fresh.length ? prio(a.q.src) - prio(b.q.src) || Date.parse(b.q.ts) - Date.parse(a.q.ts) : Date.parse(b.q.ts) - Date.parse(a.q.ts) || prio(a.q.src) - prio(b.q.src)
+  );
+  const best = pool[0];
+  const tol = meta?.freq === "rt" ? cfg2.div_tolerance_pct.rt : cfg2.div_tolerance_pct.d;
+  const bt = Date.parse(best.q.ts);
+  const div = graded.filter((g) => g !== best && srcBase2(g.q.src) !== "SNAPSHOT" && Math.abs(Date.parse(g.q.ts) - bt) <= DAY_MS).filter((g) => Math.abs(g.q.v - best.q.v) / Math.max(1e-9, Math.abs(best.q.v)) * 100 > tol).map((g) => ({ src: g.q.src, v: g.q.v, ts: g.q.ts }));
+  return {
+    id,
+    v: best.q.v,
+    unit: String(meta?.unit || ""),
+    ts: best.q.ts,
+    src: best.q.src,
+    fresh: best.f,
+    w: weightOf(best.f, cfg2, div.length > 0),
+    label: best.f === "SNAP" ? "external" : "fact",
+    div: div.length ? div : void 0,
+    note: best.q.note
+  };
+}
+function worstFreshness(fs) {
+  const order = ["NA", "SIM", "MIS", "SNAP", "STALE", "LAST", "DLY", "MAN", "EOD", "LIVE"];
+  return fs.reduce((w, f) => order.indexOf(f) < order.indexOf(w) ? f : w, "LIVE");
+}
+function ymd(d) {
+  return d.toISOString().slice(0, 10);
+}
+function nextWeekday(dateStr) {
+  const d = /* @__PURE__ */ new Date(`${dateStr}T00:00:00Z`);
+  do
+    d.setUTCDate(d.getUTCDate() + 1);
+  while (d.getUTCDay() === 0 || d.getUTCDay() === 6);
+  return ymd(d);
+}
+function tradeDate(exchange, tsIso) {
+  const ms = Date.parse(tsIso);
+  if (!Number.isFinite(ms)) return tsIso.slice(0, 10);
+  if (exchange === "SHFE") {
+    const cst = new Date(ms + 8 * 36e5);
+    const h = cst.getUTCHours();
+    const day = ymd(cst);
+    if (h >= 21) return nextWeekday(day);
+    const dow = cst.getUTCDay();
+    if (h < 3 && (dow === 6 || dow === 0)) return nextWeekday(day);
+    if (dow === 6 || dow === 0) return nextWeekday(day);
+    return day;
+  }
+  return new Date(ms).toISOString().slice(0, 10);
+}
+var exchangeOf = (id) => id.startsWith("SHFE_") || id === "AO_WARRANT" ? "SHFE" : id.startsWith("LME_") ? "LME" : "OTHER";
+function asOf(series, d, maxLagDays) {
+  let lo = 0;
+  let hi = series.length - 1;
+  let ans = -1;
+  while (lo <= hi) {
+    const mid = lo + hi >> 1;
+    if (series[mid].date <= d) {
+      ans = mid;
+      lo = mid + 1;
+    } else hi = mid - 1;
+  }
+  if (ans < 0) return null;
+  const p = series[ans];
+  const lag = (Date.parse(`${d}T00:00:00Z`) - Date.parse(`${p.date}T00:00:00Z`)) / DAY_MS;
+  return lag <= maxLagDays ? p : null;
+}
+function alignOn(anchor, others) {
+  const out = [];
+  for (const p of anchor) {
+    const vals = [p.v];
+    let ok = true;
+    for (const o of others) {
+      const q2 = o.tol === 0 ? exact(o.s, p.date) : asOf(o.s, p.date, o.tol);
+      if (!q2) {
+        ok = false;
+        break;
+      }
+      vals.push(q2.v);
+    }
+    if (ok) out.push({ date: p.date, vals });
+  }
+  return out;
+}
+function exact(s, d) {
+  const p = asOf(s, d, 0);
+  return p && p.date === d ? p : null;
+}
+function pointInTime(series, asOfDate, pubLagDays = 0) {
+  const cut = /* @__PURE__ */ new Date(`${asOfDate}T00:00:00Z`);
+  cut.setUTCDate(cut.getUTCDate() - pubLagDays);
+  const c = ymd(cut);
+  return series.filter((p) => p.date <= c);
+}
+
+// src/analysis/data-access.ts
+var DataAccess = class {
+  constructor(ds, cfg2, asOfDate = null) {
+    this.ds = ds;
+    this.cfg = cfg2;
+    this.asOfDate = asOfDate;
+  }
+  ds;
+  cfg;
+  asOfDate;
+  histCache = /* @__PURE__ */ new Map();
+  nowMs() {
+    if (this.asOfDate) return Date.parse(`${this.asOfDate}T23:59:00Z`);
+    if (this.cfg.now_override) return Date.parse(this.cfg.now_override);
+    return this.ds.now();
+  }
+  meta(id) {
+    return this.ds.instruments()[id];
+  }
+  /** Daily history keyed by trading date; SIM never enters; PIT-filtered in backtests. */
+  hist(id, days = 1200) {
+    const key = `${id}|${days}`;
+    const c = this.histCache.get(key);
+    if (c) return c;
+    let s = this.ds.history(id, days).filter((p) => Number.isFinite(p.v) && !String(p.src).toUpperCase().startsWith("SIM")).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+    if (this.asOfDate) s = pointInTime(s, this.asOfDate, this.cfg.publication_lag_days?.[id] ?? 0);
+    this.histCache.set(key, s);
+    return s;
+  }
+  /** Latest graded value. In backtest mode the last PIT history point is used. */
+  val(id) {
+    const meta = this.meta(id);
+    if (this.asOfDate) {
+      const h = this.hist(id);
+      const p = h[h.length - 1];
+      if (!p) return null;
+      return { id, v: p.v, unit: String(meta?.unit || ""), ts: `${p.date}T16:00:00Z`, src: p.src, fresh: "EOD", w: this.cfg.quality_weights.EOD ?? 1, label: "fact" };
+    }
+    const t = bestQuote(id, this.ds.latest(id), meta, this.nowMs(), this.cfg);
+    if (!t) {
+      const h = this.hist(id);
+      const p = h[h.length - 1];
+      if (!p) return null;
+      const q2 = { id, v: p.v, ts: `${p.date}T16:00:00Z`, src: p.src, cad: "d" };
+      return bestQuote(id, [q2], meta, this.nowMs(), this.cfg);
+    }
+    return t;
+  }
+  tradeDateOf(t) {
+    return tradeDate(exchangeOf(t.id), t.ts);
+  }
+};
+
+// src/analysis/stats.ts
+var isNum = (x) => typeof x === "number" && Number.isFinite(x);
+function mean(a) {
+  return a.length ? a.reduce((s, v) => s + v, 0) / a.length : NaN;
+}
+function std(a, ddof = 1) {
+  if (a.length <= ddof) return NaN;
+  const m = mean(a);
+  return Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / (a.length - ddof));
+}
+function logReturns(a) {
+  const out = [];
+  for (let i = 1; i < a.length; i++) out.push(a[i] > 0 && a[i - 1] > 0 ? Math.log(a[i] / a[i - 1]) : NaN);
+  return out;
+}
+function diffs(a) {
+  const out = [];
+  for (let i = 1; i < a.length; i++) out.push(a[i] - a[i - 1]);
+  return out;
+}
+function zLast(a, n2) {
+  if (a.length < n2 || n2 < 3) return null;
+  const w = a.slice(-n2);
+  const s = std(w);
+  return s > 0 ? (w[w.length - 1] - mean(w)) / s : null;
+}
+function percentileRank(arr, x) {
+  if (!arr.length) return null;
+  let below = 0;
+  let eq = 0;
+  for (const v of arr) {
+    if (v < x) below++;
+    else if (v === x) eq++;
+  }
+  return (below + 0.5 * eq) / arr.length * 100;
+}
+function quantile(arr, p) {
+  if (!arr.length) return NaN;
+  const s = [...arr].sort((a, b) => a - b);
+  const idx = (s.length - 1) * p;
+  const lo = Math.floor(idx);
+  const hi = Math.ceil(idx);
+  return s[lo] + (s[hi] - s[lo]) * (idx - lo);
+}
+function realizedVol(rets, n2 = 20, periods = 252) {
+  const w = rets.slice(-n2).filter(isNum);
+  if (w.length < Math.min(n2, 10)) return null;
+  return std(w) * Math.sqrt(periods);
+}
+function pearson(x, y) {
+  const n2 = Math.min(x.length, y.length);
+  if (n2 < 5) return null;
+  const mx = mean(x.slice(0, n2));
+  const my = mean(y.slice(0, n2));
+  let sxy = 0;
+  let sxx = 0;
+  let syy = 0;
+  for (let i = 0; i < n2; i++) {
+    const dx = x[i] - mx;
+    const dy = y[i] - my;
+    sxy += dx * dy;
+    sxx += dx * dx;
+    syy += dy * dy;
+  }
+  const d = Math.sqrt(sxx * syy);
+  return d > 0 ? sxy / d : null;
+}
+function solve(A, b) {
+  const n2 = b.length;
+  const M = A.map((r, i) => [...r, b[i]]);
+  for (let c = 0; c < n2; c++) {
+    let p = c;
+    for (let r = c + 1; r < n2; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    if (Math.abs(M[p][c]) < 1e-12) return null;
+    [M[c], M[p]] = [M[p], M[c]];
+    for (let r = 0; r < n2; r++) {
+      if (r === c) continue;
+      const f = M[r][c] / M[c][c];
+      for (let k = c; k <= n2; k++) M[r][k] -= f * M[c][k];
+    }
+  }
+  return M.map((r, i) => r[n2] / r[i]);
+}
+function invert(A) {
+  const n2 = A.length;
+  const cols = [];
+  for (let j = 0; j < n2; j++) {
+    const e = Array.from({ length: n2 }, (_, i) => i === j ? 1 : 0);
+    const c = solve(A, e);
+    if (!c) return null;
+    cols.push(c);
+  }
+  return Array.from({ length: n2 }, (_, i) => cols.map((c) => c[i]));
+}
+function ols(X, y) {
+  const n2 = y.length;
+  if (!n2 || X.length !== n2) return null;
+  const Z = X.map((r) => [1, ...r]);
+  const k = Z[0].length;
+  if (n2 <= k) return null;
+  const XtX = Array.from({ length: k }, () => new Array(k).fill(0));
+  const Xty = new Array(k).fill(0);
+  for (let i = 0; i < n2; i++) {
+    for (let a = 0; a < k; a++) {
+      Xty[a] += Z[i][a] * y[i];
+      for (let b = 0; b < k; b++) XtX[a][b] += Z[i][a] * Z[i][b];
+    }
+  }
+  const beta = solve(XtX, Xty);
+  if (!beta) return null;
+  const resid = y.map((v, i) => v - Z[i].reduce((s, z, j) => s + z * beta[j], 0));
+  const rss = resid.reduce((s, r) => s + r * r, 0);
+  const my = mean(y);
+  const tss = y.reduce((s, v) => s + (v - my) ** 2, 0);
+  const s2 = rss / (n2 - k);
+  const inv = invert(XtX);
+  const se = inv ? inv.map((r, i) => Math.sqrt(Math.max(0, r[i] * s2))) : new Array(k).fill(NaN);
+  return { beta, se, resid, r2: tss > 0 ? 1 - rss / tss : 0, n: n2, k, rss };
+}
+function lgamma(x) {
+  const g = 7;
+  const c = [
+    0.9999999999998099,
+    676.5203681218851,
+    -1259.1392167224028,
+    771.3234287776531,
+    -176.6150291621406,
+    12.507343278686905,
+    -0.13857109526572012,
+    9984369578019572e-21,
+    15056327351493116e-23
+  ];
+  if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lgamma(1 - x);
+  x -= 1;
+  let a = c[0];
+  const t = x + g + 0.5;
+  for (let i = 1; i < g + 2; i++) a += c[i] / (x + i);
+  return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a);
+}
+function betacf(a, b, x) {
+  const MAXIT = 200;
+  const EPS = 3e-12;
+  let qab = a + b;
+  let qap = a + 1;
+  let qam = a - 1;
+  let c = 1;
+  let d = 1 - qab * x / qap;
+  if (Math.abs(d) < 1e-30) d = 1e-30;
+  d = 1 / d;
+  let h = d;
+  for (let m = 1; m <= MAXIT; m++) {
+    const m2 = 2 * m;
+    let aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+    d = 1 + aa * d;
+    if (Math.abs(d) < 1e-30) d = 1e-30;
+    c = 1 + aa / c;
+    if (Math.abs(c) < 1e-30) c = 1e-30;
+    d = 1 / d;
+    h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+    d = 1 + aa * d;
+    if (Math.abs(d) < 1e-30) d = 1e-30;
+    c = 1 + aa / c;
+    if (Math.abs(c) < 1e-30) c = 1e-30;
+    d = 1 / d;
+    const del = d * c;
+    h *= del;
+    if (Math.abs(del - 1) < EPS) break;
+  }
+  void qab;
+  void qap;
+  void qam;
+  return h;
+}
+function ibeta(x, a, b) {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  const bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+  return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b;
+}
+function fSurvival(f, d12, d2) {
+  if (!(f > 0)) return 1;
+  return ibeta(d2 / (d2 + d12 * f), d2 / 2, d12 / 2);
+}
+function corrPValue(r, n2) {
+  if (n2 < 4 || Math.abs(r) >= 1) return Math.abs(r) >= 1 ? 0 : 1;
+  const t2 = r * r * (n2 - 2) / (1 - r * r);
+  return fSurvival(t2, 1, n2 - 2);
+}
+function normInv(p) {
+  const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239];
+  const b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
+  const c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+  const d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+  const pl = 0.02425;
+  if (p <= 0) return -Infinity;
+  if (p >= 1) return Infinity;
+  if (p < pl) {
+    const q4 = Math.sqrt(-2 * Math.log(p));
+    return (((((c[0] * q4 + c[1]) * q4 + c[2]) * q4 + c[3]) * q4 + c[4]) * q4 + c[5]) / ((((d[0] * q4 + d[1]) * q4 + d[2]) * q4 + d[3]) * q4 + 1);
+  }
+  if (p > 1 - pl) {
+    const q4 = Math.sqrt(-2 * Math.log(1 - p));
+    return -(((((c[0] * q4 + c[1]) * q4 + c[2]) * q4 + c[3]) * q4 + c[4]) * q4 + c[5]) / ((((d[0] * q4 + d[1]) * q4 + d[2]) * q4 + d[3]) * q4 + 1);
+  }
+  const q2 = p - 0.5;
+  const r = q2 * q2;
+  return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q2 / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+}
+function normCdf(x) {
+  const t = 1 / (1 + 0.3275911 * Math.abs(x) / Math.SQRT2);
+  const y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-(x * x) / 2);
+  return x >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y);
+}
+function crossCorr(x, y, maxLag) {
+  const out = [];
+  for (let lag = 0; lag <= maxLag; lag++) {
+    const xs = x.slice(0, x.length - lag);
+    const ys = y.slice(lag);
+    out.push({ lag, r: pearson(xs, ys), n: xs.length });
+  }
+  return out;
+}
+function granger(x, y, p) {
+  const n2 = Math.min(x.length, y.length);
+  if (n2 < 3 * p + 20) return null;
+  const Xr = [];
+  const Xu = [];
+  const Y = [];
+  for (let t = p; t < n2; t++) {
+    const ylags = Array.from({ length: p }, (_, i) => y[t - 1 - i]);
+    const xlags = Array.from({ length: p }, (_, i) => x[t - 1 - i]);
+    Xr.push(ylags);
+    Xu.push([...ylags, ...xlags]);
+    Y.push(y[t]);
+  }
+  const r = ols(Xr, Y);
+  const u = ols(Xu, Y);
+  if (!r || !u || u.rss <= 0) return null;
+  const d2 = Y.length - (2 * p + 1);
+  const F = (r.rss - u.rss) / p / (u.rss / d2);
+  return { F, pValue: fSurvival(F, p, d2), n: Y.length };
+}
+function partialCorr(x, y, Z) {
+  if (!Z.length) return pearson(x, y);
+  const rx = ols(Z, x);
+  const ry = ols(Z, y);
+  if (!rx || !ry) return null;
+  return pearson(rx.resid, ry.resid);
+}
+function holtDamped(a, h, phi = 0.9) {
+  if (a.length < 20) return null;
+  let best = null;
+  for (const alpha of [0.1, 0.2, 0.3, 0.5, 0.7, 0.9]) {
+    for (const beta of [0.01, 0.05, 0.1, 0.2]) {
+      let l = a[0];
+      let b = a[1] - a[0];
+      let sse = 0;
+      for (let t = 1; t < a.length; t++) {
+        const f = l + phi * b;
+        sse += (a[t] - f) ** 2;
+        const nl = alpha * a[t] + (1 - alpha) * (l + phi * b);
+        b = beta * (nl - l) + (1 - beta) * phi * b;
+        l = nl;
+      }
+      let damp = 0;
+      for (let i = 1; i <= h; i++) damp += phi ** i;
+      const fc = l + damp * b;
+      if (!best || sse < best.sse) best = { forecast: fc, alpha, beta, sse };
+    }
+  }
+  return best;
+}
+function garch11(rets) {
+  const r = rets.filter(isNum);
+  if (r.length < 120) return null;
+  const m = mean(r);
+  const e = r.map((v) => v - m);
+  const uv = e.reduce((s, v) => s + v * v, 0) / e.length;
+  let best = null;
+  for (let alpha = 0.02; alpha <= 0.3001; alpha += 0.02) {
+    for (let beta = 0.5; beta <= 0.98; beta += 0.02) {
+      if (alpha + beta >= 0.995) continue;
+      const omega = uv * (1 - alpha - beta);
+      let s2 = uv;
+      let ll = 0;
+      for (const x of e) {
+        ll += -0.5 * (Math.log(2 * Math.PI * s2) + x * x / s2);
+        s2 = omega + alpha * x * x + beta * s2;
+      }
+      if (!best || ll > best.ll) best = { omega, alpha, beta, sigma2Last: s2, ll };
+    }
+  }
+  return best;
+}
+function garchTermVariance(g, h) {
+  const p = g.alpha + g.beta;
+  const lr = g.omega / (1 - p);
+  let total = 0;
+  for (let k = 1; k <= h; k++) total += lr + p ** (k - 1) * (g.sigma2Last - lr);
+  return total;
+}
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = a + 1831565813 >>> 0;
+    let t = a;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function gaussian(rng) {
+  let u = 0;
+  while (u === 0) u = rng();
+  const v = rng();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+function cholesky(S) {
+  const n2 = S.length;
+  const L = Array.from({ length: n2 }, () => new Array(n2).fill(0));
+  for (let i = 0; i < n2; i++) {
+    for (let j = 0; j <= i; j++) {
+      let s = S[i][j];
+      for (let k = 0; k < j; k++) s -= L[i][k] * L[j][k];
+      if (i === j) {
+        if (s <= 1e-14) return null;
+        L[i][i] = Math.sqrt(s);
+      } else L[i][j] = s / L[j][j];
+    }
+  }
+  return L;
+}
+function trendT(y) {
+  if (y.length < 10) return null;
+  const X = y.map((_, i) => [i]);
+  const o = ols(X, y);
+  if (!o || !(o.se[1] > 0)) return null;
+  return o.beta[1] / o.se[1];
+}
+
+// src/analysis/signals.ts
+var sgn = (v, pos, neg, zero = "\u0646\u0632\u062F\u06CC\u06A9 \u0635\u0641\u0631") => v > 0 ? pos : v < 0 ? neg : zero;
+var pctTxt = (st) => st && isNum(st.pct1y) ? ` (\u0635\u062F\u06A9 \u06CC\u06A9\u200C\u0633\u0627\u0644\u0647 ${st.pct1y.toFixed(0)})` : "";
+var SIGNALS = [
+  // ---------------- A. LME structure & tightness
+  {
+    id: "X_C3",
+    group: "A",
+    label: "\u0627\u0633\u067E\u0631\u062F Cash\u22123M",
+    unit: "USD/t",
+    formula: "LME_CASH \u2212 LME_3M",
+    inputs: [{ id: "LME_CASH" }, { id: "LME_3M", tol: 0 }],
+    f: ([c, m]) => c - m,
+    interp: (v, st) => sgn(v, "\u0628\u06A9\u200C\u0648\u0627\u0631\u0650\u06CC\u0634\u0646: \u062A\u0646\u06AF\u06CC \u0639\u0631\u0636\u0647\u0654 \u0646\u0632\u062F\u06CC\u06A9", "\u06A9\u0627\u0646\u062A\u0627\u0646\u06AF\u0648: \u0639\u0631\u0636\u0647\u0654 \u0646\u0632\u062F\u06CC\u06A9 \u06A9\u0627\u0641\u06CC") + pctTxt(st)
+  },
+  {
+    id: "X_3M_15M",
+    group: "A",
+    label: "\u0634\u06CC\u0628 3M\u221215M",
+    unit: "USD/t",
+    formula: "LME_3M \u2212 LME_15M",
+    inputs: [{ id: "LME_3M" }, { id: "LME_15M", tol: 0 }],
+    f: ([a, b]) => a - b,
+    interp: (v) => sgn(v, "\u0645\u0646\u062D\u0646\u06CC \u0645\u06CC\u0627\u0646\u06CC \u0646\u0632\u0648\u0644\u06CC (\u0628\u06A9\u200C\u0648\u0627\u0631\u0650\u06CC\u0634\u0646)", "\u0645\u0646\u062D\u0646\u06CC \u0645\u06CC\u0627\u0646\u06CC \u0635\u0639\u0648\u062F\u06CC (\u06A9\u0627\u0646\u062A\u0627\u0646\u06AF\u0648)")
+  },
+  {
+    id: "X_DEC27_3M",
+    group: "A",
+    label: "\u0634\u06CC\u0628 DEC27\u22123M",
+    unit: "USD/t",
+    formula: "LME_DEC27 \u2212 LME_3M",
+    inputs: [{ id: "LME_DEC27" }, { id: "LME_3M", tol: 0 }],
+    f: ([a, b]) => a - b,
+    interp: (v) => sgn(v, "\u0628\u0627\u0632\u0627\u0631 \u0642\u06CC\u0645\u062A \u0628\u0644\u0646\u062F\u0645\u062F\u062A \u0628\u0627\u0644\u0627\u062A\u0631 \u0627\u0646\u062A\u0638\u0627\u0631 \u062F\u0627\u0631\u062F (\u06A9\u0627\u0646\u062A\u0627\u0646\u06AF\u0648)", "\u0628\u0627\u0632\u0627\u0631 \u0642\u06CC\u0645\u062A \u0628\u0644\u0646\u062F\u0645\u062F\u062A \u067E\u0627\u06CC\u06CC\u0646\u200C\u062A\u0631 \u0627\u0646\u062A\u0638\u0627\u0631 \u062F\u0627\u0631\u062F")
+  },
+  {
+    id: "X_CARRY_FIN",
+    group: "A",
+    label: "\u0647\u0632\u06CC\u0646\u0647\u0654 \u062A\u0623\u0645\u06CC\u0646 \u0645\u0627\u0644\u06CC \u062D\u0645\u0644 \u06F3\u0645\u0627\u0647\u0647",
+    unit: "USD/t",
+    formula: "LME_CASH \xD7 US_FFR/100 \xD7 carry_days/360 (+ storage \xD7 carry_days)",
+    inputs: [{ id: "LME_CASH" }, { id: "US_FFR", tol: 5 }],
+    params: ["carry_days"],
+    optionalParams: ["lme_storage_usd_t_day"],
+    f: ([c, r], p) => c * r / 100 * (p.carry_days / 360) + p.lme_storage_usd_t_day * p.carry_days,
+    interp: () => "\u0633\u0642\u0641 \u0646\u0638\u0631\u06CC \u06A9\u0627\u0646\u062A\u0627\u0646\u06AF\u0648\u061B \u06A9\u0627\u0646\u062A\u0627\u0646\u06AF\u0648\u06CC \u0646\u0632\u062F\u06CC\u06A9 \u0628\u0647 \u0627\u06CC\u0646 \u0645\u0642\u062F\u0627\u0631 \u06CC\u0639\u0646\u06CC \u0645\u0627\u0632\u0627\u062F"
+  },
+  {
+    id: "X_CONTANGO_VS_CARRY",
+    group: "A",
+    label: "\u06A9\u0627\u0646\u062A\u0627\u0646\u06AF\u0648 \xF7 \u062D\u0645\u0644 \u06A9\u0627\u0645\u0644",
+    unit: "%",
+    formula: "(LME_3M \u2212 LME_CASH) / X_CARRY_FIN \xD7 100",
+    inputs: [{ id: "X_C3" }, { id: "X_CARRY_FIN", tol: 5 }],
+    f: ([c3, carry]) => carry > 0 ? -c3 / carry * 100 : NaN,
+    interp: (v) => v >= 80 ? "\u0646\u0632\u062F\u06CC\u06A9 \u062D\u0645\u0644 \u06A9\u0627\u0645\u0644 \u2192 \u0645\u0627\u0632\u0627\u062F" : v <= 0 ? "\u0628\u06A9\u200C\u0648\u0627\u0631\u0650\u06CC\u0634\u0646 \u2192 \u062A\u0646\u06AF\u06CC" : "\u06A9\u0627\u0646\u062A\u0627\u0646\u06AF\u0648\u06CC \u062C\u0632\u0626\u06CC \u2192 \u062A\u0639\u0627\u062F\u0644"
+  },
+  {
+    id: "X_CWR",
+    group: "A",
+    label: "\u0646\u0633\u0628\u062A \u0648\u0627\u0631\u0627\u0646\u062A \u0627\u0628\u0637\u0627\u0644\u200C\u0634\u062F\u0647 (CWR)",
+    unit: "%",
+    formula: "LME_CANCEL / LME_STOCK \xD7 100",
+    inputs: [{ id: "LME_CANCEL" }, { id: "LME_STOCK", tol: 0 }],
+    f: ([c, s]) => s > 0 ? c / s * 100 : NaN,
+    interp: (v, st) => `${v >= 40 ? "\u062E\u0631\u0648\u062C \u0633\u0646\u06AF\u06CC\u0646 \u0628\u0627\u0631 \u0627\u0632 \u0627\u0646\u0628\u0627\u0631" : "\u062E\u0631\u0648\u062C \u0645\u0639\u0645\u0648\u0644"}${pctTxt(st)}`
+  },
+  {
+    id: "X_VIS_STOCK",
+    group: "A",
+    label: "\u0645\u0648\u062C\u0648\u062F\u06CC \u0642\u0627\u0628\u0644\u200C\u0645\u0634\u0627\u0647\u062F\u0647 LME+SHFE",
+    unit: "t",
+    formula: "LME_STOCK + SHFE_STOCK",
+    inputs: [{ id: "LME_STOCK" }, { id: "SHFE_STOCK", tol: 7 }],
+    f: ([a, b]) => a + b,
+    interp: (v, st) => `\u067E\u0648\u0634\u0634 \u0645\u0648\u062C\u0648\u062F\u06CC \u062C\u0647\u0627\u0646\u06CC \u0642\u0627\u0628\u0644\u200C\u0645\u0634\u0627\u0647\u062F\u0647${pctTxt(st)}`
+  },
+  // ---------------- B. Shanghai vs London
+  {
+    id: "X_SHFE_LME",
+    group: "B",
+    label: "\u0646\u0633\u0628\u062A SHFE/LME",
+    unit: "ratio",
+    formula: "SHFE_AL / (LME_3M \xD7 USDCNY)",
+    inputs: [{ id: "SHFE_AL" }, { id: "LME_3M", tol: 3 }, { id: "USDCNY", tol: 3 }],
+    f: ([s, l, fx]) => s / (l * fx),
+    interp: (v, st) => `\u0647\u0631 \u062F\u0644\u0627\u0631 LME \u0645\u0639\u0627\u062F\u0644 ${v.toFixed(3)} \u062F\u0644\u0627\u0631 SHFE \u0628\u0627 \u0645\u0627\u0644\u06CC\u0627\u062A${pctTxt(st)}`
+  },
+  {
+    id: "X_IMP_ARB",
+    group: "B",
+    label: "\u067E\u0646\u062C\u0631\u0647\u0654 \u0622\u0631\u0628\u06CC\u062A\u0631\u0627\u0698 \u0648\u0627\u0631\u062F\u0627\u062A \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645",
+    unit: "CNY/t",
+    formula: "SHFE_AL \u2212 [(LME_CASH + YANGSHAN_PREM + al_import_freight) \xD7 USDCNY \xD7 (1+VAT) \xD7 (1+tariff) + port]",
+    inputs: [{ id: "SHFE_AL" }, { id: "LME_CASH", tol: 3 }, { id: "YANGSHAN_PREM", tol: 10 }, { id: "USDCNY", tol: 3 }],
+    params: ["cn_vat"],
+    optionalParams: ["al_import_freight_usd_t", "cn_tariff_al_import", "cn_port_cost_al_cny_t"],
+    f: ([s, l, ys, fx], p) => s - ((l + ys + p.al_import_freight_usd_t) * fx * (1 + p.cn_vat) * (1 + p.cn_tariff_al_import) + p.cn_port_cost_al_cny_t),
+    interp: (v) => sgn(v, "\u067E\u0646\u062C\u0631\u0647\u0654 \u0648\u0627\u0631\u062F\u0627\u062A \u0628\u0627\u0632: \u0641\u0644\u0632 \u0628\u0647 \u0686\u06CC\u0646 \u06A9\u0634\u06CC\u062F\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F (\u062D\u0645\u0627\u06CC\u062A \u0627\u0632 LME)", "\u067E\u0646\u062C\u0631\u0647\u0654 \u0648\u0627\u0631\u062F\u0627\u062A \u0628\u0633\u062A\u0647")
+  },
+  {
+    id: "X_IMP_ARB_UB",
+    group: "B",
+    label: "\u0622\u0631\u0628\u06CC\u062A\u0631\u0627\u0698 \u0648\u0627\u0631\u062F\u0627\u062A (\u06A9\u0631\u0627\u0646 \u0628\u0627\u0644\u0627\u060C \u0628\u062F\u0648\u0646 \u067E\u0631\u06CC\u0645\u06CC\u0648\u0645/\u062D\u0645\u0644/\u0628\u0646\u062F\u0631)",
+    unit: "CNY/t",
+    formula: "SHFE_AL \u2212 LME_CASH \xD7 USDCNY \xD7 (1+VAT) \xD7 (1+tariff)",
+    inputs: [{ id: "SHFE_AL" }, { id: "LME_CASH", tol: 3 }, { id: "USDCNY", tol: 3 }],
+    params: ["cn_vat"],
+    optionalParams: ["cn_tariff_al_import"],
+    f: ([s, l, fx], p) => s - l * fx * (1 + p.cn_vat) * (1 + p.cn_tariff_al_import),
+    interp: (v) => v < 0 ? "\u062D\u062A\u06CC \u0628\u062F\u0648\u0646 \u067E\u0631\u06CC\u0645\u06CC\u0648\u0645 \u0648 \u062D\u0645\u0644\u060C \u0648\u0627\u0631\u062F\u0627\u062A \u0632\u06CC\u0627\u0646\u200C\u062F\u0647 \u0627\u0633\u062A \u2192 \u067E\u0646\u062C\u0631\u0647 \u0642\u0637\u0639\u0627\u064B \u0628\u0633\u062A\u0647" : "\u06A9\u0631\u0627\u0646 \u0628\u0627\u0644\u0627 \u0645\u062B\u0628\u062A\u061B \u0628\u0627\u0632 \u0628\u0648\u062F\u0646 \u0648\u0627\u0642\u0639\u06CC \u0628\u0647 \u067E\u0631\u06CC\u0645\u06CC\u0648\u0645 \u06CC\u0627\u0646\u06AF\u0634\u0627\u0646 \u0628\u0633\u062A\u06AF\u06CC \u062F\u0627\u0631\u062F"
+  },
+  // ---------------- C. Alumina (trader core)
+  {
+    id: "X_AO_BASIS",
+    group: "C",
+    label: "\u0645\u0628\u0646\u0627\u06CC \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 (\u0645\u062D\u0627\u0633\u0628\u0627\u062A\u06CC)",
+    unit: "CNY/t",
+    formula: "SMM_AO \u2212 SHFE_AO",
+    inputs: [{ id: "SMM_AO" }, { id: "SHFE_AO", tol: 1 }],
+    f: ([a, b]) => a - b,
+    interp: (v) => sgn(v, "\u0627\u0633\u067E\u0627\u062A \u0628\u0627\u0644\u0627\u062A\u0631 \u0627\u0632 \u0622\u062A\u06CC: \u062A\u0646\u06AF\u06CC \u0641\u06CC\u0632\u06CC\u06A9\u06CC", "\u0622\u062A\u06CC \u0628\u0627\u0644\u0627\u062A\u0631 \u0627\u0632 \u0627\u0633\u067E\u0627\u062A: \u0641\u0631\u0627\u0648\u0627\u0646\u06CC \u0641\u06CC\u0632\u06CC\u06A9\u06CC")
+  },
+  {
+    id: "X_AO_CFR",
+    group: "C",
+    label: "\u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0648\u0627\u0631\u062F\u0627\u062A\u06CC CFR \u0686\u06CC\u0646",
+    unit: "USD/t",
+    formula: "WA_FOB + AUS_FRT",
+    inputs: [{ id: "WA_FOB" }, { id: "AUS_FRT", tol: 7 }],
+    f: ([a, b]) => a + b,
+    interp: () => "\u0647\u0632\u06CC\u0646\u0647\u0654 \u062A\u062D\u0648\u06CC\u0644 \u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0627\u0633\u062A\u0631\u0627\u0644\u06CC\u0627 \u062F\u0631 \u0628\u0646\u062F\u0631 \u0686\u06CC\u0646"
+  },
+  {
+    id: "X_AO_IMP_PARITY",
+    group: "C",
+    label: "\u0628\u0631\u0627\u0628\u0631\u06CC \u0648\u0627\u0631\u062F\u0627\u062A \u0622\u0644\u0648\u0645\u06CC\u0646\u0627",
+    unit: "CNY/t",
+    formula: "X_AO_CFR \xD7 USDCNY \xD7 (1+VAT) \xD7 (1+tariff_ao) + port_ao",
+    inputs: [{ id: "X_AO_CFR" }, { id: "USDCNY", tol: 3 }],
+    params: ["cn_vat"],
+    optionalParams: ["cn_tariff_ao_import", "cn_port_cost_ao_cny_t"],
+    f: ([cfr, fx], p) => cfr * fx * (1 + p.cn_vat) * (1 + p.cn_tariff_ao_import) + p.cn_port_cost_ao_cny_t,
+    interp: () => "\u0642\u06CC\u0645\u062A \u0645\u0639\u0627\u062F\u0644 \u062F\u0627\u062E\u0644\u06CC \u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0648\u0627\u0631\u062F\u0627\u062A\u06CC"
+  },
+  {
+    id: "X_AO_IMP_GAP",
+    group: "C",
+    label: "SMM_AO \u0645\u0646\u0647\u0627\u06CC \u0628\u0631\u0627\u0628\u0631\u06CC \u0648\u0627\u0631\u062F\u0627\u062A",
+    unit: "CNY/t",
+    formula: "SMM_AO \u2212 X_AO_IMP_PARITY",
+    inputs: [{ id: "SMM_AO" }, { id: "X_AO_IMP_PARITY", tol: 7 }],
+    f: ([a, b]) => a - b,
+    interp: (v) => sgn(v, "\u0642\u06CC\u0645\u062A \u062F\u0627\u062E\u0644\u06CC \u0628\u0627\u0644\u0627\u062A\u0631 \u0627\u0632 \u0648\u0627\u0631\u062F\u0627\u062A: \u067E\u0646\u062C\u0631\u0647\u0654 \u0648\u0627\u0631\u062F\u0627\u062A \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 \u0628\u0627\u0632 (\u0641\u0634\u0627\u0631 \u0646\u0632\u0648\u0644\u06CC \u0628\u0631 \u0686\u06CC\u0646)", "\u0648\u0627\u0631\u062F\u0627\u062A \u06AF\u0631\u0627\u0646\u200C\u062A\u0631 \u0627\u0632 \u062F\u0627\u062E\u0644: \u0628\u0627\u0632\u0627\u0631 \u062F\u0627\u062E\u0644\u06CC \u062E\u0648\u062F\u06A9\u0641\u0627/\u0627\u0631\u0632\u0627\u0646")
+  },
+  {
+    id: "X_AO_EXP_PARITY",
+    group: "C",
+    label: "\u0628\u0631\u0627\u0628\u0631\u06CC \u0635\u0627\u062F\u0631\u0627\u062A \u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0686\u06CC\u0646 (USD)",
+    unit: "USD/t",
+    formula: "SMM_AO / (1+VAT) / USDCNY",
+    inputs: [{ id: "SMM_AO" }, { id: "USDCNY", tol: 3 }],
+    params: ["cn_vat"],
+    f: ([a, fx], p) => a / (1 + p.cn_vat) / fx,
+    interp: () => "\u0642\u06CC\u0645\u062A \u062F\u0644\u0627\u0631\u06CC \u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0686\u06CC\u0646 \u0628\u062F\u0648\u0646 VAT"
+  },
+  {
+    id: "X_AO_EXP_GAP",
+    group: "C",
+    label: "\u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0686\u06CC\u0646 \u0645\u0646\u0647\u0627\u06CC FOB \u0627\u0633\u062A\u0631\u0627\u0644\u06CC\u0627",
+    unit: "USD/t",
+    formula: "X_AO_EXP_PARITY \u2212 WA_FOB",
+    inputs: [{ id: "X_AO_EXP_PARITY" }, { id: "WA_FOB", tol: 7 }],
+    f: ([a, b]) => a - b,
+    interp: (v) => sgn(v, "\u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0686\u06CC\u0646 \u062F\u0631 \u0628\u0627\u0632\u0627\u0631 \u062C\u0647\u0627\u0646\u06CC \u06AF\u0631\u0627\u0646 \u0627\u0633\u062A", "\u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0686\u06CC\u0646 \u062F\u0631 \u0628\u0627\u0632\u0627\u0631 \u062C\u0647\u0627\u0646\u06CC \u0627\u0631\u0632\u0627\u0646 \u0627\u0633\u062A (\u0645\u0632\u06CC\u062A \u062E\u0631\u06CC\u062F \u0627\u0632 \u0686\u06CC\u0646)")
+  },
+  {
+    id: "X_AO_AL_RATIO",
+    group: "C",
+    label: "\u0646\u0633\u0628\u062A \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 \u0628\u0647 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 (SMM)",
+    unit: "%",
+    formula: "SMM_AO / SHFE_AL \xD7 100",
+    inputs: [{ id: "SMM_AO" }, { id: "SHFE_AL", tol: 1 }],
+    f: ([a, b]) => b > 0 ? a / b * 100 : NaN,
+    interp: (v, st) => `\u0633\u0647\u0645 \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 \u0627\u0632 \u0642\u06CC\u0645\u062A \u0641\u0644\u0632${pctTxt(st)}`
+  },
+  {
+    id: "X_AO_AL_RATIO_SHFE",
+    group: "C",
+    label: "\u0646\u0633\u0628\u062A \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 \u0628\u0647 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 (SHFE)",
+    unit: "%",
+    formula: "SHFE_AO / SHFE_AL \xD7 100",
+    inputs: [{ id: "SHFE_AO" }, { id: "SHFE_AL", tol: 0 }],
+    f: ([a, b]) => b > 0 ? a / b * 100 : NaN,
+    interp: (v, st) => `\u0647\u0645\u200C\u062A\u0627\u0631\u06CC\u062E \u0627\u0632 \u062F\u0648 \u0642\u0631\u0627\u0631\u062F\u0627\u062F SHFE${pctTxt(st)}`
+  },
+  // ---------------- D. Cost curve & margins
+  {
+    id: "X_SMELT_AO_SHARE",
+    group: "D",
+    label: "\u0633\u0647\u0645 \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 \u0627\u0632 \u0642\u06CC\u0645\u062A \u0634\u0645\u0634 (\u03B1\xB7SHFE_AO/SHFE_AL)",
+    unit: "%",
+    formula: "\u03B1 \xD7 SHFE_AO / SHFE_AL \xD7 100",
+    inputs: [{ id: "SHFE_AO" }, { id: "SHFE_AL", tol: 0 }],
+    params: ["smelt_ao_t_per_t"],
+    f: ([a, b], p) => p.smelt_ao_t_per_t * a / b * 100,
+    interp: (v, st) => `\u0647\u0631\u0686\u0647 \u06A9\u0645\u062A\u0631\u060C \u062D\u0627\u0634\u06CC\u0647\u0654 \u0630\u0648\u0628\u200C\u06AF\u0631 \u0686\u06CC\u0646\u06CC \u0628\u0627\u0632\u062A\u0631${pctTxt(st)}`
+  },
+  {
+    id: "X_SMELT_COST_CN",
+    group: "D",
+    label: "\u0647\u0632\u06CC\u0646\u0647\u0654 \u0646\u0642\u062F\u06CC \u0630\u0648\u0628 \u0686\u06CC\u0646",
+    unit: "CNY/t",
+    formula: "\u03B1\xB7SMM_AO + \u03B2\xB7CN_POWER + \u03B3\xB7ANODE_TENDER + other",
+    inputs: [{ id: "SMM_AO" }, { id: "CN_POWER", tol: 45 }, { id: "ANODE_TENDER", tol: 45 }],
+    params: ["smelt_ao_t_per_t", "smelt_kwh_per_t", "smelt_anode_t_per_t", "smelt_other_cny_t"],
+    f: ([ao, pw, an], p) => p.smelt_ao_t_per_t * ao + p.smelt_kwh_per_t * pw + p.smelt_anode_t_per_t * an + p.smelt_other_cny_t,
+    interp: () => "\u0647\u0632\u06CC\u0646\u0647\u0654 \u0646\u0642\u062F\u06CC \u062A\u062E\u0645\u06CC\u0646\u06CC (\u0636\u0631\u0627\u06CC\u0628 \u0627\u0632 config)"
+  },
+  {
+    id: "X_SMELT_MARGIN_CN",
+    group: "D",
+    label: "\u062D\u0627\u0634\u06CC\u0647\u0654 \u0630\u0648\u0628\u200C\u06AF\u0631 \u0686\u06CC\u0646",
+    unit: "CNY/t",
+    formula: "SHFE_AL \u2212 X_SMELT_COST_CN",
+    inputs: [{ id: "SHFE_AL" }, { id: "X_SMELT_COST_CN", tol: 7 }],
+    f: ([a, b]) => a - b,
+    interp: (v) => sgn(v, "\u0630\u0648\u0628 \u0633\u0648\u062F\u062F\u0647", "\u0630\u0648\u0628 \u0632\u06CC\u0627\u0646\u200C\u062F\u0647 \u2192 \u0631\u06CC\u0633\u06A9 \u06A9\u0627\u0647\u0634 \u062A\u0648\u0644\u06CC\u062F")
+  },
+  {
+    id: "X_REFINE_BAUX_CNY",
+    group: "D",
+    label: "\u062C\u0632\u0621 \u0628\u0648\u06A9\u0633\u06CC\u062A \u062F\u0631 \u0647\u0632\u06CC\u0646\u0647\u0654 \u067E\u0627\u0644\u0627\u06CC\u0634",
+    unit: "CNY/t",
+    formula: "\u03B4 \xD7 BAUX_CIF \xD7 USDCNY",
+    inputs: [{ id: "BAUX_CIF" }, { id: "USDCNY", tol: 7 }],
+    params: ["refine_baux_t_per_t"],
+    f: ([b, fx], p) => p.refine_baux_t_per_t * b * fx,
+    interp: () => "\u0641\u0642\u0637 \u0628\u0648\u06A9\u0633\u06CC\u062A\u061B \u0633\u0648\u062F \u0633\u0648\u0632\u0622\u0648\u0631 \u0648 \u0627\u0646\u0631\u0698\u06CC \u062C\u062F\u0627 \u0644\u0627\u0632\u0645 \u0627\u0633\u062A"
+  },
+  {
+    id: "X_REFINE_MARGIN_CN",
+    group: "D",
+    label: "\u062D\u0627\u0634\u06CC\u0647\u0654 \u067E\u0627\u0644\u0627\u06CC\u0634\u06AF\u0627\u0647 \u0686\u06CC\u0646",
+    unit: "CNY/t",
+    formula: "SMM_AO \u2212 (X_REFINE_BAUX_CNY + caustic + energy + other)",
+    inputs: [{ id: "SMM_AO" }, { id: "X_REFINE_BAUX_CNY", tol: 10 }, { id: "CAUSTIC_SODA", tol: 10 }],
+    params: ["refine_caustic_t_per_t", "refine_energy_cny_t", "refine_other_cny_t"],
+    f: ([ao, bx, cs], p) => ao - (bx + p.refine_caustic_t_per_t * cs + p.refine_energy_cny_t + p.refine_other_cny_t),
+    interp: (v) => sgn(v, "\u067E\u0627\u0644\u0627\u06CC\u0634 \u0633\u0648\u062F\u062F\u0647", "\u067E\u0627\u0644\u0627\u06CC\u0634 \u0632\u06CC\u0627\u0646\u200C\u062F\u0647 \u2192 \u06A9\u0641 \u0642\u06CC\u0645\u062A \u0622\u0644\u0648\u0645\u06CC\u0646\u0627")
+  },
+  // ---------------- F. physical premiums & energy
+  {
+    id: "X_ROT_DUTY",
+    group: "F",
+    label: "\u0627\u062B\u0631 \u0639\u0648\u0627\u0631\u0636 \u0631\u0648\u062A\u0631\u062F\u0627\u0645 (DUP\u2212DP)",
+    unit: "USD/t",
+    formula: "ROT_DUP \u2212 ROT_DP",
+    inputs: [{ id: "ROT_DUP" }, { id: "ROT_DP", tol: 10 }],
+    f: ([a, b]) => a - b,
+    interp: (v) => sgn(v, "\u0641\u0644\u0632 \u06AF\u0645\u0631\u06A9\u200C\u0646\u0634\u062F\u0647 \u06AF\u0631\u0627\u0646\u200C\u062A\u0631 \u0627\u0632 \u06AF\u0645\u0631\u06A9\u200C\u0634\u062F\u0647 (\u063A\u06CC\u0631\u0639\u0627\u062F\u06CC)", "\u062A\u0641\u0627\u0648\u062A \u0646\u0627\u0634\u06CC \u0627\u0632 \u0639\u0648\u0627\u0631\u0636/\u062A\u0639\u0631\u0641\u0647")
+  },
+  {
+    id: "X_MWP_USD",
+    group: "F",
+    label: "\u067E\u0631\u06CC\u0645\u06CC\u0648\u0645 \u0645\u06CC\u062F\u0648\u0633\u062A \u0628\u0647 \u062F\u0644\u0627\u0631/\u062A\u0646",
+    unit: "USD/t",
+    formula: "MWP \xD7 22.0462",
+    inputs: [{ id: "MWP" }],
+    f: ([m]) => uscLbToUsdT(m),
+    interp: (v, st) => `\u062A\u0646\u06AF\u06CC \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0622\u0645\u0631\u06CC\u06A9\u0627${pctTxt(st)}`
+  },
+  {
+    id: "X_EUA_USD",
+    group: "F",
+    label: "\u06A9\u0631\u0628\u0646 \u0627\u0631\u0648\u067E\u0627 \u0628\u0647 \u062F\u0644\u0627\u0631",
+    unit: "USD/t CO2",
+    formula: "EUA \xD7 EURUSD",
+    inputs: [{ id: "EUA" }, { id: "EURUSD", tol: 3 }],
+    f: ([e, fx]) => e * fx,
+    interp: (v, st) => `\u0641\u0634\u0627\u0631 \u0647\u0632\u06CC\u0646\u0647 \u0628\u0631 \u0630\u0648\u0628\u200C\u06AF\u0631\u0627\u0646 \u0627\u0631\u0648\u067E\u0627\u06CC\u06CC${pctTxt(st)}`
+  },
+  // ---------------- H. Iran parity
+  {
+    id: "X_IME_USD",
+    group: "H",
+    label: "\u0634\u0645\u0634 \u0628\u0648\u0631\u0633 \u06A9\u0627\u0644\u0627 \u0628\u0647 \u062F\u0644\u0627\u0631 (\u0646\u0631\u062E \u0645\u0631\u06A9\u0632 \u0645\u0628\u0627\u062F\u0644\u0647)",
+    unit: "USD/t",
+    formula: "IME_AL \xD7 1000 / IRR_CEX (\u0647\u0631 \u062F\u0648 \u062A\u0648\u0645\u0627\u0646)",
+    inputs: [{ id: "IME_AL" }, { id: "IRR_CEX", tol: 7 }],
+    f: ([i, fx]) => i * 1e3 / fx,
+    interp: () => "\u0628\u0631\u0627\u0628\u0631\u06CC \u062F\u0644\u0627\u0631\u06CC \u0639\u0631\u0636\u0647\u0654 \u0628\u0648\u0631\u0633 \u06A9\u0627\u0644\u0627"
+  },
+  {
+    id: "X_IME_PREM",
+    group: "H",
+    label: "\u067E\u0631\u06CC\u0645\u06CC\u0648\u0645/\u062A\u062E\u0641\u06CC\u0641 \u0628\u0648\u0631\u0633 \u06A9\u0627\u0644\u0627 \u0646\u0633\u0628\u062A \u0628\u0647 LME Cash",
+    unit: "USD/t",
+    formula: "X_IME_USD \u2212 LME_CASH",
+    inputs: [{ id: "X_IME_USD" }, { id: "LME_CASH", tol: 7 }],
+    f: ([a, b]) => a - b,
+    interp: (v) => sgn(v, "\u0628\u0648\u0631\u0633 \u06A9\u0627\u0644\u0627 \u0628\u0627 \u067E\u0631\u06CC\u0645\u06CC\u0648\u0645 \u0645\u0639\u0627\u0645\u0644\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F", "\u0628\u0648\u0631\u0633 \u06A9\u0627\u0644\u0627 \u0628\u0627 \u062A\u062E\u0641\u06CC\u0641 \u0645\u0639\u0627\u0645\u0644\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F")
+  },
+  {
+    id: "X_FX_GAP",
+    group: "H",
+    label: "\u0634\u06A9\u0627\u0641 \u062F\u0644\u0627\u0631 \u0622\u0632\u0627\u062F/\u0645\u0631\u06A9\u0632 \u0645\u0628\u0627\u062F\u0644\u0647",
+    unit: "%",
+    formula: "(IRR_FREE / IRR_CEX \u2212 1) \xD7 100",
+    inputs: [{ id: "IRR_FREE" }, { id: "IRR_CEX", tol: 2 }],
+    f: ([a, b]) => (a / b - 1) * 100,
+    interp: (v, st) => `\u0631\u06CC\u0633\u06A9 \u0627\u0631\u0632\u06CC \u062F\u0627\u062E\u0644\u06CC${pctTxt(st)}`
+  }
+];
+function seriesStats(h, cfg2) {
+  if (!h.length) return null;
+  const v = h.map((p) => p[1]);
+  const last = v[v.length - 1];
+  const W = cfg2.windows;
+  const positive = v.every((x) => x > 0);
+  const chg = (k) => v.length > k ? positive ? (last / v[v.length - 1 - k] - 1) * 100 : last - v[v.length - 1 - k] : null;
+  const rets = positive ? logReturns(v) : diffs(v);
+  const vol = positive ? realizedVol(rets, W.vol) : (() => {
+    const w = rets.slice(-W.vol);
+    return w.length >= 10 ? std(w) * Math.sqrt(252) : null;
+  })();
+  const yr = v.slice(-W.pct_days);
+  const pct = yr.length >= 60 ? percentileRank(yr, last) : null;
+  let regime = "insufficient";
+  let breakFlag = false;
+  if (v.length >= 60) {
+    const t = trendT(positive ? v.slice(-60).map(Math.log) : v.slice(-60));
+    const vols = [];
+    for (let i = W.vol; i <= rets.length; i += 5) {
+      const w = rets.slice(i - W.vol, i).filter(isNum);
+      if (w.length >= 10) vols.push(std(w));
+    }
+    const curV = std(rets.slice(-W.vol).filter(isNum));
+    const vp = vols.length >= 10 ? percentileRank(vols, curV) : null;
+    if (vp !== null && vp >= 85) regime = "high-vol";
+    else if (t !== null && t > 2.5) regime = "trend-up";
+    else if (t !== null && t < -2.5) regime = "trend-down";
+    else regime = "range";
+    const sv = std(rets.slice(-W.break_short).filter(isNum));
+    const lv = std(rets.slice(-W.break_long, -W.break_short).filter(isNum));
+    breakFlag = isNum(sv) && isNum(lv) && lv > 0 && sv / lv >= W.break_vol_ratio;
+  }
+  const hi = Math.max(...yr.slice(0, -1));
+  const lo = Math.min(...yr.slice(0, -1));
+  const levelBreak = yr.length >= 60 ? last > hi ? "above-1y-high" : last < lo ? "below-1y-low" : null : null;
+  return {
+    n: v.length,
+    last,
+    d1: chg(1),
+    d5: chg(5),
+    d21: chg(21),
+    z60: zLast(v, W.z_short),
+    z250: zLast(v, W.z_long),
+    pct1y: pct,
+    vol20: vol,
+    regime,
+    breakFlag,
+    levelBreak
+  };
+}
+var SignalEngine = class {
+  constructor(da, cfg2) {
+    this.da = da;
+    this.cfg = cfg2;
+    this.params = new Params(cfg2);
+  }
+  da;
+  cfg;
+  params;
+  results = /* @__PURE__ */ new Map();
+  series(id) {
+    const s = this.results.get(id);
+    if (s) return s.history.map(([date, v]) => ({ date, v, src: "CALC" }));
+    return this.da.hist(id);
+  }
+  latest(id) {
+    const s = this.results.get(id);
+    if (s) return s.value;
+    return this.da.val(id);
+  }
+  run(defs = SIGNALS) {
+    for (const d of defs) this.results.set(d.id, this.evalOne(d));
+    return this.results;
+  }
+  evalOne(d) {
+    const missing = [];
+    const p = {};
+    const usedParams = [];
+    for (const k of d.params || []) {
+      const pv = this.params.get(k);
+      if (pv.v === null) missing.push({ id: k, reason: "\u067E\u0627\u0631\u0627\u0645\u062A\u0631 \u0644\u0627\u0632\u0645 \u062F\u0631 config \u062A\u0639\u0631\u06CC\u0641/\u062A\u0623\u06CC\u06CC\u062F \u0646\u0634\u062F\u0647" });
+      else {
+        p[k] = pv.v;
+        usedParams.push(k);
+      }
+    }
+    const partial = [];
+    for (const k of d.optionalParams || []) {
+      const pv = this.params.get(k);
+      if (pv.v === null) {
+        p[k] = 0;
+        partial.push(k);
+      } else {
+        p[k] = pv.v;
+        usedParams.push(k);
+      }
+    }
+    const latest = d.inputs.map((i) => this.latest(i.id));
+    latest.forEach((t, k) => {
+      if (!t) missing.push({ id: d.inputs[k].id, reason: "\u062F\u0627\u062F\u0647 \u0646\u062F\u0627\u0631\u062F" });
+    });
+    const base = { id: d.id, group: d.group, label: d.label, unit: d.unit, formula: d.formula, value: null, missing, history: [], stats: null, interp: "" };
+    if (missing.length) return base;
+    const anchor = this.series(d.inputs[0].id);
+    const rows = alignOn(anchor, d.inputs.slice(1).map((i) => ({ s: this.series(i.id), tol: i.tol ?? 0 })));
+    const hist = [];
+    for (const r of rows) {
+      const x = d.f(r.vals, p);
+      if (Number.isFinite(x)) hist.push([r.date, x]);
+    }
+    base.history = hist;
+    const inputs = latest;
+    const tsMs = inputs.map((t) => Date.parse(t.ts));
+    let value;
+    let ts;
+    let fresh = worstFreshness(inputs.map((t) => t.fresh));
+    const maxTol = Math.max(1, ...d.inputs.map((i) => i.tol ?? 0));
+    const gapDays = (Math.max(...tsMs) - Math.min(...tsMs)) / 864e5;
+    let alignNote = "";
+    if (hist.length) {
+      const [hd, hv] = hist[hist.length - 1];
+      value = hv;
+      ts = `${hd}T16:00:00Z`;
+      const newest = new Date(Math.max(...tsMs)).toISOString().slice(0, 10);
+      if (newest > hd) alignNote = `\u0648\u0631\u0648\u062F\u06CC \u062C\u062F\u06CC\u062F\u062A\u0631 (${newest}) \u0647\u0646\u0648\u0632 \u0647\u0645\u200C\u062A\u0627\u0631\u06CC\u062E \u0646\u062F\u0627\u0631\u062F`;
+      const ageDays = (this.da.nowMs() - Date.parse(ts)) / 864e5;
+      if (ageDays > (this.cfg.freshness_days.d ?? 4) && !["SNAP", "SIM"].includes(fresh)) fresh = "STALE";
+    } else {
+      value = d.f(inputs.map((t) => t.v), p);
+      ts = new Date(Math.min(...tsMs)).toISOString();
+      if (gapDays > maxTol + 0.5) fresh = "MIS";
+    }
+    if (!Number.isFinite(value)) {
+      missing.push({ id: d.id, reason: "\u0646\u062A\u06CC\u062C\u0647\u0654 \u0646\u0627\u0645\u0639\u062A\u0628\u0631 (\u062A\u0642\u0633\u06CC\u0645 \u0628\u0631 \u0635\u0641\u0631 \u06CC\u0627 NaN)" });
+      return base;
+    }
+    for (const k of partial) missing.push({ id: k, reason: "\u067E\u0627\u0631\u0627\u0645\u062A\u0631 \u0627\u062E\u062A\u06CC\u0627\u0631\u06CC \u062A\u0639\u0631\u06CC\u0641 \u0646\u0634\u062F\u0647\u061B \u0635\u0641\u0631 \u0641\u0631\u0636 \u0634\u062F \u2192 \u0646\u062A\u06CC\u062C\u0647 \xAB\u062C\u0632\u0626\u06CC\xBB \u0627\u0633\u062A" });
+    const w = Math.min(...inputs.map((t) => t.w)) * (fresh === "MIS" ? this.cfg.quality_weights.MIS ?? 0.2 : 1);
+    const st = seriesStats(hist, this.cfg);
+    base.value = {
+      id: d.id,
+      v: value,
+      unit: d.unit,
+      ts,
+      src: "CALC",
+      fresh,
+      w,
+      label: "inference",
+      formula: d.formula,
+      inputs,
+      note: [usedParams.length ? `params: ${usedParams.join(", ")}` : "", partial.length ? `partial: ${partial.join(", ")}` : "", alignNote].filter(Boolean).join(" \xB7 ") || void 0
+    };
+    base.stats = st;
+    base.interp = d.interp(value, st);
+    return base;
+  }
+};
+
+// src/analysis/regimes.ts
+function stOf(da, cfg2, id) {
+  const h = da.hist(id).map((p) => [p.date, p.v]);
+  return seriesStats(h, cfg2);
+}
+var f1 = (x, d = 1) => typeof x === "number" && Number.isFinite(x) ? x.toFixed(d) : "\u2014";
+function computeRegimes(da, cfg2, sig) {
+  const out = [];
+  {
+    const ev = [];
+    let s = 0;
+    let n2 = 0;
+    const c3 = sig.get("X_C3");
+    if (c3?.value) {
+      n2++;
+      ev.push(`X_C3=${f1(c3.value.v)} USD/t (${c3.value.ts.slice(0, 10)}), \u0635\u062F\u06A9 \u06CC\u06A9\u200C\u0633\u0627\u0644\u0647 ${f1(c3.stats?.pct1y, 0)}`);
+      s += c3.value.v > 0 ? 1 : -1;
+      if ((c3.stats?.pct1y ?? 50) >= 80) s += 1;
+      if ((c3.stats?.pct1y ?? 50) <= 20) s -= 1;
+    }
+    const cvc = sig.get("X_CONTANGO_VS_CARRY");
+    if (cvc?.value) {
+      n2++;
+      ev.push(`\u06A9\u0627\u0646\u062A\u0627\u0646\u06AF\u0648/\u062D\u0645\u0644=${f1(cvc.value.v)}%`);
+      if (cvc.value.v >= 80) s -= 2;
+    }
+    const cwr = sig.get("X_CWR");
+    if (cwr?.value && cwr.value.fresh !== "MIS") {
+      n2++;
+      ev.push(`CWR=${f1(cwr.value.v)}%`);
+      if ((cwr.stats?.pct1y ?? 50) >= 80) s += 0.5;
+    }
+    const stk = stOf(da, cfg2, "LME_STOCK");
+    if (stk && stk.d21 !== null) {
+      n2++;
+      ev.push(`LME_STOCK \u039421\u0631\u0648\u0632=${f1(stk.d21)}%`);
+      s += stk.d21 < 0 ? 0.5 : -0.5;
+    }
+    out.push({ segment: "\u0633\u0627\u062E\u062A\u0627\u0631 LME", label: n2 === 0 ? "\u0646\u0627\u0645\u0639\u06CC\u0646" : s >= 1.5 ? "\u062A\u0646\u06AF" : s <= -1 ? "\u0645\u0627\u0632\u0627\u062F" : "\u0645\u062A\u0639\u0627\u062F\u0644", score: s, evidence: ev, confidence: n2 >= 3 ? "\u0628\u0627\u0644\u0627" : n2 === 2 ? "\u0645\u062A\u0648\u0633\u0637" : "\u067E\u0627\u06CC\u06CC\u0646" });
+  }
+  {
+    const ev = [];
+    let s = 0;
+    let n2 = 0;
+    const ao = stOf(da, cfg2, "SHFE_AO");
+    if (ao && ao.z60 !== null) {
+      n2++;
+      ev.push(`SHFE_AO z60=${f1(ao.z60, 2)}\u060C \u039421=${f1(ao.d21)}%`);
+      s += ao.z60 > 1 ? 1 : ao.z60 < -1 ? -1 : 0;
+    }
+    const w = stOf(da, cfg2, "AO_WARRANT");
+    if (w && w.d21 !== null) {
+      n2++;
+      ev.push(`AO_WARRANT \u039421=${f1(w.d21)}%`);
+      s += w.d21 < 0 ? 0.5 : -0.5;
+    }
+    const b = sig.get("X_AO_BASIS");
+    if (b?.value && b.value.fresh !== "MIS") {
+      n2++;
+      ev.push(`\u0645\u0628\u0646\u0627=${f1(b.value.v)} CNY/t`);
+      s += b.value.v > 0 ? 0.5 : -0.5;
+    }
+    const cs = stOf(da, cfg2, "CN_AO_STOCK");
+    if (cs && cs.d21 !== null) {
+      n2++;
+      ev.push(`CN_AO_STOCK \u039421=${f1(cs.d21)}%`);
+      s += cs.d21 < 0 ? 0.5 : -0.5;
+    }
+    const r = sig.get("X_AO_AL_RATIO_SHFE");
+    if (r?.stats?.pct1y !== null && r?.stats?.pct1y !== void 0) ev.push(`AO/AL (SHFE) \u0635\u062F\u06A9 ${f1(r.stats.pct1y, 0)}`);
+    out.push({ segment: "\u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0686\u06CC\u0646", label: n2 === 0 ? "\u0646\u0627\u0645\u0639\u06CC\u0646" : s >= 1 ? "\u06A9\u0645\u0628\u0648\u062F" : s <= -1 ? "\u0645\u0627\u0632\u0627\u062F" : "\u062A\u0639\u0627\u062F\u0644", score: s, evidence: ev, confidence: n2 >= 3 ? "\u0628\u0627\u0644\u0627" : n2 === 2 ? "\u0645\u062A\u0648\u0633\u0637" : "\u067E\u0627\u06CC\u06CC\u0646" });
+  }
+  {
+    const full = sig.get("X_IMP_ARB");
+    const ub = sig.get("X_IMP_ARB_UB");
+    if (full?.value) {
+      out.push({ segment: "\u0622\u0631\u0628\u06CC\u062A\u0631\u0627\u0698 \u0648\u0627\u0631\u062F\u0627\u062A \u0686\u06CC\u0646", label: full.value.v > 0 ? "\u067E\u0646\u062C\u0631\u0647 \u0628\u0627\u0632" : "\u067E\u0646\u062C\u0631\u0647 \u0628\u0633\u062A\u0647", score: full.value.v, evidence: [`X_IMP_ARB=${f1(full.value.v, 0)} CNY/t`], confidence: "\u0645\u062A\u0648\u0633\u0637" });
+    } else if (ub?.value) {
+      const closed = ub.value.v < 0;
+      out.push({
+        segment: "\u0622\u0631\u0628\u06CC\u062A\u0631\u0627\u0698 \u0648\u0627\u0631\u062F\u0627\u062A \u0686\u06CC\u0646",
+        label: closed ? "\u067E\u0646\u062C\u0631\u0647 \u0628\u0633\u062A\u0647" : "\u0646\u0627\u0645\u0639\u06CC\u0646 (\u067E\u0631\u06CC\u0645\u06CC\u0648\u0645 \u06CC\u0627\u0646\u06AF\u0634\u0627\u0646 \u0644\u0627\u0632\u0645 \u0627\u0633\u062A)",
+        score: ub.value.v,
+        evidence: [`\u06A9\u0631\u0627\u0646 \u0628\u0627\u0644\u0627 X_IMP_ARB_UB=${f1(ub.value.v, 0)} CNY/t (${ub.value.ts.slice(0, 10)})`],
+        confidence: closed ? "\u0628\u0627\u0644\u0627" : "\u067E\u0627\u06CC\u06CC\u0646"
+      });
+    } else out.push({ segment: "\u0622\u0631\u0628\u06CC\u062A\u0631\u0627\u0698 \u0648\u0627\u0631\u062F\u0627\u062A \u0686\u06CC\u0646", label: "\u0646\u0627\u0645\u0639\u06CC\u0646", score: 0, evidence: ["\u062F\u0627\u062F\u0647 \u06A9\u0627\u0641\u06CC \u0646\u06CC\u0633\u062A"], confidence: "\u067E\u0627\u06CC\u06CC\u0646" });
+  }
+  {
+    const ev = [];
+    let s = 0;
+    let n2 = 0;
+    const dxy = stOf(da, cfg2, "DXY");
+    if (dxy && dxy.z60 !== null) {
+      n2++;
+      ev.push(`DXY z60=${f1(dxy.z60, 2)}\u060C \u039421=${f1(dxy.d21)}%`);
+      s -= dxy.z60 > 1 ? 1 : dxy.z60 < -1 ? -1 : 0;
+    }
+    const br = stOf(da, cfg2, "BRENT");
+    if (br && br.d21 !== null) {
+      n2++;
+      ev.push(`BRENT \u039421=${f1(br.d21)}%`);
+    }
+    const eq = stOf(da, cfg2, "EQ_AA");
+    if (eq && eq.d21 !== null) {
+      n2++;
+      ev.push(`EQ_AA \u039421=${f1(eq.d21)}%`);
+      s += eq.d21 > 0 ? 0.5 : -0.5;
+    }
+    const ust = stOf(da, cfg2, "UST10");
+    if (ust && ust.d21 !== null) {
+      n2++;
+      ev.push(`UST10 \u039421=${f1(ust.d21, 2)}`);
+      s -= ust.d21 > 0 ? 0.5 : -0.5;
+    }
+    out.push({ segment: "\u06A9\u0644\u0627\u0646", label: n2 === 0 ? "\u0646\u0627\u0645\u0639\u06CC\u0646" : s >= 0.5 ? "risk-on" : s <= -0.5 ? "risk-off" : "\u062E\u0646\u062B\u06CC", score: s, evidence: ev, confidence: n2 >= 3 ? "\u0645\u062A\u0648\u0633\u0637" : "\u067E\u0627\u06CC\u06CC\u0646" });
+  }
+  return out;
+}
+
+// src/analysis/causal-graph.ts
+var EDGE_STATUS_FA = {
+  confirmed: "\u062A\u0623\u06CC\u06CC\u062F \u062A\u062C\u0631\u0628\u06CC (\u067E\u06CC\u0634\u200C\u0646\u06AF\u0631)",
+  contemporaneous: "\u0647\u0645\u200C\u062D\u0631\u06A9\u062A\u06CC \u0647\u0645\u200C\u0632\u0645\u0627\u0646 (\u062C\u0647\u062A \u0646\u0627\u0645\u0634\u062E\u0635)",
+  contradicted: "\u062E\u0644\u0627\u0641 \u0627\u0646\u062A\u0638\u0627\u0631",
+  unconfirmed: "\u0641\u0631\u0636\u06CC\u0647\u0654 \u062A\u0623\u06CC\u06CC\u062F\u0646\u0634\u062F\u0647",
+  insufficient: "\u0641\u0631\u0636\u06CC\u0647\u0654 \u062A\u0623\u06CC\u06CC\u062F\u0646\u0634\u062F\u0647 (\u062F\u0627\u062F\u0647\u0654 \u0646\u0627\u06A9\u0627\u0641\u06CC)",
+  identity: "\u0631\u0627\u0628\u0637\u0647\u0654 \u062A\u0639\u0631\u06CC\u0641\u06CC"
+};
+function alignedChanges(a, b, window) {
+  const mb = new Map(b.map((p) => [p.date, p.v]));
+  const rows = a.filter((p) => mb.has(p.date)).map((p) => [p.date, p.v, mb.get(p.date)]);
+  const w = rows.slice(-(window + 1));
+  const ax = w.map((r) => r[1]);
+  const by = w.map((r) => r[2]);
+  const tx = (s) => s.every((v) => v > 0) ? logReturns(s) : diffs(s);
+  return { x: tx(ax), y: tx(by), dates: w.slice(1).map((r) => r[0]) };
+}
+function seriesFor(id, da, sig) {
+  const s = sig.get(id);
+  if (s) return s.history.map(([date, v]) => ({ date, v, src: "CALC" }));
+  return da.hist(id);
+}
+function testEdge(e, da, cfg2, sig) {
+  const base = { ...e, status: "insufficient", n: 0, bestLag: null, rBest: null, pBest: null, r0: null, grangerP: null, partialR: null };
+  if (e.kind === "identity") return { ...base, status: "identity" };
+  const W = cfg2.windows;
+  const win = Math.max(W.corr * 2, 250);
+  const { x, y, dates } = alignedChanges(seriesFor(e.from, da, sig), seriesFor(e.to, da, sig), win);
+  const ok = x.map((_, i) => isNum(x[i]) && isNum(y[i]));
+  const xs = x.filter((_, i) => ok[i]);
+  const ys = y.filter((_, i) => ok[i]);
+  base.n = xs.length;
+  if (xs.length < W.min_obs || !(std(xs) > 0) || !(std(ys) > 0)) return base;
+  base.windowStart = dates[0];
+  base.windowEnd = dates[dates.length - 1];
+  const maxLag = Math.max(1, e.lag_days ?? W.granger_maxlag);
+  const cc = crossCorr(xs, ys, Math.min(maxLag, W.granger_maxlag));
+  base.r0 = cc[0].r;
+  let best = cc[0];
+  for (const c of cc) if (c.r !== null && (best.r === null || Math.abs(c.r) > Math.abs(best.r))) best = c;
+  base.bestLag = best.lag;
+  base.rBest = best.r;
+  base.pBest = best.r !== null ? Math.min(1, corrPValue(best.r, best.n) * cc.length) : null;
+  const g = granger(xs, ys, Math.min(maxLag, W.granger_maxlag));
+  base.grangerP = g ? g.pValue : null;
+  if (e.from !== "DXY" && e.to !== "DXY") {
+    const dx = alignedChanges(seriesFor(e.from, da, sig), da.hist("DXY"), win);
+    const dy = alignedChanges(seriesFor(e.to, da, sig), da.hist("DXY"), win);
+    const mdx = new Map(dx.dates.map((d, i) => [d, dx.y[i]]));
+    const md = new Map(dy.dates.map((d, i) => [d, dy.y[i]]));
+    const rows = dates.map((d, i) => [x[i], y[i], mdx.get(d) ?? md.get(d)]).filter((r) => isNum(r[0]) && isNum(r[1]) && isNum(r[2]));
+    if (rows.length >= W.min_obs) base.partialR = partialCorr(rows.map((r) => r[0]), rows.map((r) => r[1]), rows.map((r) => [r[2]]));
+  }
+  const expected = e.sign === "+" ? 1 : e.sign === "-" ? -1 : 0;
+  const sig5 = base.pBest !== null && base.pBest < 0.05;
+  const signOk = expected === 0 || best.r !== null && Math.sign(best.r) === expected;
+  if (sig5 && !signOk) base.status = "contradicted";
+  else if (sig5 && signOk && best.lag > 0 && base.grangerP !== null && base.grangerP < 0.05) base.status = "confirmed";
+  else if (sig5 && signOk) base.status = "contemporaneous";
+  else base.status = "unconfirmed";
+  return base;
+}
+function buildGraph(da, cfg2, sig) {
+  const tests = cfg2.causal_prior.map((e) => testEdge(e, da, cfg2, sig));
+  const nodes = /* @__PURE__ */ new Set();
+  tests.forEach((t) => {
+    nodes.add(t.from);
+    nodes.add(t.to);
+  });
+  const elements = [
+    ...[...nodes].map((id) => ({ data: { id, label: id } })),
+    ...tests.map((t, i) => ({
+      data: {
+        id: `ce${i}`,
+        source: t.from,
+        target: t.to,
+        sign: t.sign,
+        status: t.status,
+        statusFa: EDGE_STATUS_FA[t.status],
+        lag: t.bestLag,
+        r: t.rBest,
+        p: t.pBest,
+        granger: t.grangerP,
+        mech: t.mechanism,
+        n: t.n
+      }
+    }))
+  ];
+  return { tests, elements };
+}
+function attribute(target, factors, da, cfg2, sig) {
+  const W = cfg2.windows.attribution;
+  const ts = seriesFor(target, da, sig);
+  const fs = factors.map((f) => ({ id: f, s: seriesFor(f, da, sig) })).filter((f) => f.s.length > W / 2);
+  const empty = { target, window: W, n: 0, r2: null, factors: [], actual5: null, actual21: null, resid5: null, resid21: null, units: "log-return", residDays: [], note: "\u062F\u0627\u062F\u0647\u0654 \u06A9\u0627\u0641\u06CC \u0628\u0631\u0627\u06CC \u0631\u06AF\u0631\u0633\u06CC\u0648\u0646 \u0646\u06CC\u0633\u062A" };
+  if (ts.length < W / 2 || !fs.length) return empty;
+  let dates = new Set(ts.map((p) => p.date));
+  for (const f of fs) {
+    const d = new Set(f.s.map((p) => p.date));
+    dates = new Set([...dates].filter((x) => d.has(x)));
+  }
+  const dl = [...dates].sort().slice(-(W + 1));
+  if (dl.length < 40) return empty;
+  const pick = (s) => {
+    const m = new Map(s.map((p) => [p.date, p.v]));
+    return dl.map((d) => m.get(d));
+  };
+  const tx = (v) => v.every((x) => x > 0) ? logReturns(v) : diffs(v);
+  const y = tx(pick(ts));
+  const X = fs.map((f) => tx(pick(f.s)));
+  const rows = y.map((_, i) => [y[i], ...X.map((c) => c[i])]).filter((r) => r.every(isNum));
+  const o = ols(rows.map((r) => r.slice(1)), rows.map((r) => r[0]));
+  if (!o) return empty;
+  const sum = (a, k) => a.slice(-k).reduce((s, v) => s + v, 0);
+  const sdR = std(o.resid);
+  const out = {
+    target,
+    window: W,
+    n: o.n,
+    r2: o.r2,
+    factors: fs.map((f, i) => ({ id: f.id, beta: o.beta[i + 1], se: o.se[i + 1], contrib5: o.beta[i + 1] * sum(X[i], 5), contrib21: o.beta[i + 1] * sum(X[i], 21) })),
+    actual5: sum(y, 5),
+    actual21: sum(y, 21),
+    resid5: null,
+    resid21: null,
+    units: ts.every((p) => p.v > 0) ? "log-return" : "diff",
+    start: dl[0],
+    end: dl[dl.length - 1],
+    residDays: o.resid.map((r, i) => ({ date: dl[i + 1], resid: r, z: sdR > 0 ? r / sdR : 0 })).filter((d) => Math.abs(d.z) >= 2).slice(-10),
+    note: "\u0633\u0647\u0645 \u0622\u0645\u0627\u0631\u06CC (\u0631\u06AF\u0631\u0633\u06CC\u0648\u0646 \u063A\u0644\u062A\u0627\u0646 \u0631\u0648\u06CC \u062A\u063A\u06CC\u06CC\u0631\u0627\u062A \u0631\u0648\u0632\u0627\u0646\u0647)\u060C \u0646\u0647 \u0627\u062B\u0628\u0627\u062A \u0639\u0644\u0651\u06CC\u061B \u0639\u0631\u0636 \u0627\u0632 \u0645\u0628\u062F\u0623 \u062C\u0632\u0648 \u0628\u0627\u0642\u06CC\u0645\u0627\u0646\u062F\u0647 \u0627\u0633\u062A"
+  };
+  const fit5 = out.factors.reduce((s, f) => s + f.contrib5, 0);
+  const fit21 = out.factors.reduce((s, f) => s + f.contrib21, 0);
+  out.resid5 = out.actual5 - fit5;
+  out.resid21 = out.actual21 - fit21;
+  return out;
+}
+
+// src/analysis/news-tagger.ts
+function anomalies(id, da, sig, win = 60) {
+  const s = seriesFor(id, da, sig);
+  if (s.length < win + 2) return [];
+  const v = s.map((p) => p.v);
+  const r = v.every((x) => x > 0) ? logReturns(v) : diffs(v);
+  const out = [];
+  for (let i = win; i < r.length; i++) {
+    const w = r.slice(i - win, i).filter(isNum);
+    const sd = std(w);
+    if (sd > 0 && isNum(r[i]) && Math.abs(r[i] / sd) >= 2) out.push({ id, date: s[i + 1].date, z: r[i] / sd, change: r[i] });
+  }
+  return out;
+}
+var addDays = (d, k) => {
+  const x = /* @__PURE__ */ new Date(`${d}T00:00:00Z`);
+  x.setUTCDate(x.getUTCDate() + k);
+  return x.toISOString().slice(0, 10);
+};
+function tagNews(items, cfg2, da, sig, attrs, days = 30) {
+  const tax = cfg2.news_taxonomy.map((t) => ({ ...t, rx: new RegExp(t.re, "i") }));
+  const cutoff = new Date(da.nowMs() - days * 864e5).toISOString().slice(0, 10);
+  const anomCache = /* @__PURE__ */ new Map();
+  const getAnom = (id) => {
+    if (!anomCache.has(id)) anomCache.set(id, anomalies(id, da, sig));
+    return anomCache.get(id) || [];
+  };
+  const seen = /* @__PURE__ */ new Set();
+  const out = [];
+  for (const n2 of items) {
+    const ms = Date.parse(n2.t);
+    if (!Number.isFinite(ms)) continue;
+    const date = new Date(ms).toISOString().slice(0, 10);
+    if (date < cutoff) continue;
+    const key = n2.title.toLowerCase().slice(0, 70);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const txt = `${n2.title} ${n2.summary || ""}`;
+    const cats = tax.filter((t) => t.rx.test(txt));
+    if (!cats.length) continue;
+    const nodes = [...new Set(cats.flatMap((c) => c.nodes))];
+    const anoms = nodes.flatMap((id) => getAnom(id).filter((a) => a.date >= addDays(date, -1) && a.date <= addDays(date, 3)));
+    const explains = attrs.filter((a) => nodes.includes(a.target) && a.residDays.some((r) => r.date >= addDays(date, -1) && r.date <= addDays(date, 2))).map((a) => a.target);
+    out.push({ date, title: n2.title, src: n2.src, url: n2.url, categories: cats.map((c) => c.label), nodes, anomalies: anoms, explainsResidual: explains, label: "external" });
+  }
+  return out.sort((a, b) => a.date < b.date ? 1 : -1);
+}
+function categoryCounts(ev) {
+  const c = {};
+  for (const e of ev) for (const k of e.categories) c[k] = (c[k] || 0) + 1;
+  return c;
+}
+
+// src/analysis/forecast/layers.ts
+var modeOf = (v) => v.length && v.every((x) => x > 0) ? "log" : "level";
+function curveLayer(id, h, da) {
+  if (id !== "LME_CASH" && id !== "LME_3M") return null;
+  const pts = [[0, "LME_CASH"], [63, "LME_3M"], [315, "LME_15M"]];
+  const dec = da.val("LME_DEC27");
+  const now = da.nowMs();
+  if (dec) {
+    const prompt = Date.UTC(2027, 11, 15);
+    const td = Math.round((prompt - now) / 864e5 * (252 / 365));
+    if (td > 0) pts.push([td, "LME_DEC27"]);
+  }
+  const vals = pts.map(([t, k]) => ({ t, q: da.val(k) })).filter((p) => p.q && p.q.fresh !== "SNAP" && p.q.fresh !== "STALE");
+  if (vals.length < 2) return null;
+  const d0 = vals[0].q.ts.slice(0, 10);
+  if (vals.some((v) => Math.abs(Date.parse(v.q.ts.slice(0, 10)) - Date.parse(d0)) > 3 * 864e5)) return null;
+  vals.sort((a2, b2) => a2.t - b2.t);
+  const tenor = id === "LME_CASH" ? h : h + 63;
+  if (tenor < vals[0].t || tenor > vals[vals.length - 1].t) return null;
+  let i = 0;
+  while (i < vals.length - 2 && vals[i + 1].t < tenor) i++;
+  const a = vals[i];
+  const b = vals[i + 1];
+  const wgt = (tenor - a.t) / (b.t - a.t);
+  const fwd = Math.exp(Math.log(a.q.v) * (1 - wgt) + Math.log(b.q.v) * wgt);
+  return { name: "curve", center: Math.log(fwd), sigma: null, note: `\u0641\u0648\u0631\u0648\u0627\u0631\u062F \u062F\u0631\u0648\u0646\u200C\u06CC\u0627\u0628\u06CC\u200C\u0634\u062F\u0647 \u062F\u0631 \u062A\u0646\u0648\u0631 ${tenor} \u0631\u0648\u0632 \u0645\u0639\u0627\u0645\u0644\u0627\u062A\u06CC (${a.q.id}\u2192${b.q.id}\u060C ${d0}); \u0627\u0646\u062A\u0638\u0627\u0631 \u0631\u06CC\u0633\u06A9\u200C\u062E\u0646\u062B\u06CC \u0628\u0627\u0632\u0627\u0631\u060C \u0646\u0647 \u067E\u06CC\u0634\u200C\u0628\u06CC\u0646\u06CC` };
+}
+function statLayer(values, h) {
+  if (values.length < 40) return null;
+  const mode = modeOf(values);
+  const x = mode === "log" ? values.map(Math.log) : values;
+  const hw = holtDamped(x.slice(-250), h, 0.85);
+  const r = mode === "log" ? logReturns(values) : diffs(values);
+  const g = r.length >= 120 ? garch11(r.slice(-500)) : null;
+  let sigma;
+  let vnote;
+  if (g) {
+    sigma = Math.sqrt(garchTermVariance(g, h));
+    vnote = `GARCH(1,1) \u03B1=${g.alpha.toFixed(2)} \u03B2=${g.beta.toFixed(2)}`;
+  } else {
+    const s = std(r.slice(-60).filter(isNum));
+    sigma = s * Math.sqrt(h);
+    vnote = "\u0646\u0648\u0633\u0627\u0646 \u0648\u0627\u0642\u0639\u06CC \u06F6\u06F0\u0631\u0648\u0632\u0647";
+  }
+  const last = x[x.length - 1];
+  const center = hw ? last + 0.5 * (hw.forecast - last) : last;
+  return { name: "stat", center, sigma, note: `Holt \u0645\u06CC\u0631\u0627\u0634\u0648\u0646\u062F\u0647 (\u06A9\u0648\u0686\u06A9\u200C\u0634\u062F\u0647 \u06F5\u06F0\u066A \u0628\u0647 \u0633\u0645\u062A \u06AF\u0627\u0645 \u062A\u0635\u0627\u062F\u0641\u06CC) + ${vnote}` };
+}
+function fundamentalLayer(target, driver, h, driverId) {
+  if (!driver || driver.length < 80 || target.length < 80) return null;
+  const md = new Map(driver.map((p) => [p.date, p.v]));
+  const rows = target.filter((p) => md.has(p.date)).map((p) => ({ d: p.date, y: p.v, x: md.get(p.date) }));
+  if (rows.length < 60 + h) return null;
+  const mode = modeOf(rows.map((r) => r.y));
+  const feat = [];
+  const fwd = [];
+  for (let t = 21; t < rows.length - h; t++) {
+    const xchg = rows[t - 21].x > 0 ? Math.log(rows[t].x / rows[t - 21].x) : NaN;
+    const ychg = mode === "log" ? Math.log(rows[t + h].y / rows[t].y) : rows[t + h].y - rows[t].y;
+    if (isNum(xchg) && isNum(ychg)) {
+      feat.push(xchg);
+      fwd.push(ychg);
+    }
+  }
+  if (feat.length < 40) return null;
+  const o = ols(feat.map((f) => [f]), fwd);
+  if (!o) return null;
+  const tstat = o.beta[1] / (o.se[1] || Infinity);
+  if (!(Math.abs(tstat) > 3)) return null;
+  const n2 = rows.length - 1;
+  const xNow = rows[n2 - 21].x > 0 ? Math.log(rows[n2].x / rows[n2 - 21].x) : NaN;
+  if (!isNum(xNow)) return null;
+  const last = mode === "log" ? Math.log(rows[n2].y) : rows[n2].y;
+  return { name: "fundamental", center: last + o.beta[0] + o.beta[1] * xNow, sigma: null, note: `\u0631\u06AF\u0631\u0633\u06CC\u0648\u0646 \u062A\u063A\u06CC\u06CC\u0631 ${h}\u0631\u0648\u0632\u0647 \u0631\u0648\u06CC \u062A\u063A\u06CC\u06CC\u0631 \u06F2\u06F1\u0631\u0648\u0632\u0647\u0654 ${driverId} (\u03B2=${o.beta[1].toFixed(3)}, t\u2248${tstat.toFixed(1)}\u060C \u0645\u0634\u0627\u0647\u062F\u0627\u062A \u0647\u0645\u200C\u067E\u0648\u0634\u0627\u0646)` };
+}
+function fundamentalDriver(cfg2, id) {
+  const m = cfg2.fundamental_drivers;
+  return m?.[id] ?? null;
+}
+
+// src/analysis/forecast/ensemble.ts
+function ensemble(id, series, h, da, cfg2, skill = {}) {
+  const v = series.map((p) => p.v);
+  const st = statLayer(v, h);
+  if (!st || !isNum(st.sigma)) return null;
+  const mode = modeOf(v);
+  const layers = [st];
+  const cv = mode === "log" ? curveLayer(id, h, da) : null;
+  if (cv) layers.push(cv);
+  const drvId = fundamentalDriver(cfg2, id);
+  const fu = drvId ? fundamentalLayer(series, da.hist(drvId), h, drvId) : null;
+  if (fu) layers.push(fu);
+  const prior = cfg2.ensemble_prior;
+  const ws = layers.map((l) => (prior[l.name] ?? 0) * (skill[l.name] ?? 1));
+  const W = ws.reduce((s, w) => s + w, 0) || 1;
+  const center = layers.reduce((s, l, i) => s + ws[i] / W * l.center, 0);
+  const disp = Math.sqrt(layers.reduce((s, l, i) => s + ws[i] / W * (l.center - center) ** 2, 0));
+  const sigma = Math.sqrt(st.sigma ** 2 + disp ** 2);
+  const out = { mode, spot: v[v.length - 1], center, sigma, layers: {}, disagreement: st.sigma > 0 ? disp / st.sigma : 0 };
+  for (const name of ["curve", "stat", "fundamental"]) {
+    const i = layers.findIndex((l) => l.name === name);
+    out.layers[name] = i >= 0 ? { center: layers[i].center, sigma: layers[i].sigma ?? NaN, weight: ws[i] / W, note: layers[i].note } : null;
+  }
+  return out;
+}
+function quantilesOf(e, p = [0.1, 0.5, 0.9]) {
+  return p.map((q2) => {
+    const z = normInv(q2);
+    return e.mode === "log" ? Math.exp(e.center + z * e.sigma) : e.center + z * e.sigma;
+  });
+}
+function monteCarlo(assets, steps, cfg2, window = 250) {
+  const k = assets.length;
+  let dates = new Set(assets[0].series.map((p) => p.date));
+  for (const a of assets.slice(1)) {
+    const d = new Set(a.series.map((p) => p.date));
+    dates = new Set([...dates].filter((x) => d.has(x)));
+  }
+  const dl = [...dates].sort().slice(-(window + 1));
+  if (dl.length < 60) return null;
+  const R = assets.map((a) => {
+    const m = new Map(a.series.map((p) => [p.date, p.v]));
+    const v = dl.map((d) => m.get(d));
+    return v.every((x) => x > 0) ? logReturns(v) : diffs(v);
+  });
+  const modes = assets.map((a) => modeOf(a.series.map((p) => p.v)));
+  const sd = R.map((r) => std(r.filter(isNum)));
+  const C = Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_2, j) => {
+    const xi = R[i];
+    const xj = R[j];
+    const mi = mean(xi);
+    const mj = mean(xj);
+    let s = 0;
+    for (let t = 0; t < xi.length; t++) s += (xi[t] - mi) * (xj[t] - mj);
+    return s / (xi.length - 1) / (sd[i] * sd[j]);
+  }));
+  const L = cholesky(C) || cholesky(C.map((r, i) => r.map((c, j) => i === j ? c : c * 0.98)));
+  if (!L) return null;
+  const spot = assets.map((a) => a.series[a.series.length - 1].v);
+  const muStep = assets.map((a, i) => a.target ? (a.target.center - (modes[i] === "log" ? Math.log(spot[i]) : spot[i])) / steps : 0);
+  const sdStep = assets.map((a, i) => a.target ? a.target.sigma / Math.sqrt(steps) : sd[i]);
+  const N = cfg2.monte_carlo.paths;
+  const rng = mulberry32(cfg2.monte_carlo.seed);
+  const paths = assets.map(() => Array.from({ length: N }, () => new Float64Array(steps)));
+  for (let p = 0; p < N; p++) {
+    const cur = spot.map((s, i) => modes[i] === "log" ? Math.log(s) : s);
+    for (let t = 0; t < steps; t++) {
+      const z = Array.from({ length: k }, () => gaussian(rng));
+      for (let i = 0; i < k; i++) {
+        let e = 0;
+        for (let j = 0; j <= i; j++) e += L[i][j] * z[j];
+        cur[i] += muStep[i] + sdStep[i] * e;
+        paths[i][p][t] = modes[i] === "log" ? Math.exp(cur[i]) : cur[i];
+      }
+    }
+  }
+  return {
+    ids: assets.map((a) => a.id),
+    steps,
+    corr: C,
+    n: dl.length - 1,
+    terminal: (i, step) => paths[i].map((pa) => pa[Math.min(steps, step) - 1]),
+    avgOver: (i, a, b) => paths[i].map((pa) => {
+      let s = 0;
+      let c = 0;
+      for (let t = Math.max(1, a); t <= Math.min(steps, b); t++) {
+        s += pa[t - 1];
+        c++;
+      }
+      return c ? s / c : NaN;
+    })
+  };
+}
+var q3 = (a) => ({ p10: quantile(a, 0.1), p50: quantile(a, 0.5), p90: quantile(a, 0.9) });
+
+// src/analysis/backtest.ts
+function bandProbs(center, sigma, last, lrSigma, mode) {
+  const x0 = mode === "log" ? Math.log(last) : last;
+  const lo = x0 - lrSigma;
+  const hi = x0 + lrSigma;
+  const pLo = normCdf((lo - center) / sigma);
+  const pHi = 1 - normCdf((hi - center) / sigma);
+  return [pLo, 1 - pLo - pHi, pHi];
+}
+function backtest(id, series, cfg2, driver = null, driverId = "") {
+  const B = cfg2.backtest;
+  const res = { id, horizons: [], layersTested: driver ? ["stat", "fundamental"] : ["stat"], note: "\u0644\u0627\u06CC\u0647\u0654 \u0645\u0646\u062D\u0646\u06CC \u0642\u0627\u0628\u0644 \u0628\u06A9\u200C\u062A\u0633\u062A \u0646\u06CC\u0633\u062A (\u062A\u0627\u0631\u06CC\u062E\u0686\u0647\u0654 \u0645\u0646\u062D\u0646\u06CC \u0630\u062E\u06CC\u0631\u0647 \u0646\u0634\u062F\u0647)" };
+  const n2 = series.length;
+  for (const h of B.horizons) {
+    const errs = [];
+    const errsRW = [];
+    let hit = 0;
+    let dirN = 0;
+    let cov = 0;
+    let brier = 0;
+    let cnt = 0;
+    const origins = [];
+    for (let t = B.min_train; t < n2 - h; t += B.step) origins.push(t);
+    const use = origins.slice(-B.max_origins);
+    for (const t of use) {
+      const past = series.slice(0, t + 1);
+      const v = past.map((p) => p.v);
+      const st = statLayer(v, h);
+      if (!st || !isNum(st.sigma)) continue;
+      let center = st.center;
+      if (driver) {
+        const dPast = driver.filter((p) => p.date <= past[past.length - 1].date);
+        const fu = fundamentalLayer(past, dPast, h, driverId);
+        if (fu) {
+          const wS = cfg2.ensemble_prior.stat ?? 1;
+          const wF = cfg2.ensemble_prior.fundamental ?? 0;
+          center = (wS * st.center + wF * fu.center) / (wS + wF);
+        }
+      }
+      const mode = modeOf(v);
+      const last = v[v.length - 1];
+      const realized = series[t + h].v;
+      const p50 = mode === "log" ? Math.exp(center) : center;
+      const z = normInv(0.9);
+      const lo = mode === "log" ? Math.exp(center - z * st.sigma) : center - z * st.sigma;
+      const hi = mode === "log" ? Math.exp(center + z * st.sigma) : center + z * st.sigma;
+      if (mode === "log") {
+        errs.push(Math.abs(p50 / realized - 1));
+        errsRW.push(Math.abs(last / realized - 1));
+      } else {
+        const sc = Math.abs(last) || 1;
+        errs.push(Math.abs(p50 - realized) / sc);
+        errsRW.push(Math.abs(last - realized) / sc);
+      }
+      const dm = Math.sign(p50 - last);
+      const dr = Math.sign(realized - last);
+      if (dm !== 0 && dr !== 0) {
+        dirN++;
+        if (dm === dr) hit++;
+      }
+      if (realized >= lo && realized <= hi) cov++;
+      const r = mode === "log" ? logReturns(v) : diffs(v);
+      const lr = std(r.slice(-250).filter(isNum)) * Math.sqrt(h);
+      const probs = bandProbs(center, st.sigma, last, lr, mode);
+      const xr = mode === "log" ? Math.log(realized) : realized;
+      const x0 = mode === "log" ? Math.log(last) : last;
+      const outcome = xr < x0 - lr ? 0 : xr > x0 + lr ? 2 : 1;
+      brier += probs.reduce((s, p, i) => s + (p - (i === outcome ? 1 : 0)) ** 2, 0);
+      cnt++;
+    }
+    const m = (a) => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+    const mape = m(errs);
+    const mapeRW = m(errsRW);
+    res.horizons.push({
+      h,
+      n: cnt,
+      mape: mape !== null ? mape * 100 : null,
+      mapeRW: mapeRW !== null ? mapeRW * 100 : null,
+      skill: mape !== null && mapeRW ? 1 - mape / mapeRW : null,
+      dirHit: dirN ? hit / dirN * 100 : null,
+      coverage80: cnt ? cov / cnt * 100 : null,
+      brier: cnt ? brier / cnt : null,
+      firstOrigin: use.length ? series[use[0]].date : void 0,
+      lastOrigin: use.length ? series[use[use.length - 1]].date : void 0
+    });
+  }
+  return res;
+}
+function skillWeight(bt, h) {
+  const row = bt?.horizons.reduce((best, r) => !best || Math.abs(r.h - h) < Math.abs(best.h - h) ? r : best, null);
+  if (!row || row.skill === null || row.n < 10) return 1;
+  return Math.min(1.5, Math.max(0.25, 1 + row.skill));
+}
+
+// src/analysis/scenarios.ts
+var pctl = (h, p) => h.length >= 60 ? quantile(h.slice(-250).map((x) => x[1]), p) : NaN;
+function buildScenarios(mc, h, lmeId, lmeSeries, sig, cfg2, marginOf) {
+  const li = mc.ids.indexOf(lmeId);
+  const ai = mc.ids.length > 1 ? 1 : -1;
+  const fi = mc.ids.indexOf("USDCNY");
+  if (li < 0) return null;
+  const r = logReturns(lmeSeries.map((p) => p.v)).slice(-250).filter(isNum);
+  if (r.length < 60) return null;
+  const lr = std(r) * Math.sqrt(h);
+  const spot = lmeSeries[lmeSeries.length - 1].v;
+  const L = mc.terminal(li, h);
+  const A = ai >= 0 ? mc.terminal(ai, h) : null;
+  const F = fi >= 0 ? mc.terminal(fi, h) : null;
+  const { inner, outer } = cfg2.scenario_sigma_bands;
+  const defs = [
+    ["tail-down", "\u062F\u064F\u0645 \u0646\u0632\u0648\u0644\u06CC", -Infinity, -outer],
+    ["bear", "\u0646\u0632\u0648\u0644\u06CC", -outer, -inner],
+    ["base", "\u067E\u0627\u06CC\u0647", -inner, inner],
+    ["bull", "\u0635\u0639\u0648\u062F\u06CC", inner, outer],
+    ["tail-up", "\u062F\u064F\u0645 \u0635\u0639\u0648\u062F\u06CC", outer, Infinity]
+  ];
+  const c3 = sig.get("X_C3");
+  const c3p50 = c3 ? pctl(c3.history, 0.5) : NaN;
+  const c3p80 = c3 ? pctl(c3.history, 0.8) : NaN;
+  const c3max = c3 && c3.history.length ? Math.max(...c3.history.slice(-250).map((x) => x[1])) : NaN;
+  const up1 = spot * Math.exp(inner * lr);
+  const dn1 = spot * Math.exp(-inner * lr);
+  const up2 = spot * Math.exp(outer * lr);
+  const dn2 = spot * Math.exp(-outer * lr);
+  const sp = `spot ${lmeId}=${spot.toFixed(1)} \u0648 \u03C3 \u0628\u0644\u0646\u062F\u0645\u062F\u062A ${h}\u0631\u0648\u0632\u0647=${(lr * 100).toFixed(1)}\u066A`;
+  const meta = {
+    "tail-down": {
+      mech: "\u0641\u0631\u0648\u067E\u0627\u0634\u06CC \u0633\u0631\u06CC\u0639 \u0627\u0633\u06A9\u0648\u0626\u06CC\u0632 + \u0634\u0648\u06A9 \u062A\u0642\u0627\u0636\u0627/\u062F\u0644\u0627\u0631: \u062A\u062D\u0648\u06CC\u0644 \u0628\u0631\u0646\u062F\u0647\u0627\u06CC \u062C\u062F\u06CC\u062F \u0648 \u0622\u0632\u0627\u062F\u0633\u0627\u0632\u06CC \u0645\u0648\u062C\u0648\u062F\u06CC\u060C \u0647\u0645\u0631\u0627\u0647 \u0628\u0627 \u062A\u0642\u0648\u06CC\u062A \u062F\u0644\u0627\u0631",
+      trig: isNum(c3p50) ? [{ id: "X_C3", op: "<", x: 0, why: "\u0628\u06A9\u200C\u0648\u0627\u0631\u0650\u06CC\u0634\u0646 \u0628\u0647 \u06A9\u0627\u0646\u062A\u0627\u0646\u06AF\u0648 \u0628\u0631\u06AF\u0631\u062F\u062F" }, { id: lmeId, op: "xb", x: dn2, why: `\u2212${outer}\u03C3 \u0627\u0632 ${sp}` }] : [],
+      inv: [{ id: lmeId, op: "xa", x: dn1, why: `\u0628\u0627\u0632\u06AF\u0634\u062A \u0628\u0647 \u0628\u0627\u0644\u0627\u06CC \u2212${inner}\u03C3` }]
+    },
+    bear: {
+      mech: "\u0622\u0631\u0627\u0645\u200C\u0634\u062F\u0646 \u0627\u0633\u06A9\u0648\u0626\u06CC\u0632 LME (\u0645\u062F\u0627\u062E\u0644\u0647\u0654 \u0628\u0648\u0631\u0633\u060C \u0648\u0631\u0648\u062F \u0641\u0644\u0632 \u062C\u062F\u06CC\u062F \u0628\u0647 \u0627\u0646\u0628\u0627\u0631) \u2192 \u0627\u0641\u062A \u0628\u06A9\u200C\u0648\u0627\u0631\u0650\u06CC\u0634\u0646 \u0648 \u0641\u0634\u0627\u0631 \u0646\u0632\u0648\u0644\u06CC \u0628\u0631 Cash",
+      trig: isNum(c3p50) ? [{ id: "X_C3", op: "<", x: c3p50, why: `\u0632\u06CC\u0631 \u0645\u06CC\u0627\u0646\u0647\u0654 \u06CC\u06A9\u200C\u0633\u0627\u0644\u0647\u0654 X_C3 (${c3p50.toFixed(1)})` }] : [],
+      inv: [{ id: lmeId, op: "xa", x: up1, why: `\u0639\u0628\u0648\u0631 \u0628\u0647 \u0628\u0627\u0644\u0627\u06CC +${inner}\u03C3 \u0627\u0632 ${sp}` }]
+    },
+    base: {
+      mech: "\u0646\u0648\u0633\u0627\u0646 \u062F\u0631 \u0645\u062D\u062F\u0648\u062F\u0647: \u062A\u0646\u06AF\u06CC \u0646\u0632\u062F\u06CC\u06A9 \u0627\u062F\u0627\u0645\u0647 \u062F\u0627\u0631\u062F \u0627\u0645\u0627 \u0628\u0627 \u0645\u062F\u0627\u062E\u0644\u0627\u062A LME \u0648 \u0628\u0627\u0632\u06CC\u0627\u0628\u06CC \u0639\u0631\u0636\u0647 \u0645\u0647\u0627\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F",
+      trig: [],
+      inv: [{ id: lmeId, op: "xa", x: up1, why: `\u062E\u0631\u0648\u062C \u0627\u0632 \u0628\u0627\u0646\u062F \xB1${inner}\u03C3 (${sp})` }, { id: lmeId, op: "xb", x: dn1, why: `\u062E\u0631\u0648\u062C \u0627\u0632 \u0628\u0627\u0646\u062F \xB1${inner}\u03C3 (${sp})` }]
+    },
+    bull: {
+      mech: "\u0627\u062F\u0627\u0645\u0647\u0654 \u062A\u0646\u06AF\u06CC \u0641\u06CC\u0632\u06CC\u06A9\u06CC: \u0645\u0648\u062C\u0648\u062F\u06CC LME \u0646\u0632\u0648\u0644\u06CC\u060C \u0627\u0628\u0637\u0627\u0644 \u0648\u0627\u0631\u0627\u0646\u062A \u0628\u0627\u0644\u0627 \u0648 \u0628\u06A9\u200C\u0648\u0627\u0631\u0650\u06CC\u0634\u0646 \u067E\u0627\u06CC\u062F\u0627\u0631 \u2192 \u0627\u0646\u062A\u0642\u0627\u0644 \u062A\u0646\u06AF\u06CC \u0628\u0647 3M",
+      trig: isNum(c3p80) ? [{ id: "X_C3", op: ">", x: c3p80, why: `\u0628\u0627\u0644\u0627\u06CC \u0635\u062F\u06A9 \u06F8\u06F0 \u06CC\u06A9\u200C\u0633\u0627\u0644\u0647\u0654 X_C3 (${c3p80.toFixed(1)})` }] : [],
+      inv: isNum(c3p50) ? [{ id: "X_C3", op: "xb", x: c3p50, why: `\u0639\u0628\u0648\u0631 X_C3 \u0628\u0647 \u0632\u06CC\u0631 \u0645\u06CC\u0627\u0646\u0647\u0654 \u06CC\u06A9\u200C\u0633\u0627\u0644\u0647 (${c3p50.toFixed(1)})` }] : []
+    },
+    "tail-up": {
+      mech: "\u0627\u0633\u06A9\u0648\u0626\u06CC\u0632 \u0628\u06CC\u200C\u0646\u0638\u0645: \u0628\u06A9\u200C\u0648\u0627\u0631\u0650\u06CC\u0634\u0646 \u0641\u0631\u0627\u062A\u0631 \u0627\u0632 \u0628\u06CC\u0634\u06CC\u0646\u0647\u0654 \u06CC\u06A9\u200C\u0633\u0627\u0644\u0647 \u0648 \u0627\u062E\u062A\u0644\u0627\u0644 \u0639\u0631\u0636\u0647 (\u062A\u062D\u0631\u06CC\u0645/\u062E\u0627\u0645\u0648\u0634\u06CC)",
+      trig: isNum(c3max) ? [{ id: "X_C3", op: ">", x: c3max, why: `\u0641\u0631\u0627\u062A\u0631 \u0627\u0632 \u0628\u06CC\u0634\u06CC\u0646\u0647\u0654 \u06CC\u06A9\u200C\u0633\u0627\u0644\u0647\u0654 X_C3 (${c3max.toFixed(1)})` }, { id: lmeId, op: "xa", x: up2, why: `+${outer}\u03C3` }] : [],
+      inv: [{ id: lmeId, op: "xb", x: up1, why: `\u0628\u0627\u0632\u06AF\u0634\u062A \u0628\u0647 \u0632\u06CC\u0631 +${inner}\u03C3` }]
+    }
+  };
+  const scen = defs.map(([key, name, lo, hi]) => {
+    const idx = [];
+    L.forEach((v, i) => {
+      const x = Math.log(v / spot) / lr;
+      if (x >= lo && x < hi) idx.push(i);
+    });
+    const pick = (arr) => arr && idx.length >= 30 ? q3(idx.map((i) => arr[i])) : null;
+    const margins = A && F ? idx.map((i) => marginOf(L[i], A[i], F[i])) : null;
+    return {
+      key,
+      name,
+      band: [lo, hi],
+      probability: idx.length / L.length,
+      ranges: { [lmeId]: pick(L), [ai >= 0 ? mc.ids[ai] : "AO"]: pick(A), MARGIN: margins && margins.length >= 30 ? q3(margins) : null },
+      mechanism: meta[key].mech,
+      triggers: meta[key].trig,
+      invalidation: meta[key].inv
+    };
+  });
+  return { lrSigma: lr, scenarios: scen };
+}
+function evalRule(r, v, prev) {
+  if (r.op === ">") return v > r.x;
+  if (r.op === "<") return v < r.x;
+  if (r.op === "xa") return prev !== void 0 && prev <= r.x && v > r.x;
+  return prev !== void 0 && prev >= r.x && v < r.x;
+}
+function confidence(cfg2, inp) {
+  const w = cfg2.confidence_weights;
+  const reasons = [];
+  const depth = Math.min(1, inp.nObs / 500);
+  const quality = Math.max(0, Math.min(1, inp.quality)) * depth;
+  if (inp.quality < 0.8) reasons.push(`\u06A9\u06CC\u0641\u06CC\u062A \u062F\u0627\u062F\u0647\u0654 \u0648\u0631\u0648\u062F\u06CC ${(inp.quality * 100).toFixed(0)}\u066A`);
+  const agreement = inp.nLayers <= 1 ? 0.5 : Math.max(0, 1 - Math.min(1, inp.disagreement));
+  if (inp.nLayers <= 1) reasons.push("\u0641\u0642\u0637 \u06CC\u06A9 \u0644\u0627\u06CC\u0647\u0654 \u0645\u062F\u0644 (\u0628\u062F\u0648\u0646 \u0627\u0639\u062A\u0628\u0627\u0631\u0633\u0646\u062C\u06CC \u0645\u062A\u0642\u0627\u0628\u0644)");
+  else if (agreement < 0.7) reasons.push("\u0648\u0627\u06AF\u0631\u0627\u06CC\u06CC \u0628\u06CC\u0646 \u0644\u0627\u06CC\u0647\u200C\u0647\u0627\u06CC \u0645\u062F\u0644");
+  let regime = inp.regimeStable ? 1 : 0.5;
+  if (inp.breakFlag) {
+    regime *= 0.5;
+    reasons.push("\u0646\u0634\u0627\u0646\u0647\u0654 \u0634\u06A9\u0633\u062A \u0633\u0627\u062E\u062A\u0627\u0631\u06CC/\u062C\u0647\u0634 \u0646\u0648\u0633\u0627\u0646 (P8)");
+  }
+  if (!inp.regimeStable) reasons.push("\u062A\u063A\u06CC\u06CC\u0631 \u0631\u0698\u06CC\u0645 \u0627\u062E\u06CC\u0631");
+  const skill = inp.skill === null ? 0.3 : Math.max(0, Math.min(1, 0.4 + 3 * inp.skill));
+  if (inp.skill === null) reasons.push("\u0633\u0627\u0628\u0642\u0647\u0654 \u0628\u06A9\u200C\u062A\u0633\u062A \u06A9\u0627\u0641\u06CC \u0646\u06CC\u0633\u062A");
+  else if (inp.skill <= 0) reasons.push("\u0645\u062F\u0644 \u062F\u0631 \u0628\u06A9\u200C\u062A\u0633\u062A \u0627\u0632 \u06AF\u0627\u0645 \u062A\u0635\u0627\u062F\u0641\u06CC \u0628\u0647\u062A\u0631 \u0646\u0628\u0648\u062F\u0647 \u0627\u0633\u062A");
+  if (inp.nObs < 250) reasons.push(`\u062A\u0627\u0631\u06CC\u062E\u0686\u0647\u0654 \u06A9\u0648\u062A\u0627\u0647 (${inp.nObs} \u0631\u0648\u0632)`);
+  const score = w.quality * quality + w.agreement * agreement + w.regime * regime + w.skill * skill;
+  let level = score >= cfg2.confidence_cuts.high ? "\u0628\u0627\u0644\u0627" : score >= cfg2.confidence_cuts.medium ? "\u0645\u062A\u0648\u0633\u0637" : "\u067E\u0627\u06CC\u06CC\u0646";
+  if (level === "\u0628\u0627\u0644\u0627" && (inp.skill === null || inp.skill <= 0.05 || inp.nLayers <= 1)) {
+    level = "\u0645\u062A\u0648\u0633\u0637";
+    reasons.push("\u0633\u0637\u062D \xAB\u0628\u0627\u0644\u0627\xBB \u0645\u0634\u0631\u0648\u0637 \u0628\u0647 \u0645\u0647\u0627\u0631\u062A \u0627\u062B\u0628\u0627\u062A\u200C\u0634\u062F\u0647 \u0648 \u062F\u0633\u062A\u200C\u06A9\u0645 \u062F\u0648 \u0644\u0627\u06CC\u0647 \u0627\u0633\u062A");
+  }
+  return { score, level, parts: { quality, agreement, regime, skill }, reasons };
+}
+
+// src/analysis/trader.ts
+var aoUsdFin = (ao, frt) => ao + (frt ?? 0);
+function buyPriceUsd(m, ref, fx, vat) {
+  if (m.mode === "fixed") return m.fixed;
+  const base = m.toUsd === "cny_exvat" ? ref / (1 + vat) / fx : ref;
+  return m.mult * base + m.add;
+}
+function resolveBuy(da, cfg2, sig, missing, partial) {
+  const T = cfg2.trader;
+  const fob = T.buy_fob || {};
+  const mode = fob.mode || "series";
+  const valOf = (id) => id.startsWith("X_") ? sig().get(id)?.value ?? null : da.val(id);
+  if (mode === "fixed") {
+    const v = fob.fixed_usd_t;
+    if (!isNum(v)) {
+      missing.push({ id: "trader.buy_fob.fixed_usd_t", reason: "\u0642\u06CC\u0645\u062A FOB \u062B\u0627\u0628\u062A \u0642\u0631\u0627\u0631\u062F\u0627\u062F \u062A\u0639\u0631\u06CC\u0641 \u0646\u0634\u062F\u0647" });
+      return { model: null, buy: null };
+    }
+    return {
+      model: { mode: "fixed", ref: null, refIsSignal: false, toUsd: "none", mult: 1, add: 0, fixed: v, desc: "FOB \u062B\u0627\u0628\u062A \u0642\u0631\u0627\u0631\u062F\u0627\u062F (USD/t)" },
+      buy: { id: "AO_FOB_FIXED", v, unit: "USD/t", ts: new Date(da.nowMs()).toISOString(), src: "CONFIG", fresh: "MAN", w: cfg2.quality_weights.MAN ?? 0.8, label: "assumption" }
+    };
+  }
+  if (mode === "formula") {
+    const f = fob.formula || {};
+    if (!f.ref || !isNum(f.mult)) {
+      missing.push({ id: "trader.buy_fob.formula", reason: "\u0645\u0631\u062C\u0639 (ref) \u0648 \u0636\u0631\u06CC\u0628 (mult) \u0641\u0631\u0645\u0648\u0644 \u06A9\u0627\u0631\u06AF\u0632\u0627\u0631 \u062A\u0639\u0631\u06CC\u0641 \u0646\u0634\u062F\u0647" });
+      return { model: null, buy: null };
+    }
+    const r = valOf(f.ref);
+    if (!r) {
+      missing.push({ id: f.ref, reason: "\u0645\u0631\u062C\u0639 \u0641\u0631\u0645\u0648\u0644 \u062F\u0627\u062F\u0647 \u0646\u062F\u0627\u0631\u062F" });
+      return { model: null, buy: null };
+    }
+    if (!/USD/.test(r.unit)) {
+      missing.push({ id: f.ref, reason: "\u0645\u0631\u062C\u0639 \u0641\u0631\u0645\u0648\u0644 \u0628\u0627\u06CC\u062F \u062F\u0644\u0627\u0631\u06CC \u0628\u0627\u0634\u062F" });
+      return { model: null, buy: null };
+    }
+    const add = isNum(f.add_usd_t) ? f.add_usd_t : 0;
+    if (!isNum(f.add_usd_t)) partial.push("\u062C\u0632\u0621 \u062B\u0627\u0628\u062A \u0641\u0631\u0645\u0648\u0644 \u06A9\u0627\u0631\u06AF\u0632\u0627\u0631 (add_usd_t) \u062A\u0639\u0631\u06CC\u0641 \u0646\u0634\u062F\u0647\u061B \u0635\u0641\u0631 \u0641\u0631\u0636 \u0634\u062F");
+    return { model: { mode: "formula", ref: f.ref, refIsSignal: f.ref.startsWith("X_"), toUsd: "none", mult: f.mult, add, fixed: null, desc: `mult \xD7 ${f.ref} + add` }, buy: r };
+  }
+  let ref = T.buy_ref;
+  let buy = da.val(ref);
+  let proxy = false;
+  const minW = (cfg2.quality_weights.EOD ?? 1) * 0.6;
+  if ((!buy || buy.w < minW) && T.buy_ref_fallback) {
+    const fb = da.val(T.buy_ref_fallback);
+    if (fb && (!buy || fb.w > buy.w)) {
+      buy = fb;
+      ref = T.buy_ref_fallback;
+      proxy = true;
+    }
+  }
+  if (!buy) {
+    missing.push({ id: T.buy_ref, reason: "\u062F\u0627\u062F\u0647 \u0646\u062F\u0627\u0631\u062F" });
+    return { model: null, buy: null };
+  }
+  const usd = /USD/.test(buy.unit);
+  if (proxy) partial.push(`${T.buy_ref} \u062F\u0627\u062F\u0647 \u06CC\u0627 \u06A9\u06CC\u0641\u06CC\u062A \u06A9\u0627\u0641\u06CC \u0646\u062F\u0627\u0634\u062A\u061B ${ref} \u0628\u0647\u0639\u0646\u0648\u0627\u0646 \u062C\u0627\u0646\u0634\u06CC\u0646 (proxy) \u0627\u0633\u062A\u0641\u0627\u062F\u0647 \u0634\u062F \u2014 \u0631\u06CC\u0633\u06A9 \u0645\u0628\u0646\u0627${usd ? "" : "\u061B [\u0641\u0631\u0636] \u0628\u0631\u0627\u0628\u0631\u06CC \u0635\u0627\u062F\u0631\u0627\u062A\u06CC = \u0642\u06CC\u0645\u062A \u062F\u0627\u062E\u0644\u06CC \xF7 (\u06F1+VAT) \xF7 USDCNY"}`);
+  return { model: { mode: proxy ? "proxy" : "series", ref, refIsSignal: false, toUsd: usd ? "none" : "cny_exvat", mult: 1, add: 0, fixed: null, desc: usd ? `${ref} (USD/t)` : `${ref} / (1+VAT) / USDCNY` }, buy };
+}
+function traderMargin(da, cfg2, overrides = {}) {
+  const T = cfg2.trader;
+  const P = new Params(cfg2);
+  const missing = [];
+  const partial = [];
+  const num2 = (k, v) => isNum(overrides[k]) ? overrides[k] : v ?? null;
+  const alpha = num2("alpha", P.get("smelt_ao_t_per_t").v);
+  const vat = num2("vat", P.get("cn_vat").v);
+  let sigs = null;
+  const sig = () => sigs ||= new SignalEngine(da, cfg2).run(SIGNALS);
+  const sell = da.val(T.sell_ref);
+  if (!sell) missing.push({ id: T.sell_ref, reason: "\u062F\u0627\u062F\u0647 \u0646\u062F\u0627\u0631\u062F" });
+  if (alpha === null) missing.push({ id: "smelt_ao_t_per_t", reason: "\u067E\u0627\u0631\u0627\u0645\u062A\u0631 \u0644\u0627\u0632\u0645" });
+  const { model, buy } = resolveBuy(da, cfg2, sig, missing, partial);
+  const needFx = model?.toUsd === "cny_exvat";
+  const fx = da.val("USDCNY");
+  if (needFx && !fx) missing.push({ id: "USDCNY", reason: "\u062F\u0627\u062F\u0647 \u0646\u062F\u0627\u0631\u062F" });
+  if (needFx && vat === null) missing.push({ id: "cn_vat", reason: "\u067E\u0627\u0631\u0627\u0645\u062A\u0631 \u0644\u0627\u0632\u0645 (\u0641\u0642\u0637 \u0628\u0631\u0627\u06CC \u062A\u0628\u062F\u06CC\u0644 \u0642\u06CC\u0645\u062A \u06CC\u0648\u0627\u0646\u06CC)" });
+  const res = {
+    ok: false,
+    missing,
+    partial,
+    sellRef: T.sell_ref,
+    buyRef: model ? model.mode === "fixed" ? "AO_FOB_FIXED" : model.ref : T.buy_ref,
+    buyModel: model,
+    qp: { sell: T.sell_qp, buy: T.buy_qp },
+    alpha,
+    sellPrice: null,
+    aluminaUsd: null,
+    aluminaDelivered: null,
+    grossSpread: null,
+    costs: {},
+    netSpread: null,
+    greeks: null,
+    risk: null,
+    inputs: [sell, buy, needFx ? fx : null].filter(Boolean),
+    history: [],
+    decomp: [],
+    financeRatePct: null
+  };
+  if (missing.length || !sell || !model || !buy || alpha === null) return res;
+  const V = vat ?? 0;
+  const FX = fx?.v ?? NaN;
+  const c3 = da.val("LME_3M");
+  let sellPrice = isNum(overrides.sell) ? overrides.sell : sell.v;
+  if (!isNum(overrides.sell) && T.sell_qp === "M+1_avg" && c3 && Math.abs(Date.parse(c3.ts) - Date.parse(sell.ts)) < 3 * 864e5) {
+    const now = new Date(da.nowMs());
+    const mid = Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 15);
+    const w = Math.min(1, Math.max(0, (mid - now.getTime()) / 864e5 * (252 / 365)) / 63);
+    sellPrice = Math.exp(Math.log(sell.v) * (1 - w) + Math.log(c3.v) * w);
+  }
+  const aoUsd = isNum(overrides.ao_usd) ? overrides.ao_usd : buyPriceUsd(model, buy.v, FX, V);
+  const frt = num2("alumina_freight_usd_t", T.alumina_freight_usd_t);
+  if (frt === null) partial.push("alumina_freight_usd_t \u062A\u0639\u0631\u06CC\u0641 \u0646\u0634\u062F\u0647 (\u06F0 \u0641\u0631\u0636 \u0634\u062F)");
+  const delivered = aoUsd + (frt ?? 0);
+  const gross = sellPrice - alpha * delivered;
+  const finDays = num2("finance_days", T.finance_days);
+  const finSpread = num2("finance_spread_pct", T.finance_spread_pct);
+  const fixedRate = num2("finance_rate_pct", T.finance_rate?.fixed_pct);
+  let rate = null;
+  if (T.finance_rate?.mode === "fixed" || isNum(overrides.finance_rate_pct)) {
+    rate = fixedRate;
+    if (rate === null) partial.push("\u0646\u0631\u062E \u062B\u0627\u0628\u062A \u062A\u0623\u0645\u06CC\u0646 \u0645\u0627\u0644\u06CC (finance_rate.fixed_pct) \u062A\u0639\u0631\u06CC\u0641 \u0646\u0634\u062F\u0647");
+  } else {
+    const ffr = da.val("US_FFR");
+    if (ffr) {
+      rate = ffr.v + (finSpread ?? 0);
+      res.inputs.push(ffr);
+      if (finSpread === null) partial.push("\u062D\u0627\u0634\u06CC\u0647\u0654 \u0628\u0627\u0646\u06A9 (finance_spread_pct) \u062A\u0639\u0631\u06CC\u0641 \u0646\u0634\u062F\u0647\u061B \u0646\u0631\u062E = EFFR");
+    } else partial.push("US_FFR \u062F\u0627\u062F\u0647 \u0646\u062F\u0627\u0631\u062F\u061B \u0647\u0632\u06CC\u0646\u0647\u0654 \u0645\u0627\u0644\u06CC \u0634\u0646\u0627\u0648\u0631 \u0642\u0627\u0628\u0644 \u0645\u062D\u0627\u0633\u0628\u0647 \u0646\u06CC\u0633\u062A");
+  }
+  const finance = rate !== null && finDays !== null ? alpha * aoUsdFin(aoUsd, frt) * (rate / 100) * (finDays / 360) : null;
+  res.financeRatePct = rate;
+  const costs = {
+    tolling: num2("tolling_fee_usd_t", T.tolling_fee_usd_t),
+    logistics: num2("logistics_usd_t_al", T.logistics_usd_t_al),
+    finance,
+    hedge: num2("hedge_cost_usd_t", T.hedge_cost_usd_t)
+  };
+  for (const [k, v] of Object.entries(costs)) if (v === null) partial.push(`\u0647\u0632\u06CC\u0646\u0647\u0654 ${k} \u0646\u0627\u0645\u0639\u0644\u0648\u0645 (\u0627\u0632 \u0633\u0648\u062F \u062E\u0627\u0644\u0635 \u06A9\u0633\u0631 \u0646\u0634\u062F)`);
+  const net = gross - Object.values(costs).reduce((s, v) => s + (v ?? 0), 0);
+  const lmeLinked = model.mode === "formula" && !!model.ref && model.ref.startsWith("LME_");
+  Object.assign(res, {
+    ok: true,
+    sellPrice,
+    aluminaUsd: aoUsd,
+    aluminaDelivered: delivered,
+    grossSpread: gross,
+    costs,
+    netSpread: net,
+    greeks: {
+      lme1pct: 0.01 * sellPrice,
+      lme1pctNet: lmeLinked ? 0.01 * sellPrice - alpha * 0.01 * (aoUsd - model.add) : null,
+      ao1pct: -alpha * 0.01 * aoUsd,
+      usdcny1pct: needFx ? alpha * (aoUsd - model.add) * (1 - 1 / 1.01) : 0,
+      freight10: -alpha * 10
+    }
+  });
+  const needRef = model.mode !== "fixed";
+  const refHist = !needRef ? [] : model.refIsSignal ? sig().get(model.ref)?.history.map(([date, v]) => ({ date, v })) ?? [] : da.hist(model.ref);
+  const mb = new Map(refHist.map((p) => [p.date, p.v]));
+  const mf = new Map(da.hist("USDCNY").map((p) => [p.date, p.v]));
+  const rows = [];
+  for (const p of da.hist(T.sell_ref)) {
+    const r = needRef ? mb.get(p.date) : NaN;
+    const f = mf.get(p.date) ?? NaN;
+    if (needRef && !isNum(r)) continue;
+    if (needFx && !isNum(f)) continue;
+    rows.push([p.date, p.v, r, f]);
+  }
+  const price = (r, f) => buyPriceUsd(model, r, f, V);
+  res.history = rows.map((r) => [r[0], r[1] - alpha * (price(r[2], r[3]) + (frt ?? 0))]);
+  if (rows.length >= 60) {
+    const w = rows.slice(-61);
+    const rs = logReturns(w.map((r) => r[1]));
+    const rb = logReturns(w.map((r) => price(r[2], r[3])));
+    const all = rows.slice(-250);
+    const chg21 = (a) => {
+      const o = [];
+      for (let i = 21; i < a.length; i++) o.push(a[i] - a[i - 21]);
+      return o;
+    };
+    const fxPath = needFx ? all.map((r) => alpha * price(buy.v, r[3])) : [];
+    res.risk = {
+      corr60: model.mode === "fixed" ? null : pearson(rs, rb),
+      volSellAnn: std(rs) * Math.sqrt(252) * 100,
+      volBuyAnn: std(rb) * Math.sqrt(252) * 100,
+      qpMismatchUsd: std(chg21(all.map((r) => r[1]))),
+      fxRiskUsd: needFx ? fxPath.length > 30 ? std(chg21(fxPath)) : null : 0,
+      spreadVol21: std(chg21(res.history.slice(-250).map((r) => r[1])))
+    };
+  }
+  for (const days of [5, 21]) {
+    if (rows.length <= days) continue;
+    const A = rows[rows.length - 1 - days];
+    const Z = rows[rows.length - 1];
+    const dLme = Z[1] - A[1];
+    const dAoPrice = -alpha * (price(Z[2], A[3]) - price(A[2], A[3]));
+    const dFx = needFx ? -alpha * (price(Z[2], Z[3]) - price(Z[2], A[3])) : 0;
+    res.decomp.push({ days, from: A[0], to: Z[0], buyRef: res.buyRef, dLme, dAoPrice, dFx, total: dLme + dAoPrice + dFx });
+  }
+  return res;
+}
+
+// src/analysis/engine.ts
+var ENGINE_VERSION = "1.0.0";
+var MemoryForecastStore = class {
+  rows = [];
+  save(f) {
+    this.rows.push({ ...f, rowid: this.rows.length + 1 });
+  }
+  exists(o, t, h) {
+    return this.rows.some((r) => r.origin === o && r.target_id === t && r.h === h);
+  }
+  pending(asOf2) {
+    return this.rows.filter((r) => r.realized === void 0 && r.target_date <= asOf2);
+  }
+  score(id, v, d) {
+    const r = this.rows.find((x) => x.rowid === id);
+    if (r) {
+      r.realized = v;
+      r.realized_date = d;
+    }
+  }
+  summary() {
+    return summarize(this.rows.filter((r) => r.realized !== void 0));
+  }
+};
+function summarize(rows) {
+  const g = /* @__PURE__ */ new Map();
+  for (const r of rows) {
+    const k = `${r.target_id}|${r.h}`;
+    g.set(k, [...g.get(k) || [], r]);
+  }
+  return [...g.entries()].map(([k, a]) => {
+    const [target_id, h] = k.split("|");
+    const dir = a.filter((r) => Math.sign(r.p50 - r.spot) !== 0 && Math.sign(r.realized - r.spot) !== 0);
+    const br = a.filter((r) => r.probs && r.lr_sigma);
+    return {
+      target_id,
+      h: Number(h),
+      n: a.length,
+      mape: a.reduce((s, r) => s + Math.abs(r.p50 / r.realized - 1), 0) / a.length * 100,
+      dirHit: dir.length ? dir.filter((r) => Math.sign(r.p50 - r.spot) === Math.sign(r.realized - r.spot)).length / dir.length * 100 : NaN,
+      coverage: a.filter((r) => r.realized >= r.p10 && r.realized <= r.p90).length / a.length * 100,
+      brier: br.length ? br.reduce((s, r) => {
+        const x = Math.log(r.realized / r.spot);
+        const o = x < -r.lr_sigma ? 0 : x > r.lr_sigma ? 2 : 1;
+        return s + r.probs.reduce((t, p, i) => t + (p - (i === o ? 1 : 0)) ** 2, 0);
+      }, 0) / br.length : null
+    };
+  });
+}
+function addTradingDays(d, n2) {
+  const x = /* @__PURE__ */ new Date(`${d}T00:00:00Z`);
+  let k = 0;
+  while (k < n2) {
+    x.setUTCDate(x.getUTCDate() + 1);
+    if (x.getUTCDay() !== 0 && x.getUTCDay() !== 6) k++;
+  }
+  return x.toISOString().slice(0, 10);
+}
+var LICENSED = /^(BBG|SMM|PLATTS|FASTMARKETS|CSV)/i;
+var InsightEngine = class {
+  constructor(ds, cfg2, store = new MemoryForecastStore(), notify) {
+    this.ds = ds;
+    this.cfg = cfg2;
+    this.store = store;
+    this.notify = notify;
+  }
+  ds;
+  cfg;
+  store;
+  notify;
+  cache = null;
+  btCache = /* @__PURE__ */ new Map();
+  prevVals = /* @__PURE__ */ new Map();
+  lastRegimes = /* @__PURE__ */ new Map();
+  regimeChangedAt = /* @__PURE__ */ new Map();
+  fired = /* @__PURE__ */ new Map();
+  dataKey() {
+    const ids = Object.keys(this.ds.instruments());
+    return ids.map((id) => {
+      const q2 = this.ds.latest(id);
+      return `${id}:${q2.map((x) => `${x.src}@${x.ts}=${x.v}`).join(",")}`;
+    }).join("|") + `|n${this.ds.news(300).length}`;
+  }
+  state(force = false) {
+    const key = this.dataKey();
+    const minAge = (this.cfg.recompute_seconds ?? 60) * 1e3;
+    if (!force && this.cache && this.cache.key === key && Date.now() - this.cache.at < minAge * 10) return this.cache.state;
+    if (!force && this.cache && Date.now() - this.cache.at < minAge) return this.cache.state;
+    const st = this.compute();
+    this.cache = { key, at: Date.now(), state: st };
+    return st;
+  }
+  compute() {
+    const cfg2 = this.cfg;
+    const da = new DataAccess(this.ds, cfg2);
+    const now = da.nowMs();
+    const asOf2 = new Date(now).toISOString().slice(0, 10);
+    const inst = this.ds.instruments();
+    const base = {};
+    const dataHealth = [];
+    const licenseNotes = /* @__PURE__ */ new Set();
+    for (const id of Object.keys(inst)) {
+      const v = da.val(id);
+      const h = da.hist(id);
+      base[id] = { value: v, stats: seriesStats(h.map((p) => [p.date, p.v]), cfg2) };
+      dataHealth.push({ id, unit: String(inst[id].unit || ""), fresh: v ? v.fresh : "NA", w: v ? v.w : 0, ts: v ? v.ts : null, src: v ? v.src : null, div: !!v?.div, histN: h.length, note: v?.note });
+      if (v && LICENSED.test(v.src)) licenseNotes.add(`${id} \u0627\u0632 \u0645\u0646\u0628\u0639 ${v.src} \u0627\u0633\u062A\u061B \u0641\u0642\u0637 \u0631\u0648\u06CC \u0647\u0645\u06CC\u0646 \u0645\u0627\u0634\u06CC\u0646 \u0642\u0627\u0628\u0644 \u0627\u0633\u062A\u0641\u0627\u062F\u0647 (P10)`);
+    }
+    const se = new SignalEngine(da, cfg2);
+    const sig = se.run(SIGNALS);
+    const regimes = computeRegimes(da, cfg2, sig);
+    for (const r of regimes) {
+      const prev = this.lastRegimes.get(r.segment);
+      if (prev !== void 0 && prev !== r.label) this.regimeChangedAt.set(r.segment, now);
+      this.lastRegimes.set(r.segment, r.label);
+    }
+    const graph = buildGraph(da, cfg2, sig);
+    const attribution = Object.entries(cfg2.attribution_factors).map(([t, fs]) => attribute(t, fs, da, cfg2, sig));
+    const events = tagNews(this.ds.news(300), cfg2, da, sig, attribution);
+    const forecasts = [];
+    const ens = {};
+    const backtests = [];
+    for (const id of cfg2.forecast_targets) {
+      const s = sig.get(id) ? sig.get(id).history.map(([date, v2]) => ({ date, v: v2, src: "CALC" })) : da.hist(id);
+      const v = da.val(id) ?? sig.get(id)?.value ?? null;
+      if (s.length < 60 || !v) continue;
+      const lastDate = s[s.length - 1].date;
+      const drvId = fundamentalDriver(cfg2, id);
+      const btKey = `${id}|${lastDate}|${s.length}`;
+      let bt = this.btCache.get(btKey);
+      if (!bt) {
+        bt = backtest(id, s, cfg2, drvId ? da.hist(drvId) : null, drvId || "");
+        this.btCache.set(btKey, bt);
+      }
+      backtests.push(bt);
+      ens[id] = {};
+      const stats = seriesStats(s.map((p) => [p.date, p.v]), cfg2);
+      for (const hz of cfg2.horizons) {
+        const skill = { stat: skillWeight(bt, hz.h), fundamental: skillWeight(bt, hz.h) };
+        const e = ensemble(id, s, hz.h, da, cfg2, skill);
+        ens[id][hz.h] = e;
+        if (!e) continue;
+        const [p10, p50, p90] = quantilesOf(e);
+        const btRow = bt.horizons.reduce((b, r) => !b || Math.abs(r.h - hz.h) < Math.abs(b.h - hz.h) ? r : b, null);
+        const regStable = !regimes.some((r) => (this.regimeChangedAt.get(r.segment) ?? 0) > now - 10 * 864e5);
+        const conf = confidence(cfg2, { quality: v.w, disagreement: e.disagreement, regimeStable: regStable, breakFlag: !!stats?.breakFlag, skill: btRow && btRow.n >= 10 ? btRow.skill : null, nObs: s.length, nLayers: Object.values(e.layers).filter(Boolean).length });
+        const probUp = e.mode === "log" ? 1 - normCdfSafe((Math.log(e.spot) - e.center) / e.sigma) : 1 - normCdfSafe((e.spot - e.center) / e.sigma);
+        forecasts.push({ id, unit: v.unit, h: hz.h, horizon: hz.label, origin: lastDate, spot: e.spot, p10, p50, p90, layers: e.layers, confidence: conf, probUp });
+        if (!this.store.exists(lastDate, id, hz.h)) {
+          this.store.save({ made_at: (/* @__PURE__ */ new Date()).toISOString(), origin: lastDate, target_id: id, h: hz.h, target_date: addTradingDays(lastDate, hz.h), p10, p50, p90, spot: e.spot });
+        }
+      }
+    }
+    for (const f of this.store.pending(asOf2)) {
+      const s = sig.get(f.target_id) ? sig.get(f.target_id).history.map(([date, v]) => ({ date, v })) : da.hist(f.target_id);
+      const real = s.filter((p) => p.date <= f.target_date).pop();
+      if (real && real.date >= addTradingDays(f.target_date, -2)) this.store.score(f.rowid, real.v, real.date);
+    }
+    const P = new Params(cfg2);
+    const alpha = P.get("smelt_ao_t_per_t").v;
+    const vat = P.get("cn_vat").v;
+    const trader = traderMargin(da, cfg2);
+    const sellId = cfg2.trader.sell_ref;
+    const hS = 63;
+    let scenarios = null;
+    const traderForecast = [];
+    const bm = trader.buyModel;
+    const refSell = !!bm && bm.mode !== "fixed" && bm.ref === sellId;
+    const aoId = bm && bm.mode !== "fixed" && bm.ref && !refSell ? bm.ref : "SHFE_AO";
+    const aoSeries = bm?.refIsSignal && aoId === bm.ref ? sig.get(aoId)?.history.map(([date, v]) => ({ date, v, src: "CALC" })) ?? [] : da.hist(aoId);
+    const mcAssets = [
+      { id: sellId, series: da.hist(sellId), target: ens[sellId]?.[hS] ?? null },
+      { id: aoId, series: aoSeries, target: ens[aoId]?.[hS] ?? null },
+      { id: "USDCNY", series: da.hist("USDCNY"), target: ens.USDCNY?.[hS] ?? null }
+    ];
+    if (mcAssets.every((a) => a.series.length >= 60) && alpha !== null && bm && (bm.toUsd === "none" || vat !== null)) {
+      const mc = monteCarlo(mcAssets, hS, cfg2);
+      if (mc) {
+        const frt = cfg2.trader.alumina_freight_usd_t ?? 0;
+        const marginOf = (l, ao, fx) => l - alpha * (buyPriceUsd(bm, refSell ? l : ao, fx, vat ?? 0) + frt);
+        const sc = buildScenarios(mc, hS, sellId, da.hist(sellId), sig, cfg2, marginOf);
+        if (sc) {
+          scenarios = { target: sellId, h: hS, lrSigma: sc.lrSigma, items: sc.scenarios };
+          const sl = da.hist(sellId);
+          const last = sl[sl.length - 1];
+          const probs = [
+            sc.scenarios.filter((x) => x.band[1] <= -cfg2.scenario_sigma_bands.inner).reduce((s, x) => s + x.probability, 0),
+            sc.scenarios.find((x) => x.key === "base")?.probability ?? 0,
+            sc.scenarios.filter((x) => x.band[0] >= cfg2.scenario_sigma_bands.inner).reduce((s, x) => s + x.probability, 0)
+          ];
+          const tq = q3(mc.terminal(0, hS));
+          if (!this.store.exists(last.date, `SCEN:${sellId}`, hS)) this.store.save({ made_at: (/* @__PURE__ */ new Date()).toISOString(), origin: last.date, target_id: `SCEN:${sellId}`, h: hS, target_date: addTradingDays(last.date, hS), ...tq, spot: last.v, probs, lr_sigma: sc.lrSigma });
+        }
+        for (const hz of cfg2.horizons.filter((x) => x.h <= hS)) {
+          const L = mc.terminal(0, hz.h);
+          const A = mc.terminal(1, hz.h);
+          const F = mc.terminal(2, hz.h);
+          traderForecast.push({ h: hz.h, label: hz.label, margin: q3(L.map((l, i) => marginOf(l, A[i], F[i]))) });
+        }
+      }
+    }
+    const traderDecomp = [5, 21].map((d) => trader.decomp.find((x) => x.days === d) ?? null);
+    const votes = [];
+    const edgeW = (from, to) => {
+      const t = graph.tests.find((e) => e.from === from && e.to === to);
+      return t ? { confirmed: 1, contemporaneous: 0.6, contradicted: 0, unconfirmed: 0.3, insufficient: 0.2, identity: 1 }[t.status] : 0.2;
+    };
+    const lme = regimes.find((r) => r.segment === "\u0633\u0627\u062E\u062A\u0627\u0631 LME");
+    if (lme && lme.label !== "\u0646\u0627\u0645\u0639\u06CC\u0646") votes.push({ source: "\u0631\u0698\u06CC\u0645 \u0633\u0627\u062E\u062A\u0627\u0631 LME", dir: lme.label === "\u062A\u0646\u06AF" ? 1 : lme.label === "\u0645\u0627\u0632\u0627\u062F" ? -1 : 0, weight: lme.confidence === "\u0628\u0627\u0644\u0627" ? 1 : lme.confidence === "\u0645\u062A\u0648\u0633\u0637" ? 0.6 : 0.3, why: lme.evidence.join("\u061B ") });
+    const f21 = forecasts.find((f) => f.id === sellId && f.h === 21);
+    if (f21) votes.push({ source: "\u0622\u0646\u0633\u0627\u0645\u0628\u0644 \u0622\u0645\u0627\u0631\u06CC/\u0628\u0646\u06CC\u0627\u062F\u06CC", dir: Math.sign(f21.p50 - f21.spot), weight: f21.confidence.score, why: `P50(1M)=${f21.p50.toFixed(1)} \u062F\u0631 \u0628\u0631\u0627\u0628\u0631 spot=${f21.spot.toFixed(1)}` });
+    const c3 = sig.get("X_C3")?.value;
+    if (c3) votes.push({ source: "\u0645\u0646\u062D\u0646\u06CC (\u0628\u06A9\u200C\u0648\u0627\u0631\u0650\u06CC\u0634\u0646 \u2192 \u0647\u0645\u06AF\u0631\u0627\u06CC\u06CC Cash \u0628\u0647 3M)", dir: -Math.sign(c3.v), weight: 0.6 * c3.w, why: `X_C3=${c3.v.toFixed(1)} USD/t` });
+    const dxy = base.DXY?.stats;
+    if (dxy && dxy.d21 !== null) votes.push({ source: "\u062F\u0644\u0627\u0631 (DXY\u2192LME)", dir: -Math.sign(dxy.d21), weight: 0.5 * edgeW("DXY", "LME_3M"), why: `DXY \u039421=${dxy.d21.toFixed(2)}%` });
+    const net = votes.reduce((s, v) => s + v.dir * v.weight, 0);
+    const conflict = votes.some((v) => v.dir > 0 && v.weight > 0.2) && votes.some((v) => v.dir < 0 && v.weight > 0.2);
+    const rules = [];
+    for (const s of scenarios?.items || []) for (const r of s.invalidation) rules.push({ ...r, source: `\u0627\u0628\u0637\u0627\u0644 \u0633\u0646\u0627\u0631\u06CC\u0648\u06CC ${s.name}` });
+    for (const id of ["X_IMP_ARB", "X_IMP_ARB_UB"]) if (sig.get(id)?.value) {
+      rules.push({ id, op: "xa", x: 0, why: "\u0628\u0627\u0632 \u0634\u062F\u0646 \u067E\u0646\u062C\u0631\u0647\u0654 \u0648\u0627\u0631\u062F\u0627\u062A", source: "\u0622\u0633\u062A\u0627\u0646\u0647\u0654 \u06A9\u0644\u06CC\u062F\u06CC" });
+      rules.push({ id, op: "xb", x: 0, why: "\u0628\u0633\u062A\u0647 \u0634\u062F\u0646 \u067E\u0646\u062C\u0631\u0647\u0654 \u0648\u0627\u0631\u062F\u0627\u062A", source: "\u0622\u0633\u062A\u0627\u0646\u0647\u0654 \u06A9\u0644\u06CC\u062F\u06CC" });
+    }
+    const cwr = sig.get("X_CWR");
+    if (cwr?.value && cwr.history.length >= 60) {
+      const p80 = [...cwr.history.slice(-250).map((x) => x[1])].sort((a, b) => a - b)[Math.floor(0.8 * Math.min(250, cwr.history.length))];
+      rules.push({ id: "X_CWR", op: "xa", x: p80, why: `\u0635\u062F\u06A9 \u06F8\u06F0 \u06CC\u06A9\u200C\u0633\u0627\u0644\u0647 CWR (${p80.toFixed(1)}\u066A)`, source: "\u0622\u0633\u062A\u0627\u0646\u0647\u0654 \u06A9\u0644\u06CC\u062F\u06CC" });
+    }
+    if (trader.ok) {
+      rules.push({ id: "TRADER_GROSS", op: "xb", x: 0, why: "\u0645\u0646\u0641\u06CC \u0634\u062F\u0646 \u0627\u0633\u067E\u0631\u062F \u062A\u0628\u062F\u06CC\u0644 \u0646\u0627\u062E\u0627\u0644\u0635", source: "\u062D\u0627\u0634\u06CC\u0647\u0654 \u0645\u0639\u0627\u0645\u0644\u0647\u200C\u06AF\u0631" });
+    }
+    {
+      const seen = /* @__PURE__ */ new Set();
+      for (let i = rules.length - 1; i >= 0; i--) {
+        const k = `${rules[i].id}|${rules[i].op}|${rules[i].x.toFixed(4)}`;
+        if (seen.has(k)) rules.splice(i, 1);
+        else seen.add(k);
+      }
+    }
+    void this.checkAlerts(rules, { ...Object.fromEntries([...sig.values()].filter((s) => s.value).map((s) => [s.id, s.value.v])), ...Object.fromEntries(Object.entries(base).filter(([, b]) => b.value).map(([k, b]) => [k, b.value.v])), TRADER_GROSS: trader.grossSpread ?? NaN });
+    return {
+      version: ENGINE_VERSION,
+      generatedAt: (/* @__PURE__ */ new Date()).toISOString(),
+      asOf: new Date(now).toISOString(),
+      dataHealth,
+      base,
+      signals: [...sig.values()],
+      regimes,
+      graph,
+      attribution,
+      events,
+      eventCounts: categoryCounts(events),
+      forecasts,
+      scenarios,
+      trader,
+      traderForecast,
+      traderDecomp,
+      backtests,
+      trackRecord: this.store.summary(),
+      votes: { target: sellId, votes, net, conflict, rule: "\u062C\u0645\u0639 \u0648\u0632\u0646\u06CC \u062C\u0647\u062A\u200C\u0647\u0627\u061B \u0648\u0632\u0646 = \u06A9\u06CC\u0641\u06CC\u062A \u062F\u0627\u062F\u0647 \xD7 \u062A\u0623\u06CC\u06CC\u062F \u062A\u062C\u0631\u0628\u06CC \xD7 \u0645\u0647\u0627\u0631\u062A \u062A\u0627\u0631\u06CC\u062E\u06CC. \u062F\u0631 \u0635\u0648\u0631\u062A \u0648\u062C\u0648\u062F \u0631\u0623\u06CC \u0645\u062E\u0627\u0644\u0641 \u0628\u0627 \u0648\u0632\u0646 > \u06F0\u066B\u06F2\u060C \u062A\u0639\u0627\u0631\u0636 \u0627\u0639\u0644\u0627\u0645 \u0645\u06CC\u200C\u0634\u0648\u062F" },
+      rules,
+      params: P.all(),
+      licenseNotes: [...licenseNotes]
+    };
+  }
+  async checkAlerts(rules, vals) {
+    if (!this.cfg.alerts?.enabled || !this.notify) {
+      for (const [k, v] of Object.entries(vals)) this.prevVals.set(k, v);
+      return;
+    }
+    const cool = (this.cfg.alerts.cooldown_minutes ?? 60) * 6e4;
+    for (const r of rules) {
+      const v = vals[r.id];
+      if (!isNum(v)) continue;
+      const prev = this.prevVals.get(r.id);
+      const key = `${r.id}|${r.op}|${r.x.toFixed(4)}`;
+      if (evalRule(r, v, prev) && Date.now() - (this.fired.get(key) ?? 0) > cool && prev !== void 0) {
+        this.fired.set(key, Date.now());
+        await this.notify(`ALX Insight \xB7 ${r.source}: ${r.id} ${r.op} ${r.x.toFixed(2)} (\u0627\u06A9\u0646\u0648\u0646 ${v.toFixed(2)}) \u2014 ${r.why}`);
+      }
+    }
+    for (const [k, v] of Object.entries(vals)) this.prevVals.set(k, v);
+  }
+};
+function normCdfSafe(x) {
+  if (!Number.isFinite(x)) return x > 0 ? 1 : 0;
+  const t = 1 / (1 + 0.2316419 * Math.abs(x));
+  const d = 0.3989423 * Math.exp(-x * x / 2);
+  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  return x > 0 ? 1 - p : p;
+}
+
+// src/analysis/report.ts
+var buildEvidence = (s, cfg2 = {}) => {
+  const freshCounts = {};
+  s.dataHealth.forEach((d) => {
+    freshCounts[d.fresh] = (freshCounts[d.fresh] || 0) + 1;
+  });
+  const { scenario_sigma_bands, horizons, windows, confidence_cuts } = cfg2;
+  return { meta: { version: s.version, generatedAt: s.generatedAt, asOf: s.asOf }, config: { scenario_sigma_bands, horizons, windows, confidence_cuts }, derived: { freshCounts, nInstruments: s.dataHealth.length }, state: s };
+};
+var FRESH_FA = { LIVE: "\u0632\u0646\u062F\u0647", EOD: "\u067E\u0627\u06CC\u0627\u0646 \u0631\u0648\u0632", LAST: "\u0622\u062E\u0631\u06CC\u0646 \u0645\u0639\u0627\u0645\u0644\u0647", DLY: "\u062A\u0623\u062E\u06CC\u0631\u06CC", MAN: "\u062F\u0633\u062A\u06CC", STALE: "\u06A9\u0647\u0646\u0647", SNAP: "\u0628\u0631\u0634 \u0641\u0627\u06CC\u0644", SIM: "\u0634\u0628\u06CC\u0647\u200C\u0633\u0627\u0632", MIS: "\u0646\u0627\u0647\u0645\u200C\u062A\u0627\u0631\u06CC\u062E", NA: "\u0628\u062F\u0648\u0646 \u062F\u0627\u062F\u0647" };
+var LBL = { fact: "[\u0648\u0627\u0642\u0639\u06CC\u062A \u062F\u0627\u062F\u0647]", inference: "[\u0627\u0633\u062A\u0646\u0628\u0627\u0637 \u062A\u062D\u0644\u06CC\u0644\u06CC]", assumption: "[\u0641\u0631\u0636/\u067E\u0627\u0631\u0627\u0645\u062A\u0631]", external: "[\u062F\u0627\u0646\u0634 \u0628\u06CC\u0631\u0648\u0646\u06CC \u2014 \u0646\u06CC\u0627\u0632 \u0628\u0647 \u062A\u0623\u06CC\u06CC\u062F]" };
+function fmt2(v, d = 1) {
+  if (typeof v !== "number" || !Number.isFinite(v)) return "\u2014";
+  return v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+var dp = (unit, v) => /%|ratio/.test(unit) ? Math.abs(v) < 10 ? 2 : 1 : /CNY|USD|t$|^t$|IRT/.test(unit) && Math.abs(v) >= 100 ? 0 : Math.abs(v) < 10 ? 3 : 1;
+var tag = (t) => `\u27E6${t.id} \xB7 ${t.ts.slice(0, 10)} \xB7 ${t.src} \xB7 ${t.fresh}\u27E7`;
+var tv = (t, d) => t ? `${fmt2(t.v, d ?? dp(t.unit, t.v))} ${t.unit} ${tag(t)}` : "\u0634\u0648\u0627\u0647\u062F \u06A9\u0627\u0641\u06CC \u0646\u06CC\u0633\u062A";
+var warn = (t) => !t ? "" : t.fresh === "STALE" || t.fresh === "SNAP" || t.fresh === "MIS" ? ` \u26A0\uFE0F ${FRESH_FA[t.fresh]}` : t.div ? " \u26A0\uFE0F \u0627\u062E\u062A\u0644\u0627\u0641 \u0645\u0646\u0627\u0628\u0639 (DIV)" : "";
+var q = (x, d = 0) => x ? `${fmt2(x.p10, d)} / ${fmt2(x.p50, d)} / ${fmt2(x.p90, d)}` : "\u2014";
+function renderMarkdown(p) {
+  const s = p.state;
+  const S = (id) => s.signals.find((x) => x.id === id);
+  const B = (id) => s.base[id]?.value ?? null;
+  const st = (id) => s.base[id]?.stats ?? null;
+  const reg = (seg) => s.regimes.find((r) => r.segment === seg);
+  const L = [];
+  const push = (...x) => L.push(...x);
+  const sell = s.trader.sellRef;
+  const f = (id, h) => s.forecasts.find((x) => x.id === id && x.h === h);
+  const conf = f(sell, 21)?.confidence;
+  push(
+    `# \u06AF\u0632\u0627\u0631\u0634 \u062A\u062D\u0644\u06CC\u0644 \u0648 \u0686\u0634\u0645\u200C\u0627\u0646\u062F\u0627\u0632 \u0622\u0644\u0648\u0645\u06CC\u0646\u0627/\u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 \u2014 ALX Insight Engine`,
+    "",
+    `> \u062A\u0627\u0631\u06CC\u062E \u0645\u0628\u0646\u0627: \`${s.asOf.slice(0, 16)}Z\` \xB7 \u0646\u0633\u062E\u0647\u0654 \u0645\u0648\u062A\u0648\u0631 ${s.version} \xB7 \u0631\u0648\u0627\u06CC\u062A \u0642\u0627\u0639\u062F\u0647\u200C\u0645\u062D\u0648\u0631 (\u0628\u062F\u0648\u0646 \u0645\u062F\u0644 \u0632\u0628\u0627\u0646\u06CC) \xB7 \u0642\u0627\u0644\u0628 \u0628\u0631\u0686\u0633\u0628 \u0639\u062F\u062F: \u27E6\u0634\u0646\u0627\u0633\u0647 \xB7 \u062A\u0627\u0631\u06CC\u062E \xB7 \u0645\u0646\u0628\u0639 \xB7 \u062A\u0627\u0632\u06AF\u06CC\u27E7`,
+    "",
+    `> \u0627\u06CC\u0646 \u06AF\u0632\u0627\u0631\u0634 \u062A\u062D\u0644\u06CC\u0644 \u0627\u062D\u062A\u0645\u0627\u0644\u0627\u062A\u06CC \u0627\u0633\u062A\u060C \u0646\u0647 \u062A\u0648\u0635\u06CC\u0647\u0654 \u0645\u0639\u0627\u0645\u0644\u0627\u062A\u06CC \u0642\u0637\u0639\u06CC. \u0647\u0631 \u067E\u06CC\u0634\u200C\u0628\u06CC\u0646\u06CC \u0628\u0627 \u0628\u0627\u0632\u0647\u0654 P10/P50/P90 \u0648 \u0634\u0631\u0637 \u0627\u0628\u0637\u0627\u0644 \u0622\u0645\u062F\u0647 \u0627\u0633\u062A.`,
+    ""
+  );
+  push("## \u06F1. \u062E\u0644\u0627\u0635\u0647\u0654 \u0645\u062F\u06CC\u0631\u06CC\u062A\u06CC", "");
+  const lme = reg("\u0633\u0627\u062E\u062A\u0627\u0631 LME");
+  const ao = reg("\u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0686\u06CC\u0646");
+  const arb = reg("\u0622\u0631\u0628\u06CC\u062A\u0631\u0627\u0698 \u0648\u0627\u0631\u062F\u0627\u062A \u0686\u06CC\u0646");
+  const mac = reg("\u06A9\u0644\u0627\u0646");
+  const c3 = S("X_C3");
+  if (c3?.value) push(`- ${LBL.fact} ${LBL.inference} \u0633\u0627\u062E\u062A\u0627\u0631 LME **${lme?.label ?? "\u2014"}** \u0627\u0633\u062A: \u0627\u0633\u067E\u0631\u062F Cash\u22123M \u0628\u0631\u0627\u0628\u0631 ${tv(c3.value)}${c3.stats?.pct1y !== null && c3.stats ? `\u060C \u0635\u062F\u06A9 \u06CC\u06A9\u200C\u0633\u0627\u0644\u0647 ${fmt2(c3.stats.pct1y, 0)}` : ""}.${warn(c3.value)}`);
+  const f12 = f(sell, 21);
+  const f3 = f("LME_3M", 21);
+  if (f12) push(`- ${LBL.inference} ${sell} \u06CC\u06A9 \u0645\u0627\u0647 \u0622\u06CC\u0646\u062F\u0647 (\u06F2\u06F1 \u0631\u0648\u0632 \u0645\u0639\u0627\u0645\u0644\u0627\u062A\u06CC): P10/P50/P90 = ${q(f12)} USD/t \u0627\u0632 spot ${fmt2(f12.spot, 1)}\u061B \u0627\u062D\u062A\u0645\u0627\u0644 \u0628\u0627\u0644\u0627\u062A\u0631 \u0628\u0648\u062F\u0646 ${fmt2(f12.probUp * 100, 0)}\u066A\u061B \u0627\u0639\u062A\u0645\u0627\u062F **${f12.confidence.level}**.`);
+  if (f3) push(`- ${LBL.inference} LME_3M \u06CC\u06A9 \u0645\u0627\u0647 \u0622\u06CC\u0646\u062F\u0647: ${q(f3)} USD/t (\u0627\u0639\u062A\u0645\u0627\u062F ${f3.confidence.level}).`);
+  if (s.trader.ok) push(`- ${LBL.inference} \u0627\u0633\u067E\u0631\u062F \u062A\u0628\u062F\u06CC\u0644 \u0646\u0627\u062E\u0627\u0644\u0635 (\u0641\u0631\u0648\u0634 ${sell} QP ${s.trader.qp.sell}\u060C \u062E\u0631\u06CC\u062F ${s.trader.buyRef}): **${fmt2(s.trader.grossSpread, 0)} USD/t \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645**${s.trader.partial.length ? " \u2014 \u062C\u0632\u0626\u06CC (\u0628\u0631\u062E\u06CC \u0647\u0632\u06CC\u0646\u0647\u200C\u0647\u0627 \u0646\u0627\u0645\u0639\u0644\u0648\u0645)" : ""}.`);
+  if (ao) push(`- ${LBL.inference} \u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0686\u06CC\u0646 \u062F\u0631 \u0631\u0698\u06CC\u0645 **${ao.label}** (${ao.evidence.slice(0, 2).join("\u061B ")}).`);
+  if (arb) push(`- ${LBL.inference} \u067E\u0646\u062C\u0631\u0647\u0654 \u0648\u0627\u0631\u062F\u0627\u062A \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 \u0686\u06CC\u0646: **${arb.label}** (${arb.evidence.join("\u061B ")}).`);
+  const topCat = Object.entries(s.eventCounts).sort((a, b) => b[1] - a[1])[0];
+  if (topCat) push(`- ${LBL.external} \u067E\u0631\u062A\u06A9\u0631\u0627\u0631\u062A\u0631\u06CC\u0646 \u062F\u0633\u062A\u0647\u0654 \u062E\u0628\u0631\u06CC \u06F3\u06F0 \u0631\u0648\u0632 \u0627\u062E\u06CC\u0631: \xAB${topCat[0]}\xBB (${topCat[1]} \u062A\u06CC\u062A\u0631).`);
+  push("", `**\u062F\u06CC\u062F\u06AF\u0627\u0647 \u06CC\u06A9\u200C\u0645\u0627\u0647\u0647 (\u062C\u0647\u062A ${sell}):** ${s.votes.net > 0.15 ? "\u0645\u062A\u0645\u0627\u06CC\u0644 \u0628\u0647 \u0635\u0639\u0648\u062F" : s.votes.net < -0.15 ? "\u0645\u062A\u0645\u0627\u06CC\u0644 \u0628\u0647 \u0646\u0632\u0648\u0644" : "\u062E\u0646\u062B\u06CC/\u0646\u0627\u0645\u0639\u06CC\u0646"} (\u0627\u0645\u062A\u06CC\u0627\u0632 \u062E\u0627\u0644\u0635 ${fmt2(s.votes.net, 2)}${s.votes.conflict ? "\u061B **\u062A\u0639\u0627\u0631\u0636 \u0633\u06CC\u06AF\u0646\u0627\u0644\u200C\u0647\u0627 \u0648\u062C\u0648\u062F \u062F\u0627\u0631\u062F** \u2014 \u0628\u062E\u0634 \u06F4" : ""}). **\u0627\u0639\u062A\u0645\u0627\u062F:** ${conf ? `${conf.level} (${fmt2(conf.score, 2)}) \u2014 ${conf.reasons.join("\u061B ") || "\u0628\u062F\u0648\u0646 \u0647\u0634\u062F\u0627\u0631"}` : "\u2014"}.`, "");
+  push(`**\u067E\u06CC\u0627\u0645\u062F \u0628\u0631\u0627\u06CC \u0645\u0639\u0627\u0645\u0644\u0647\u200C\u06AF\u0631:** ${s.trader.ok && lme?.label === "\u062A\u0646\u06AF" ? "\u062A\u0646\u06AF\u06CC \u0646\u0632\u062F\u06CC\u06A9 LME \u0642\u06CC\u0645\u062A QP \u0641\u0631\u0648\u0634 \u0631\u0627 \u0641\u0639\u0644\u0627\u064B \u0628\u0627\u0644\u0627 \u0646\u06AF\u0647 \u062F\u0627\u0634\u062A\u0647\u060C \u0627\u0645\u0627 \u0628\u06A9\u200C\u0648\u0627\u0631\u0650\u06CC\u0634\u0646 \u06CC\u0639\u0646\u06CC \u0628\u0627\u0632\u0627\u0631 \u0627\u0646\u062A\u0638\u0627\u0631 \u0627\u0641\u062A Cash \u0628\u0647 \u0633\u0645\u062A 3M \u0631\u0627 \u062F\u0627\u0631\u062F\u061B \u0647\u0631 \u0631\u0648\u0632 \u062A\u0623\u062E\u06CC\u0631 \u062F\u0631 \u0642\u0641\u0644 \u06A9\u0631\u062F\u0646 \u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634\u060C \u062F\u0631 \u0645\u0639\u0631\u0636 \u0647\u0645\u06CC\u0646 \u0647\u0645\u06AF\u0631\u0627\u06CC\u06CC \u0627\u0633\u062A." : "\u0634\u0648\u0627\u0647\u062F \u0628\u0631\u0627\u06CC \u062F\u06CC\u062F\u06AF\u0627\u0647 \u062C\u0647\u062A\u200C\u062F\u0627\u0631 \u0642\u0648\u06CC \u06A9\u0627\u0641\u06CC \u0646\u06CC\u0633\u062A\u061B \u0627\u0646\u062F\u0627\u0632\u0647\u0654 \u0645\u0648\u0642\u0639\u06CC\u062A \u0628\u0627\u0632 \u0631\u0627 \u0645\u062D\u062F\u0648\u062F \u0646\u06AF\u0647 \u062F\u0627\u0631\u06CC\u062F \u0648 \u0634\u0631\u0637\u200C\u0647\u0627\u06CC \u0627\u0628\u0637\u0627\u0644 \u0628\u062E\u0634 \u06F7 \u0631\u0627 \u067E\u0627\u06CC\u0634 \u06A9\u0646\u06CC\u062F."}`, "");
+  push("## \u06F2. \u0633\u0644\u0627\u0645\u062A \u062F\u0627\u062F\u0647", "");
+  const cnt = {};
+  s.dataHealth.forEach((d) => {
+    cnt[d.fresh] = (cnt[d.fresh] || 0) + 1;
+  });
+  push(`${LBL.fact} \u0648\u0636\u0639\u06CC\u062A ${s.dataHealth.length} \u0634\u0627\u062E\u0635 \u06A9\u0627\u062A\u0627\u0644\u0648\u06AF: ${Object.entries(cnt).map(([k, v]) => `${FRESH_FA[k] || k} (${k}): ${v}`).join(" \xB7 ")}. \u0634\u0627\u062E\u0635\u200C\u0647\u0627\u06CC \u062F\u0627\u0631\u0627\u06CC DIV: ${s.dataHealth.filter((d) => d.div).map((d) => d.id).join("\u060C ") || "\u0647\u06CC\u0686"}.`, "");
+  push("| \u0634\u0627\u062E\u0635 | \u062A\u0627\u0632\u06AF\u06CC | \u0648\u0632\u0646 | \u062A\u0627\u0631\u06CC\u062E | \u0645\u0646\u0628\u0639 | \u062A\u0627\u0631\u06CC\u062E\u0686\u0647 (\u0631\u0648\u0632) |", "|---|---|---:|---|---|---:|");
+  for (const d of s.dataHealth) push(`| ${d.id} | ${d.fresh}${d.div ? " \xB7 DIV" : ""} | ${fmt2(d.w, 2)} | ${d.ts ? d.ts.slice(0, 10) : "\u2014"} | ${d.src ?? "\u2014"} | ${d.histN} |`);
+  const gaps = s.dataHealth.filter((d) => d.fresh === "NA" || d.fresh === "SNAP").map((d) => d.id);
+  push("", `**\u0634\u06A9\u0627\u0641\u200C\u0647\u0627:** ${gaps.join("\u060C ") || "\u2014"}. \u0633\u06CC\u06AF\u0646\u0627\u0644\u200C\u0647\u0627\u06CC \u0645\u062D\u0627\u0633\u0628\u0647\u200C\u0646\u0634\u062F\u0647 \u0628\u0647\u200C\u062F\u0644\u06CC\u0644 \u06A9\u0645\u0628\u0648\u062F \u062F\u0627\u062F\u0647/\u067E\u0627\u0631\u0627\u0645\u062A\u0631: ${s.signals.filter((x) => !x.value).map((x) => `${x.id} (${x.missing.map((m) => m.id).join("+")})`).join("\u060C ") || "\u2014"}.`, "");
+  push("**\u067E\u06CC\u0627\u0645\u062F \u0628\u0631\u0627\u06CC \u0645\u0639\u0627\u0645\u0644\u0647\u200C\u06AF\u0631:** \u0647\u0631 \u0639\u062F\u062F\u06CC \u06A9\u0647 \u0628\u0631\u0686\u0633\u0628 SNAP/STALE/MIS \u062F\u0627\u0631\u062F \u0641\u0642\u0637 \u0628\u0631\u0627\u06CC \u062C\u0647\u062A\u200C\u06CC\u0627\u0628\u06CC \u0627\u0633\u062A\u061B \u067E\u06CC\u0634 \u0627\u0632 \u062A\u0635\u0645\u06CC\u0645 \u062E\u0631\u06CC\u062F \u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u060C \u0642\u06CC\u0645\u062A SMM \u0648 FOB \u0631\u0648\u0632 \u0631\u0627 \u0627\u0632 \u0645\u0646\u0628\u0639 \u0645\u062C\u0627\u0632 \u062A\u0623\u06CC\u06CC\u062F \u06A9\u0646\u06CC\u062F.", "");
+  push("## \u06F3. \u0648\u0636\u0639\u06CC\u062A \u06A9\u0646\u0648\u0646\u06CC \u0628\u0647 \u062A\u0641\u06A9\u06CC\u06A9 \u0628\u062E\u0634", "");
+  const segs = [
+    ["LME", ["LME_CASH", "LME_3M", "LME_15M", "LME_DEC27", "LME_STOCK", "LME_CANCEL"], ["X_C3", "X_3M_15M", "X_DEC27_3M", "X_CWR", "X_CARRY_FIN", "X_CONTANGO_VS_CARRY"]],
+    ["\u0686\u06CC\u0646", ["SHFE_AL", "SHFE_AO", "SMM_AO", "AO_WARRANT", "CN_AO_STOCK", "SHFE_STOCK", "CN_PREM"], ["X_SHFE_LME", "X_IMP_ARB", "X_IMP_ARB_UB", "X_AO_BASIS"]],
+    ["\u0622\u0644\u0648\u0645\u06CC\u0646\u0627 \u0648 \u0645\u0648\u0627\u062F \u0627\u0648\u0644\u06CC\u0647", ["WA_FOB", "AUS_FRT", "BAUX_CIF", "BAUX_FOB", "GUINEA_SHIP", "ANODE_TENDER", "BDI"], ["X_AO_CFR", "X_AO_IMP_PARITY", "X_AO_IMP_GAP", "X_AO_EXP_PARITY", "X_AO_EXP_GAP", "X_AO_AL_RATIO", "X_AO_AL_RATIO_SHFE", "X_SMELT_AO_SHARE", "X_REFINE_BAUX_CNY"]],
+    ["\u067E\u0631\u06CC\u0645\u06CC\u0648\u0645\u200C\u0647\u0627 \u0648 \u0627\u0646\u0631\u0698\u06CC", ["ROT_DP", "ROT_DUP", "MWP", "MJP", "BRENT", "EUA"], ["X_ROT_DUTY", "X_MWP_USD", "X_EUA_USD"]],
+    ["\u06A9\u0644\u0627\u0646", ["DXY", "USDCNY", "EURUSD", "UST10", "US_FFR"], []],
+    ["\u0633\u0647\u0627\u0645", ["EQ_AA", "EQ_CENX", "EQ_NHY", "EQ_RUSAL", "EQ_CHALCO", "EQ_HONGQ", "EQ_S32"], []],
+    ["\u0627\u06CC\u0631\u0627\u0646", ["IRR_FREE", "IRR_CEX", "IME_AL"], ["X_FX_GAP", "X_IME_USD", "X_IME_PREM"]]
+  ];
+  for (const [name, ids, sigs] of segs) {
+    push(`### ${name}`, "", "| \u0634\u0627\u062E\u0635 | \u0645\u0642\u062F\u0627\u0631 | \u03941\u0631\u0648\u0632 | \u03945\u0631\u0648\u0632 | \u039421\u0631\u0648\u0632 | z60 | \u0635\u062F\u06A9 \u06F1\u0633\u0627\u0644\u0647 | \u0631\u0698\u06CC\u0645 | \u0628\u0631\u0686\u0633\u0628 |", "|---|---|---:|---:|---:|---:|---:|---|---|");
+    for (const id of ids) {
+      const v = B(id);
+      const x = st(id);
+      push(`| ${id} | ${v ? `${fmt2(v.v, dp(v.unit, v.v))} ${v.unit} \u27E6${v.ts.slice(0, 10)} \xB7 ${v.src} \xB7 ${v.fresh}\u27E7${warn(v)}` : "\u0628\u062F\u0648\u0646 \u062F\u0627\u062F\u0647"} | ${fmt2(x?.d1, 2)} | ${fmt2(x?.d5, 2)} | ${fmt2(x?.d21, 2)} | ${fmt2(x?.z60, 2)} | ${fmt2(x?.pct1y, 0)} | ${x?.regime ?? "\u2014"}${x?.breakFlag ? " \u26A0\uFE0F\u0634\u06A9\u0633\u062A" : ""} | ${v ? v.fresh === "SNAP" ? LBL.external : LBL.fact : "\u2014"} |`);
+    }
+    for (const id of sigs) {
+      const r = S(id);
+      if (!r) continue;
+      push(`| ${id} | ${r.value ? `${tv(r.value)}${warn(r.value)}` : `\u0634\u0648\u0627\u0647\u062F \u06A9\u0627\u0641\u06CC \u0646\u06CC\u0633\u062A (${r.missing.map((m) => m.id).join("\u060C ")})`} | ${fmt2(r.stats?.d1, 2)} | ${fmt2(r.stats?.d5, 2)} | ${fmt2(r.stats?.d21, 2)} | ${fmt2(r.stats?.z60, 2)} | ${fmt2(r.stats?.pct1y, 0)} | ${r.stats?.regime ?? "\u2014"} | ${LBL.inference} |`);
+    }
+    push("", `> \u0641\u0631\u0645\u0648\u0644\u200C\u0647\u0627: ${sigs.map((id) => {
+      const r = S(id);
+      return r ? `\`${id} = ${r.formula}\`` : "";
+    }).filter(Boolean).join(" \xB7 ") || "\u2014"}`, "");
+    const interp = sigs.map((id) => S(id)).filter((r) => !!r?.value).map((r) => `${r.label}: ${r.interp}`);
+    if (interp.length) push(`${LBL.inference} ${interp.join(" \xB7 ")}`, "");
+  }
+  push(`**\u0631\u0698\u06CC\u0645\u200C\u0647\u0627:** ${s.regimes.map((r) => `${r.segment} = **${r.label}** (\u0627\u0639\u062A\u0645\u0627\u062F ${r.confidence})`).join(" \xB7 ")}`, "");
+  push(`**\u067E\u06CC\u0627\u0645\u062F \u0628\u0631\u0627\u06CC \u0645\u0639\u0627\u0645\u0644\u0647\u200C\u06AF\u0631:** ${arb?.label === "\u067E\u0646\u062C\u0631\u0647 \u0628\u0633\u062A\u0647" ? "\u0628\u0627 \u0628\u0633\u062A\u0647 \u0628\u0648\u062F\u0646 \u067E\u0646\u062C\u0631\u0647\u0654 \u0648\u0627\u0631\u062F\u0627\u062A \u0686\u06CC\u0646\u060C \u0641\u0644\u0632 \u0686\u06CC\u0646\u06CC \u0628\u0647 \u0633\u0645\u062A \u0635\u0627\u062F\u0631\u0627\u062A/\u0645\u062D\u0635\u0648\u0644\u0627\u062A \u0646\u06CC\u0645\u200C\u0633\u0627\u062E\u062A\u0647 \u0641\u0634\u0627\u0631 \u0645\u06CC\u200C\u0622\u0648\u0631\u062F \u0648 \u067E\u0634\u062A\u0648\u0627\u0646\u0647\u0654 \u062A\u0642\u0627\u0636\u0627\u06CC \u0686\u06CC\u0646 \u0628\u0631\u0627\u06CC LME \u0636\u0639\u06CC\u0641 \u0627\u0633\u062A." : "\u0648\u0636\u0639\u06CC\u062A \u0622\u0631\u0628\u06CC\u062A\u0631\u0627\u0698 \u0642\u0637\u0639\u06CC \u0646\u06CC\u0633\u062A\u061B \u067E\u0631\u06CC\u0645\u06CC\u0648\u0645 \u06CC\u0627\u0646\u06AF\u0634\u0627\u0646 \u0631\u0627 \u0648\u0627\u0631\u062F \u0633\u0627\u0645\u0627\u0646\u0647 \u06A9\u0646\u06CC\u062F."} ${ao?.label === "\u0645\u0627\u0632\u0627\u062F" ? "\u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0686\u06CC\u0646 \u062F\u0631 \u0641\u0627\u0632 \u0645\u0627\u0632\u0627\u062F \u0627\u0633\u062A: \u0632\u0645\u0627\u0646\u200C\u0628\u0646\u062F\u06CC \u062E\u0631\u06CC\u062F \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 \u0628\u0647 \u0646\u0641\u0639 \u062E\u0631\u06CC\u062F\u0627\u0631 \u0627\u0633\u062A\u060C \u0628\u0647 \u0634\u0631\u0637 \u067E\u0627\u06CC\u0634 \u0648\u0627\u0631\u0627\u0646\u062A\u200C\u0647\u0627." : ""}`, "");
+  push("## \u06F4. \u0632\u0646\u062C\u06CC\u0631\u0647\u200C\u0647\u0627\u06CC \u0639\u0644\u0651\u06CC \u0648 \u0633\u0647\u0645 \u0639\u0648\u0627\u0645\u0644", "");
+  push("| \u06CC\u0627\u0644 (\u067E\u06CC\u0634\u06CC\u0646\u06CC) | \u0639\u0644\u0627\u0645\u062A | \u0648\u0636\u0639\u06CC\u062A \u062A\u062C\u0631\u0628\u06CC | \u0628\u0647\u062A\u0631\u06CC\u0646 \u062A\u0623\u062E\u06CC\u0631 (\u0631\u0648\u0632) | r | p (\u0628\u0648\u0646\u0641\u0631\u0648\u0646\u06CC) | p \u06AF\u0631\u0646\u062C\u0631 | r \u062C\u0632\u0626\u06CC (\u06A9\u0646\u062A\u0631\u0644 DXY) | n |", "|---|---|---|---:|---:|---:|---:|---:|---:|");
+  for (const t2 of s.graph.tests) push(`| ${t2.from} \u2192 ${t2.to} | ${t2.sign} | ${{ confirmed: "\u062A\u0623\u06CC\u06CC\u062F \u062A\u062C\u0631\u0628\u06CC (\u067E\u06CC\u0634\u200C\u0646\u06AF\u0631)", contemporaneous: "\u0647\u0645\u200C\u0632\u0645\u0627\u0646 (\u062C\u0647\u062A \u0646\u0627\u0645\u0634\u062E\u0635)", contradicted: "\u062E\u0644\u0627\u0641 \u0627\u0646\u062A\u0638\u0627\u0631", unconfirmed: "\u0641\u0631\u0636\u06CC\u0647\u0654 \u062A\u0623\u06CC\u06CC\u062F\u0646\u0634\u062F\u0647", insufficient: "\u0641\u0631\u0636\u06CC\u0647\u0654 \u062A\u0623\u06CC\u06CC\u062F\u0646\u0634\u062F\u0647 \u2014 \u062F\u0627\u062F\u0647 \u0646\u0627\u06A9\u0627\u0641\u06CC", identity: "\u062A\u0639\u0631\u06CC\u0641\u06CC" }[t2.status]} | ${t2.bestLag ?? "\u2014"} | ${fmt2(t2.rBest, 2)} | ${fmt2(t2.pBest, 3)} | ${fmt2(t2.grangerP, 3)} | ${fmt2(t2.partialR, 2)} | ${t2.n} |`);
+  push("", `> ${LBL.inference} \xAB\u0647\u0645\u200C\u0632\u0645\u0627\u0646\xBB \u06CC\u0639\u0646\u06CC \u0647\u0645\u200C\u062D\u0631\u06A9\u062A\u06CC \u0645\u0639\u0646\u0627\u062F\u0627\u0631 \u062F\u0631 \u0647\u0645\u0627\u0646 \u0631\u0648\u0632\u061B \u062C\u0647\u062A \u0639\u0644\u06CC\u062A \u0627\u0632 \u062F\u0627\u062F\u0647 \u0634\u0646\u0627\u0633\u0627\u06CC\u06CC \u0646\u0645\u06CC\u200C\u0634\u0648\u062F. \xAB\u062A\u0623\u06CC\u06CC\u062F \u062A\u062C\u0631\u0628\u06CC\xBB \u0641\u0642\u0637 \u0648\u0642\u062A\u06CC \u0627\u0633\u062A \u06A9\u0647 \u0639\u0644\u0627\u0645\u062A \u062F\u0631\u0633\u062A \u0628\u0627\u0634\u062F \u0648 \u0645\u062A\u063A\u06CC\u0631 \u0645\u0628\u062F\u0623 \u062F\u0631 \u0622\u0632\u0645\u0648\u0646 \u06AF\u0631\u0646\u062C\u0631 \u067E\u06CC\u0634\u200C\u0646\u06AF\u0631 \u0628\u0627\u0634\u062F.`, "");
+  for (const a of s.attribution) {
+    if (!a.r2 && a.r2 !== 0) {
+      push(`- \u0633\u0647\u0645 \u0639\u0648\u0627\u0645\u0644 ${a.target}: ${a.note}`);
+      continue;
+    }
+    push(
+      `**\u0633\u0647\u0645 \u0639\u0648\u0627\u0645\u0644 \u062F\u0631 \u062A\u063A\u06CC\u06CC\u0631 ${a.target}** (\u0631\u06AF\u0631\u0633\u06CC\u0648\u0646 ${a.window}\u0631\u0648\u0632\u0647 ${a.start}\u2192${a.end}\u060C R\xB2=${fmt2(a.r2, 2)}\u060C \u0648\u0627\u062D\u062F: ${a.units === "log-return" ? "\u0628\u0627\u0632\u062F\u0647 \u0644\u06AF\u0627\u0631\u06CC\u062A\u0645\u06CC \xD7\u06F1\u06F0\u06F0 (\u066A)" : "\u062A\u0641\u0627\u0636\u0644"}):`,
+      "",
+      "| \u0639\u0627\u0645\u0644 | \u03B2 | \u062E\u0637\u0627\u06CC \u0645\u0639\u06CC\u0627\u0631 | \u0633\u0647\u0645 \u06F5\u0631\u0648\u0632\u0647 | \u0633\u0647\u0645 \u06F2\u06F1\u0631\u0648\u0632\u0647 |",
+      "|---|---:|---:|---:|---:|"
+    );
+    const sc = a.units === "log-return" ? 100 : 1;
+    for (const x of a.factors) push(`| ${x.id} | ${fmt2(x.beta, 3)} | ${fmt2(x.se, 3)} | ${fmt2(x.contrib5 * sc, 2)} | ${fmt2(x.contrib21 * sc, 2)} |`);
+    push(`| **\u0648\u0627\u0642\u0639\u06CC** | | | ${fmt2((a.actual5 ?? NaN) * sc, 2)} | ${fmt2((a.actual21 ?? NaN) * sc, 2)} |`, `| **\u0628\u0627\u0642\u06CC\u0645\u0627\u0646\u062F\u0647\u0654 \u062A\u0628\u06CC\u06CC\u0646\u200C\u0646\u0634\u062F\u0647** | | | ${fmt2((a.resid5 ?? NaN) * sc, 2)} | ${fmt2((a.resid21 ?? NaN) * sc, 2)} |`, "", `> ${a.note}`, "");
+  }
+  push("**\u0644\u0627\u06CC\u0647\u0654 \u0631\u0648\u06CC\u062F\u0627\u062F (\u06F3\u06F0 \u0631\u0648\u0632 \u0627\u062E\u06CC\u0631):**", "");
+  for (const e of s.events.slice(0, 12)) {
+    const an = e.anomalies.slice(0, 3).map((x) => `${x.id} ${x.date} z=${fmt2(x.z, 1)}`).join("\u060C ");
+    push(`- ${LBL.external} ${e.date} \xB7 ${e.src}: \xAB${e.title}\xBB \u2192 \u062F\u0633\u062A\u0647: ${e.categories.join("\u060C ")} \u2192 \u06AF\u0631\u0647\u200C\u0647\u0627: ${e.nodes.slice(0, 4).join("\u060C ")}${an ? ` \u2192 \u0646\u0627\u0647\u0646\u062C\u0627\u0631\u06CC \u0647\u0645\u200C\u0632\u0645\u0627\u0646: ${an}` : ""}${e.explainsResidual.length ? ` \u2192 \u062A\u0648\u0636\u06CC\u062D\u200C\u062F\u0647\u0646\u062F\u0647\u0654 \u0628\u0627\u0642\u06CC\u0645\u0627\u0646\u062F\u0647\u0654 ${e.explainsResidual.join("\u060C ")}` : ""}`);
+  }
+  push("", "**\u062A\u0639\u0627\u0631\u0636 \u0633\u06CC\u06AF\u0646\u0627\u0644\u200C\u0647\u0627 (\u0642\u0627\u0639\u062F\u0647\u0654 \u0635\u0631\u06CC\u062D):** " + s.votes.rule, "", "| \u0645\u0646\u0628\u0639 | \u062C\u0647\u062A | \u0648\u0632\u0646 | \u062F\u0644\u06CC\u0644 |", "|---|---:|---:|---|");
+  for (const v of s.votes.votes) push(`| ${v.source} | ${v.dir > 0 ? "+" : v.dir < 0 ? "\u2212" : "0"} | ${fmt2(v.weight, 2)} | ${v.why} |`);
+  push("", `**\u0642\u0627\u0644\u0628 \u0631\u0648\u0627\u06CC\u062A \u0639\u0644\u0651\u06CC:** ${chain(s)}`, "");
+  const a0 = s.attribution.find((a) => a.target === "LME_3M");
+  const top = a0 && a0.factors.length ? [...a0.factors].sort((x, y) => Math.abs(y.contrib21) - Math.abs(x.contrib21))[0] : null;
+  const dxyF = a0?.factors.find((x) => x.id === "DXY");
+  push(`**\u067E\u06CC\u0627\u0645\u062F \u0628\u0631\u0627\u06CC \u0645\u0639\u0627\u0645\u0644\u0647\u200C\u06AF\u0631:** ${a0 && a0.r2 !== null && top ? `\u0628\u06CC\u0634\u062A\u0631\u06CC\u0646 \u0633\u0647\u0645 \u0622\u0645\u0627\u0631\u06CC \u062F\u0631 \u062D\u0631\u06A9\u062A \u06F2\u06F1\u0631\u0648\u0632\u0647\u0654 LME_3M \u0627\u0632 ${top.id} \u0627\u0633\u062A \u0648 \u0633\u0647\u0645 \u062F\u0644\u0627\u0631 ${dxyF && Math.abs(dxyF.contrib21) < Math.abs(top.contrib21) / 3 ? "\u0646\u0627\u0686\u06CC\u0632 \u0627\u0633\u062A\u061B \u067E\u0648\u0634\u0634 \u0628\u0627 \u0627\u0628\u0632\u0627\u0631 \u0627\u0631\u0632\u06CC/\u062F\u0644\u0627\u0631\u06CC \u0631\u06CC\u0633\u06A9 \u0642\u06CC\u0645\u062A \u0641\u0644\u0632 \u0631\u0627 \u06A9\u0645 \u0646\u0645\u06CC\u200C\u06A9\u0646\u062F" : "\u0642\u0627\u0628\u0644\u200C\u062A\u0648\u062C\u0647 \u0627\u0633\u062A"}. \u062D\u0631\u06A9\u062A \u0627\u062E\u06CC\u0631 \u0639\u0645\u062F\u062A\u0627\u064B \xAB\u0648\u06CC\u0698\u0647\u0654 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645\xBB (\u0647\u0645\u200C\u062D\u0631\u06A9\u062A \u0628\u0627 \u0634\u0627\u0646\u06AF\u0647\u0627\u06CC \u0648 \u0633\u0627\u062E\u062A\u0627\u0631 \u0628\u0627\u0632\u0627\u0631 LME) \u0627\u0633\u062A.` : "\u0634\u0648\u0627\u0647\u062F \u06A9\u0627\u0641\u06CC \u0628\u0631\u0627\u06CC \u062A\u062C\u0632\u06CC\u0647\u0654 \u0633\u0647\u0645 \u0639\u0648\u0627\u0645\u0644 \u0646\u06CC\u0633\u062A."}`, "");
+  push("## \u06F5. \u062D\u0627\u0634\u06CC\u0647\u0654 \u0645\u0639\u0627\u0645\u0644\u0647\u200C\u06AF\u0631 \u0648 \u062D\u0633\u0627\u0633\u06CC\u062A\u200C\u0647\u0627", "");
+  const t = s.trader;
+  if (!t.ok) push(`\u0634\u0648\u0627\u0647\u062F \u06A9\u0627\u0641\u06CC \u0646\u06CC\u0633\u062A: ${t.missing.map((m) => `${m.id} (${m.reason})`).join("\u060C ")}`, "");
+  else {
+    push(
+      `${LBL.inference} \u0641\u0631\u0645\u0648\u0644: \`spread = QP(${t.sellRef}, ${t.qp.sell}) \u2212 \u03B1 \xD7 [FOB(${t.buyModel?.desc ?? t.buyRef}) + \u062D\u0645\u0644 \u0622\u0644\u0648\u0645\u06CC\u0646\u0627] \u2212 \u062A\u0648\u0644\u06CC\u0646\u06AF \u2212 \u0644\u062C\u0633\u062A\u06CC\u06A9 \u2212 \u0645\u0627\u0644\u06CC \u2212 \u067E\u0648\u0634\u0634\``,
+      "",
+      "| \u062C\u0632\u0621 | \u0645\u0642\u062F\u0627\u0631 (USD/t \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645) | \u0645\u0646\u0628\u0639 |",
+      "|---|---:|---|",
+      `| \u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0628\u0631\u0622\u0648\u0631\u062F\u06CC QP | ${fmt2(t.sellPrice, 1)} | ${t.inputs[0] ? tag(t.inputs[0]) : ""} ${t.qp.sell === "M+1_avg" ? "(\u062F\u0631\u0648\u0646\u200C\u06CC\u0627\u0628\u06CC Cash\u21923M \u062A\u0627 \u0645\u06CC\u0627\u0646\u0647\u0654 \u0645\u0627\u0647 \u0628\u0639\u062F)" : ""} |`,
+      `| \u03B1 (\u062A\u0646 \u0622\u0644\u0648\u0645\u06CC\u0646\u0627/\u062A\u0646) | ${fmt2(t.alpha, 2)} | ${LBL.assumption} config |`,
+      `| \u0642\u06CC\u0645\u062A \u062E\u0631\u06CC\u062F \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 FOB \u0686\u06CC\u0646 (USD/t \u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u061B \u0645\u062F\u0644: ${t.buyModel?.mode ?? "\u2014"}) | ${fmt2(t.aluminaUsd, 1)} | ${t.inputs[1] ? tag(t.inputs[1]) : ""} ${t.inputs[2] ? tag(t.inputs[2]) : ""} |`,
+      `| \u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u062A\u062D\u0648\u06CC\u0644\u06CC | ${fmt2(t.aluminaDelivered, 1)} | |`,
+      `| **\u0627\u0633\u067E\u0631\u062F \u0646\u0627\u062E\u0627\u0644\u0635** | **${fmt2(t.grossSpread, 1)}** | ${LBL.inference} |`
+    );
+    for (const [k, v] of Object.entries(t.costs)) push(`| \u0647\u0632\u06CC\u0646\u0647\u0654 ${k} | ${v === null ? "\u0646\u0627\u0645\u0639\u0644\u0648\u0645" : fmt2(v, 1)} | ${LBL.assumption} |`);
+    push(`| **\u0627\u0633\u067E\u0631\u062F \u062E\u0627\u0644\u0635 (\u0628\u0627 \u0647\u0632\u06CC\u0646\u0647\u200C\u0647\u0627\u06CC \u0645\u0639\u0644\u0648\u0645)** | **${fmt2(t.netSpread, 1)}** | |`, "");
+    if (t.partial.length) push(`> \u26A0\uFE0F ${t.partial.join(" \xB7 ")}`, "");
+    if (t.greeks) push(
+      "**\u062D\u0633\u0627\u0633\u06CC\u062A\u200C\u0647\u0627 (USD/t \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645):**",
+      "",
+      "| \u0634\u0648\u06A9 | \u0627\u062B\u0631 \u0628\u0631 \u0627\u0633\u067E\u0631\u062F |",
+      "|---|---:|",
+      `| LME +\u06F1\u066A | ${fmt2(t.greeks.lme1pct, 1)} |`,
+      `| \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 +\u06F1\u066A | ${fmt2(t.greeks.ao1pct, 1)} |`,
+      `| USDCNY +\u06F1\u066A (\u06CC\u0648\u0627\u0646 \u0636\u0639\u06CC\u0641\u200C\u062A\u0631) | ${fmt2(t.greeks.usdcny1pct, 1)} |`,
+      ...t.greeks.lme1pctNet !== null ? [`| LME +\u06F1\u066A (\u062E\u0627\u0644\u0635\u060C \u0628\u0627 \u062E\u0631\u06CC\u062F \u06AF\u0631\u0647\u200C\u062E\u0648\u0631\u062F\u0647 \u0628\u0647 LME) | ${fmt2(t.greeks.lme1pctNet, 1)} |`] : [],
+      `| \u06A9\u0631\u0627\u06CC\u0647\u0654 \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 +\u06F1\u06F0 USD/t | ${fmt2(t.greeks.freight10, 1)} |`,
+      ""
+    );
+    if (t.risk) push(
+      "**\u0631\u06CC\u0633\u06A9\u200C\u0647\u0627:**",
+      "",
+      `- \u0631\u06CC\u0633\u06A9 \u067E\u0627\u06CC\u0647: \u0647\u0645\u0628\u0633\u062A\u06AF\u06CC \u06F6\u06F0\u0631\u0648\u0632\u0647\u0654 \u0628\u0627\u0632\u062F\u0647 ${t.sellRef} \u0648 ${t.buyRef}(USD) = ${fmt2(t.risk.corr60, 2)}\u061B \u0646\u0648\u0633\u0627\u0646 \u0633\u0627\u0644\u0627\u0646\u0647 ${fmt2(t.risk.volSellAnn, 1)}\u066A \u062F\u0631 \u0628\u0631\u0627\u0628\u0631 ${fmt2(t.risk.volBuyAnn, 1)}\u066A. ${LBL.fact}`,
+      `- \u0631\u06CC\u0633\u06A9 \u0646\u0627\u0647\u0645\u0632\u0645\u0627\u0646\u06CC QP (\u06CC\u06A9 \u0645\u0627\u0647 \u0641\u0627\u0635\u0644\u0647 \u0628\u06CC\u0646 \u0642\u06CC\u0645\u062A\u200C\u06AF\u0630\u0627\u0631\u06CC \u062E\u0631\u06CC\u062F \u0648 \u0641\u0631\u0648\u0634): \u0627\u0646\u062D\u0631\u0627\u0641 \u0645\u0639\u06CC\u0627\u0631 \u062A\u063A\u06CC\u06CC\u0631 \u06F2\u06F1\u0631\u0648\u0632\u0647\u0654 ${t.sellRef} = ${fmt2(t.risk.qpMismatchUsd, 0)} USD/t. ${LBL.inference}`,
+      `- \u0631\u06CC\u0633\u06A9 \u0627\u0631\u0632: \u0627\u0646\u062D\u0631\u0627\u0641 \u0645\u0639\u06CC\u0627\u0631 \u062A\u063A\u06CC\u06CC\u0631 \u06F2\u06F1\u0631\u0648\u0632\u0647\u0654 \u03B1\xD7\u0622\u0644\u0648\u0645\u06CC\u0646\u0627(USD) \u0646\u0627\u0634\u06CC \u0627\u0632 USDCNY = ${fmt2(t.risk.fxRiskUsd, 1)} USD/t. ${LBL.inference}`,
+      `- \u0646\u0648\u0633\u0627\u0646 \u0627\u0633\u067E\u0631\u062F \u0646\u0627\u062E\u0627\u0644\u0635 (\u062A\u063A\u06CC\u06CC\u0631 \u06F2\u06F1\u0631\u0648\u0632\u0647): ${fmt2(t.risk.spreadVol21, 0)} USD/t. \u0631\u06CC\u0633\u06A9 \u06A9\u0631\u0627\u06CC\u0647: \u062F\u0627\u062F\u0647\u0654 \u062A\u0627\u0631\u06CC\u062E\u06CC AUS_FRT \u06A9\u0627\u0641\u06CC \u0646\u06CC\u0633\u062A \u2192 \u0641\u0642\u0637 \u062D\u0633\u0627\u0633\u06CC\u062A \u0628\u0627\u0644\u0627.`,
+      ""
+    );
+    for (const dcp of s.traderDecomp) if (dcp) push(`- \u062A\u062C\u0632\u06CC\u0647\u0654 \u062F\u0642\u06CC\u0642 \u062A\u063A\u06CC\u06CC\u0631 \u0627\u0633\u067E\u0631\u062F ${dcp.from}\u2192${dcp.to}: \u0633\u0647\u0645 LME ${fmt2(dcp.dLme, 0)}\u060C \u0633\u0647\u0645 \u0642\u06CC\u0645\u062A \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 ${fmt2(dcp.dAoPrice, 0)}\u060C \u0633\u0647\u0645 \u0627\u0631\u0632 ${fmt2(dcp.dFx, 0)}\u060C \u062C\u0645\u0639 ${fmt2(dcp.total, 0)} USD/t.`);
+    if (s.traderForecast.length) {
+      push("", "| \u0627\u0641\u0642 | \u0627\u0633\u067E\u0631\u062F \u0646\u0627\u062E\u0627\u0644\u0635 P10 / P50 / P90 (USD/t) |", "|---|---|");
+      for (const x of s.traderForecast) push(`| ${x.label} | ${q(x.margin)} |`);
+    }
+    push("");
+  }
+  push(`**\u067E\u06CC\u0627\u0645\u062F \u0628\u0631\u0627\u06CC \u0645\u0639\u0627\u0645\u0644\u0647\u200C\u06AF\u0631:** ${t.ok && t.greeks ? `\u0647\u0631 \u06F1\u066A \u062D\u0631\u06A9\u062A LME \u062D\u062F\u0648\u062F ${fmt2(t.greeks.lme1pct, 0)} \u062F\u0644\u0627\u0631 \u0648 \u0647\u0631 \u06F1\u066A \u062D\u0631\u06A9\u062A \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 \u062D\u062F\u0648\u062F ${fmt2(-t.greeks.ao1pct, 0)} \u062F\u0644\u0627\u0631 \u0628\u0631 \u0627\u0633\u067E\u0631\u062F \u0647\u0631 \u062A\u0646 \u0627\u062B\u0631 \u062F\u0627\u0631\u062F\u061B \u0631\u06CC\u0633\u06A9 \u063A\u0627\u0644\u0628 \u0633\u0645\u062A \u0641\u0631\u0648\u0634 (LME) \u0627\u0633\u062A \u0648 \u067E\u0648\u0634\u0634 \u0641\u0631\u0648\u0634 LME \u0627\u0648\u0644\u0648\u06CC\u062A \u0631\u06CC\u0633\u06A9\u06CC \u0628\u0627\u0644\u0627\u062A\u0631\u06CC \u0627\u0632 \u067E\u0648\u0634\u0634 \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 \u062F\u0627\u0631\u062F.` : "\u0628\u062F\u0648\u0646 \u0648\u0631\u0648\u062F\u06CC\u200C\u0647\u0627\u06CC \u0642\u0631\u0627\u0631\u062F\u0627\u062F\u060C \u062D\u0627\u0634\u06CC\u0647 \u0642\u0627\u0628\u0644 \u0645\u062D\u0627\u0633\u0628\u0647 \u0646\u06CC\u0633\u062A."}`, "");
+  push("## \u06F6. \u0686\u0634\u0645\u200C\u0627\u0646\u062F\u0627\u0632 (P10 / P50 / P90)", "", "| \u0634\u0627\u062E\u0635 | \u0627\u0641\u0642 | spot | P10 | P50 | P90 | P(\u0628\u0627\u0644\u0627\u062A\u0631) | \u0644\u0627\u06CC\u0647\u200C\u0647\u0627 (\u0648\u0632\u0646) | \u0627\u0639\u062A\u0645\u0627\u062F |", "|---|---|---:|---:|---:|---:|---:|---|---|");
+  for (const x of s.forecasts) {
+    const lay = Object.entries(x.layers).filter(([, v]) => v).map(([k, v]) => `${k} ${fmt2(v.weight * 100, 0)}\u066A`).join("\u060C ");
+    const d = x.spot > 100 ? 0 : x.spot > 10 ? 2 : 4;
+    push(`| ${x.id} | ${x.horizon} | ${fmt2(x.spot, d)} | ${fmt2(x.p10, d)} | ${fmt2(x.p50, d)} | ${fmt2(x.p90, d)} | ${fmt2(x.probUp * 100, 0)}\u066A | ${lay} | ${x.confidence.level} |`);
+  }
+  push("", `> ${LBL.inference} \u0645\u0631\u06A9\u0632 \u062A\u0648\u0632\u06CC\u0639 = \u062A\u0631\u06A9\u06CC\u0628 \u0648\u0632\u0646\u06CC \u0644\u0627\u06CC\u0647\u200C\u0647\u0627 (\u0648\u0632\u0646 \u067E\u06CC\u0634\u06CC\u0646 \xD7 \u0645\u0647\u0627\u0631\u062A \u0628\u06A9\u200C\u062A\u0633\u062A)\u061B \u067E\u0647\u0646\u0627 = GARCH(\u06F1\u060C\u06F1) + \u0648\u0627\u06AF\u0631\u0627\u06CC\u06CC \u0644\u0627\u06CC\u0647\u200C\u0647\u0627. \u0644\u0627\u06CC\u0647\u0654 \u0645\u0646\u062D\u0646\u06CC \u0641\u0642\u0637 \u062F\u0631\u0648\u0646\u200C\u06CC\u0627\u0628\u06CC \u0645\u06CC\u200C\u06A9\u0646\u062F \u0648 \u0628\u0631\u0627\u06CC \u0627\u0641\u0642\u200C\u0647\u0627\u06CC \u0641\u0631\u0627\u062A\u0631 \u0627\u0632 \u0645\u0646\u062D\u0646\u06CC \u0645\u0648\u062C\u0648\u062F \u062D\u0630\u0641 \u0645\u06CC\u200C\u0634\u0648\u062F.`, "");
+  push("**\u0633\u0627\u0628\u0642\u0647\u0654 \u0639\u0645\u0644\u06A9\u0631\u062F (\u0628\u06A9\u200C\u062A\u0633\u062A \u067E\u06CC\u0634\u200C\u0631\u0648\u0646\u062F\u0647\u060C \u0646\u0642\u0637\u0647\u200C\u062F\u0631\u200C\u0632\u0645\u0627\u0646):**", "", "| \u0634\u0627\u062E\u0635 | \u0627\u0641\u0642 | n | MAPE \u0645\u062F\u0644 | MAPE \u06AF\u0627\u0645 \u062A\u0635\u0627\u062F\u0641\u06CC | \u0645\u0647\u0627\u0631\u062A | \u062F\u0631\u0633\u062A\u06CC \u062C\u0647\u062A | \u067E\u0648\u0634\u0634 \u06F8\u06F0\u066A | Brier |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|");
+  for (const b of s.backtests) for (const r of b.horizons) push(`| ${b.id} | ${r.h} | ${r.n} | ${fmt2(r.mape, 2)} | ${fmt2(r.mapeRW, 2)} | ${fmt2(r.skill, 2)} | ${fmt2(r.dirHit, 0)} | ${fmt2(r.coverage80, 0)} | ${fmt2(r.brier, 3)} |`);
+  push("", `\u067E\u06CC\u0634\u200C\u0628\u06CC\u0646\u06CC\u200C\u0647\u0627\u06CC \u0632\u0646\u062F\u0647\u0654 \u0646\u0645\u0631\u0647\u200C\u06AF\u0631\u0641\u062A\u0647: ${s.trackRecord.length ? s.trackRecord.map((r) => `${r.target_id} h=${r.h}: n=${r.n}\u060C MAPE ${fmt2(r.mape, 2)}\u066A\u060C \u067E\u0648\u0634\u0634 ${fmt2(r.coverage, 0)}\u066A`).join(" \xB7 ") : "\u0647\u0646\u0648\u0632 \u0647\u06CC\u0686 \u067E\u06CC\u0634\u200C\u0628\u06CC\u0646\u06CC\u200C\u0627\u06CC \u0628\u0647 \u0633\u0631\u0631\u0633\u06CC\u062F \u0646\u0631\u0633\u06CC\u062F\u0647 \u0627\u0633\u062A"}.`, "");
+  push(`**\u067E\u06CC\u0627\u0645\u062F \u0628\u0631\u0627\u06CC \u0645\u0639\u0627\u0645\u0644\u0647\u200C\u06AF\u0631:** \u0628\u0627\u0632\u0647\u0654 P10\u2013P90 \u0631\u0627 \u0628\u0647\u200C\u0639\u0646\u0648\u0627\u0646 \xAB\u0645\u062D\u062F\u0648\u062F\u0647\u0654 \u0628\u0631\u0646\u0627\u0645\u0647\u200C\u0631\u06CC\u0632\u06CC\xBB \u0628\u0631\u0627\u06CC \u0642\u06CC\u0645\u062A QP \u0628\u0647 \u06A9\u0627\u0631 \u0628\u0628\u0631\u06CC\u062F\u061B ${s.backtests.some((b) => b.horizons.some((r) => (r.skill ?? 0) > 0.05)) ? "\u0645\u062F\u0644 \u062F\u0631 \u0628\u0631\u062E\u06CC \u0627\u0641\u0642\u200C\u0647\u0627 \u0645\u0647\u0627\u0631\u062A \u0645\u062B\u0628\u062A \u0646\u0633\u0628\u062A \u0628\u0647 \u06AF\u0627\u0645 \u062A\u0635\u0627\u062F\u0641\u06CC \u062F\u0627\u0634\u062A\u0647 \u0627\u0633\u062A." : "\u0645\u062F\u0644 \u062F\u0631 \u0628\u06A9\u200C\u062A\u0633\u062A \u0628\u0631\u062A\u0631\u06CC \u0645\u0639\u0646\u0627\u062F\u0627\u0631\u06CC \u0628\u0631 \u06AF\u0627\u0645 \u062A\u0635\u0627\u062F\u0641\u06CC \u0646\u062F\u0627\u0634\u062A\u0647\u061B \u0645\u0631\u06A9\u0632 \u062A\u0648\u0632\u06CC\u0639 \u0631\u0627 \u0646\u0632\u062F\u06CC\u06A9 \u0642\u06CC\u0645\u062A \u0641\u0639\u0644\u06CC/\u0645\u0646\u062D\u0646\u06CC \u0641\u0631\u0636 \u06A9\u0646\u06CC\u062F \u0648 \u0631\u0648\u06CC \u067E\u0647\u0646\u0627\u06CC \u0628\u0627\u0632\u0647 \u062A\u0645\u0631\u06A9\u0632 \u06A9\u0646\u06CC\u062F."}`, "");
+  push("## \u06F7. \u0633\u0646\u0627\u0631\u06CC\u0648\u0647\u0627", "");
+  if (!s.scenarios) push("\u0634\u0648\u0627\u0647\u062F \u06A9\u0627\u0641\u06CC \u0646\u06CC\u0633\u062A.", "");
+  else {
+    const sc = s.scenarios;
+    push(
+      `${LBL.inference} \u0627\u0641\u0642 ${sc.h} \u0631\u0648\u0632 \u0645\u0639\u0627\u0645\u0644\u0627\u062A\u06CC\u061B \u0628\u0627\u0646\u062F\u0647\u0627 \u0628\u0631 \u062D\u0633\u0628 \u03C3 \u0628\u0644\u0646\u062F\u0645\u062F\u062A (${fmt2(sc.lrSigma * 100, 1)}\u066A)\u061B \u0627\u062D\u062A\u0645\u0627\u0644\u200C\u0647\u0627 \u0627\u0632 \u0634\u0628\u06CC\u0647\u200C\u0633\u0627\u0632\u06CC \u0645\u0648\u0646\u062A\u200C\u06A9\u0627\u0631\u0644\u0648\u06CC \u0647\u0645\u200C\u0628\u0633\u062A\u0647\u0654 ${sc.target}\u060C \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 \u0648 USDCNY.`,
+      "",
+      "| \u0633\u0646\u0627\u0631\u06CC\u0648 | \u0627\u062D\u062A\u0645\u0627\u0644 | \u0633\u0627\u0632\u0648\u06A9\u0627\u0631 | \u0645\u062D\u0631\u06A9\u200C\u0647\u0627\u06CC \u0642\u0627\u0628\u0644\u200C\u0645\u0634\u0627\u0647\u062F\u0647 | \u0634\u0631\u0637 \u0627\u0628\u0637\u0627\u0644 | \u0628\u0627\u0632\u0647\u0654 " + sc.target + " | \u0628\u0627\u0632\u0647\u0654 \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 (CNY/t) | \u0628\u0627\u0632\u0647\u0654 \u0627\u0633\u067E\u0631\u062F \u0646\u0627\u062E\u0627\u0644\u0635 |",
+      "|---|---:|---|---|---|---|---|---|"
+    );
+    const cur = (id) => s.base[id]?.value?.v ?? s.signals.find((y) => y.id === id)?.value?.v;
+    const met = (r) => {
+      const v = cur(r.id);
+      if (typeof v !== "number") return "";
+      const ok = r.op === ">" || r.op === "xa" ? v > r.x : v < r.x;
+      return ok ? " \u2705\u0628\u0631\u0642\u0631\u0627\u0631" : " \u2B1C\u0628\u0631\u0642\u0631\u0627\u0631 \u0646\u06CC\u0633\u062A";
+    };
+    for (const x of sc.items) {
+      const ao2 = Object.entries(x.ranges).find(([k]) => k !== sc.target && k !== "MARGIN")?.[1];
+      push(`| ${x.name} | ${fmt2(x.probability * 100, 1)}\u066A | ${x.mechanism} | ${x.triggers.map((r) => `${r.id} ${r.op} ${fmt2(r.x, 1)}${met(r)}`).join("\u061B ") || "\u2014"} | ${x.invalidation.map((r) => `${r.id} ${r.op} ${fmt2(r.x, 1)}`).join("\u061B ") || "\u2014"} | ${q(x.ranges[sc.target])} | ${q(ao2)} | ${q(x.ranges.MARGIN)} |`);
+    }
+    push("", "> \u0634\u0631\u0637\u200C\u0647\u0627\u06CC \u0627\u0628\u0637\u0627\u0644 \u0628\u0647\u200C\u0635\u0648\u0631\u062A \u062E\u0648\u062F\u06A9\u0627\u0631 \u0642\u0627\u0639\u062F\u0647\u0654 \u0647\u0634\u062F\u0627\u0631 \u0633\u0631\u0648\u0631 (webhook/\u062A\u0644\u06AF\u0631\u0627\u0645) \u062B\u0628\u062A \u0645\u06CC\u200C\u0634\u0648\u0646\u062F. \u0633\u0627\u0632\u0648\u06A9\u0627\u0631\u0647\u0627 \u0631\u0648\u0627\u06CC\u062A \u0642\u0627\u0639\u062F\u0647\u200C\u0645\u062D\u0648\u0631\u0646\u062F (\u0627\u0633\u062A\u0646\u0628\u0627\u0637) \u0648 \u0627\u062D\u062A\u0645\u0627\u0644\u200C\u0647\u0627 \u0627\u0632 \u062A\u0648\u0632\u06CC\u0639 \u0634\u0631\u0637\u06CC \u0645\u062F\u0644.", "");
+  }
+  push("**\u067E\u06CC\u0627\u0645\u062F \u0628\u0631\u0627\u06CC \u0645\u0639\u0627\u0645\u0644\u0647\u200C\u06AF\u0631:** \u0633\u0646\u0627\u0631\u06CC\u0648\u06CC \u062F\u0627\u0631\u0627\u06CC \u0628\u06CC\u0634\u062A\u0631\u06CC\u0646 \u0627\u062D\u062A\u0645\u0627\u0644 \u0631\u0627 \u0628\u0631\u0627\u06CC \u0628\u0648\u062F\u062C\u0647 \u0648 \u062F\u0648 \u0633\u0646\u0627\u0631\u06CC\u0648\u06CC \u0645\u062C\u0627\u0648\u0631 \u0631\u0627 \u0628\u0631\u0627\u06CC \u0622\u0632\u0645\u0648\u0646 \u062A\u0646\u0634 \u0627\u0633\u067E\u0631\u062F \u0628\u0647 \u06A9\u0627\u0631 \u0628\u0628\u0631\u06CC\u062F\u061B \u0639\u0628\u0648\u0631 \u0627\u0632 \u0647\u0631 \u0634\u0631\u0637 \u0627\u0628\u0637\u0627\u0644 \u06CC\u0639\u0646\u06CC \u0628\u0627\u0632\u0646\u06AF\u0631\u06CC \u0641\u0648\u0631\u06CC \u0646\u0633\u0628\u062A \u067E\u0648\u0634\u0634.", "");
+  push("## \u06F8. \u0631\u06CC\u0633\u06A9\u200C\u0647\u0627 \u0648 \u0641\u0647\u0631\u0633\u062A \u067E\u0627\u06CC\u0634", "", "| \u0634\u0627\u062E\u0635 | \u0634\u0631\u0637 | \u0622\u0633\u062A\u0627\u0646\u0647 | \u062F\u0644\u06CC\u0644/\u0645\u0646\u0634\u0623 \u0622\u0633\u062A\u0627\u0646\u0647 | \u0627\u0642\u062F\u0627\u0645 \u067E\u06CC\u0634\u0646\u0647\u0627\u062F\u06CC (\u06AF\u0632\u06CC\u0646\u0647) |", "|---|---|---:|---|---|");
+  for (const r of s.rules) push(`| ${r.id} | ${r.op} | ${fmt2(r.x, 2)} | ${r.why} | ${actionFor(r.id, r.op)} |`);
+  push("", "**\u067E\u06CC\u0627\u0645\u062F \u0628\u0631\u0627\u06CC \u0645\u0639\u0627\u0645\u0644\u0647\u200C\u06AF\u0631:** \u0627\u06CC\u0646 \u0641\u0647\u0631\u0633\u062A \u0647\u0645\u0627\u0646 \u0642\u0648\u0627\u0639\u062F \u0647\u0634\u062F\u0627\u0631 \u062E\u0648\u062F\u06A9\u0627\u0631 \u0627\u0633\u062A\u061B \u0648\u0627\u06A9\u0646\u0634 \u0628\u0647 \u0647\u0631 \u0647\u0634\u062F\u0627\u0631 \u0628\u0627\u06CC\u062F \u0627\u0632 \u067E\u06CC\u0634 \u062F\u0631 \u0633\u06CC\u0627\u0633\u062A \u0631\u06CC\u0633\u06A9 \u062A\u0639\u0631\u06CC\u0641 \u0634\u062F\u0647 \u0628\u0627\u0634\u062F.", "");
+  push("## \u06F9. \u0645\u0644\u0627\u062D\u0638\u0627\u062A \u0639\u0645\u0644\u06CC\u0627\u062A\u06CC (\u062A\u062D\u0644\u06CC\u0644 \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627\u060C \u0646\u0647 \u062A\u0648\u0635\u06CC\u0647\u0654 \u0642\u0637\u0639\u06CC)", "");
+  const fAO = f(t.buyRef, 21);
+  push(
+    `- **\u0632\u0645\u0627\u0646\u200C\u0628\u0646\u062F\u06CC \u062E\u0631\u06CC\u062F \u0622\u0644\u0648\u0645\u06CC\u0646\u0627:** ${fAO ? `\u062A\u0648\u0632\u06CC\u0639 \u06CC\u06A9\u200C\u0645\u0627\u0647\u0647\u0654 ${t.buyRef}: ${q(fAO)} (spot ${fmt2(fAO.spot, 0)}). ` : ""}\u06AF\u0632\u06CC\u0646\u0647\u0654 \u0627\u0644\u0641: \u062E\u0631\u06CC\u062F \u062A\u062F\u0631\u06CC\u062C\u06CC (\u0645\u06CC\u0627\u0646\u06AF\u06CC\u0646\u200C\u06AF\u06CC\u0631\u06CC) \u0628\u0631\u0627\u06CC \u06A9\u0627\u0647\u0634 \u0631\u06CC\u0633\u06A9 \u0632\u0645\u0627\u0646\u200C\u0628\u0646\u062F\u06CC\u061B \u06AF\u0632\u06CC\u0646\u0647\u0654 \u0628: \u062E\u0631\u06CC\u062F \u06CC\u06A9\u062C\u0627 \u0627\u06AF\u0631 \u0631\u0698\u06CC\u0645 \xAB\u0645\u0627\u0632\u0627\u062F\xBB \u062A\u0623\u06CC\u06CC\u062F \u0648 \u0648\u0627\u0631\u0627\u0646\u062A\u200C\u0647\u0627 \u0631\u0648 \u0628\u0647 \u0627\u0641\u0632\u0627\u06CC\u0634 \u0628\u0627\u0634\u0646\u062F\u061B \u06AF\u0632\u06CC\u0646\u0647\u0654 \u062C: \u062A\u0639\u0648\u06CC\u0642 \u062A\u0627 \u0631\u0648\u0634\u0646 \u0634\u062F\u0646 \u0645\u0633\u06CC\u0631 \u0645\u0628\u0646\u0627.`,
+    `- **\u0646\u0633\u0628\u062A \u067E\u0648\u0634\u0634 LME:** \u0628\u0627 QP ${t.qp.sell} \u0648 \u062D\u0633\u0627\u0633\u06CC\u062A ${t.greeks ? fmt2(t.greeks.lme1pct, 0) : "\u2014"} USD/t \u0628\u0647 \u0627\u0632\u0627\u06CC \u06F1\u066A\u060C \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627: \u067E\u0648\u0634\u0634 \u06A9\u0627\u0645\u0644 \u0645\u062D\u0645\u0648\u0644\u0647\u0654 \u0642\u06CC\u0645\u062A\u200C\u06AF\u0630\u0627\u0631\u06CC\u200C\u0634\u062F\u0647 (\u062D\u0630\u0641 \u0631\u06CC\u0633\u06A9 \u062C\u0647\u062A\u060C \u067E\u0630\u06CC\u0631\u0634 \u0631\u06CC\u0633\u06A9 \u067E\u0627\u06CC\u0647)\u060C \u067E\u0648\u0634\u0634 \u062C\u0632\u0626\u06CC \u0645\u062A\u0646\u0627\u0633\u0628 \u0628\u0627 \u0627\u0639\u062A\u0645\u0627\u062F (${conf?.level ?? "\u2014"})\u060C \u06CC\u0627 \u067E\u0648\u0634\u0634 \u067E\u0644\u06A9\u0627\u0646\u06CC \u062F\u0631 \u0637\u0648\u0644 QP. \u062F\u0631 \u0628\u06A9\u200C\u0648\u0627\u0631\u0650\u06CC\u0634\u0646\u060C \u0641\u0631\u0648\u0634 \u0622\u062A\u06CC 3M \u067E\u0627\u06CC\u06CC\u0646\u200C\u062A\u0631 \u0627\u0632 Cash \u0627\u0633\u062A \u2014 \u0647\u0632\u06CC\u0646\u0647\u0654 \u067E\u0648\u0634\u0634 \u062F\u0631 \u0641\u0631\u0636\u200C\u0647\u0627 \u0644\u062D\u0627\u0638 \u0634\u0648\u062F.`,
+    `- **\u0645\u062F\u06CC\u0631\u06CC\u062A QP:** \u0646\u0627\u0647\u0645\u0632\u0645\u0627\u0646\u06CC \u062E\u0631\u06CC\u062F (QP ${t.qp.buy}) \u0648 \u0641\u0631\u0648\u0634 (QP ${t.qp.sell}) \u0631\u06CC\u0633\u06A9\u06CC \u0628\u0631\u0627\u0628\u0631 \u062D\u062F\u0648\u062F ${t.risk ? fmt2(t.risk.qpMismatchUsd, 0) : "\u2014"} USD/t (\u06CC\u06A9 \u0627\u0646\u062D\u0631\u0627\u0641 \u0645\u0639\u06CC\u0627\u0631 \u06F2\u06F1\u0631\u0648\u0632\u0647) \u0627\u06CC\u062C\u0627\u062F \u0645\u06CC\u200C\u06A9\u0646\u062F\u061B \u06AF\u0632\u06CC\u0646\u0647: \u0647\u0645\u200C\u062A\u0631\u0627\u0632\u06CC QP\u0647\u0627 \u062F\u0631 \u0642\u0631\u0627\u0631\u062F\u0627\u062F \u06CC\u0627 \u067E\u0648\u0634\u0634 \u0645\u06CC\u0627\u0646\u06AF\u06CC\u0646 \u0645\u0627\u0647\u0627\u0646\u0647\u0654 LME (TAPO/\u0645\u06CC\u0627\u0646\u06AF\u06CC\u0646).`,
+    `- **\u0627\u0631\u0632:** \u062D\u0633\u0627\u0633\u06CC\u062A USDCNY ${t.greeks ? fmt2(t.greeks.usdcny1pct, 1) : "\u2014"} USD/t \u0628\u0647 \u0627\u0632\u0627\u06CC \u06F1\u066A\u061B \u06AF\u0632\u06CC\u0646\u0647: \u067E\u0648\u0634\u0634 CNH \u0641\u0648\u0631\u0648\u0627\u0631\u062F \u0628\u0631\u0627\u06CC \u0645\u0628\u0644\u063A \u06CC\u0648\u0627\u0646\u06CC \u062E\u0631\u06CC\u062F \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 \u062F\u0631 \u0641\u0627\u0635\u0644\u0647\u0654 \u0642\u0631\u0627\u0631\u062F\u0627\u062F \u062A\u0627 \u067E\u0631\u062F\u0627\u062E\u062A.`,
+    ""
+  );
+  push("**\u067E\u06CC\u0627\u0645\u062F \u0628\u0631\u0627\u06CC \u0645\u0639\u0627\u0645\u0644\u0647\u200C\u06AF\u0631:** \u0627\u0646\u062A\u062E\u0627\u0628 \u0628\u06CC\u0646 \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627 \u062A\u0627\u0628\u0639 \u0633\u06CC\u0627\u0633\u062A \u0631\u06CC\u0633\u06A9\u060C \u0633\u0631\u0645\u0627\u06CC\u0647\u0654 \u062F\u0631 \u06AF\u0631\u062F\u0634 \u0648 \u0634\u0631\u0627\u06CC\u0637 \u0642\u0631\u0627\u0631\u062F\u0627\u062F \u0634\u0645\u0627\u0633\u062A\u061B \u0645\u0648\u062A\u0648\u0631 \u0641\u0642\u0637 \u062A\u0648\u0632\u06CC\u0639 \u067E\u06CC\u0627\u0645\u062F\u0647\u0627 \u0631\u0627 \u0646\u0634\u0627\u0646 \u0645\u06CC\u200C\u062F\u0647\u062F.", "");
+  push("## \u06F1\u06F0. \u0645\u062D\u062F\u0648\u062F\u06CC\u062A\u200C\u0647\u0627\u060C \u0641\u0631\u0636\u200C\u0647\u0627 \u0648 \u0645\u0646\u0627\u0628\u0639", "");
+  const unv = s.params.filter((x) => !x.verified_at);
+  push(
+    `- ${LBL.assumption} \u067E\u0627\u0631\u0627\u0645\u062A\u0631\u0647\u0627\u06CC \u062A\u0623\u06CC\u06CC\u062F\u0646\u0634\u062F\u0647 (verified_at \u062E\u0627\u0644\u06CC): ${unv.map((x) => `${x.key}=${x.v === null ? "\u062A\u0639\u0631\u06CC\u0641\u200C\u0646\u0634\u062F\u0647" : fmt2(x.v, 4)}`).join("\u060C ") || "\u2014"}.`,
+    "- \u0647\u0645\u0628\u0633\u062A\u06AF\u06CC \u0648 \u0622\u0632\u0645\u0648\u0646 \u06AF\u0631\u0646\u062C\u0631 \u0639\u0644\u06CC\u062A \u0631\u0627 \u0627\u062B\u0628\u0627\u062A \u0646\u0645\u06CC\u200C\u06A9\u0646\u0646\u062F\u061B \u06AF\u0631\u0627\u0641 \u067E\u06CC\u0634\u06CC\u0646\u06CC \u0641\u0631\u0636\u06CC\u0647 \u0627\u0633\u062A \u062A\u0627 \u0648\u0642\u062A\u06CC \u062F\u0627\u062F\u0647 \u0622\u0646 \u0631\u0627 \u062A\u0623\u06CC\u06CC\u062F \u06A9\u0646\u062F (P8).",
+    "- \u062A\u0639\u0637\u06CC\u0644\u0627\u062A \u0628\u0648\u0631\u0633\u200C\u0647\u0627 \u0645\u062F\u0644 \u0646\u0634\u062F\u0647\u061B \u062C\u0644\u0633\u0647\u0654 \u0634\u0628 SHFE \u0628\u0647 \u0631\u0648\u0632 \u0645\u0639\u0627\u0645\u0644\u0627\u062A\u06CC \u0628\u0639\u062F \u0646\u0633\u0628\u062A \u062F\u0627\u062F\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F. LME \u0627\u0632 \u062C\u062F\u0648\u0644 \u0639\u0645\u0648\u0645\u06CC Westmetall (\u0642\u06CC\u0645\u062A \u0631\u0633\u0645\u06CC \u0631\u0648\u0632) \u0627\u0633\u062A.",
+    "- \u0644\u0627\u06CC\u0647\u0654 \u0645\u0646\u062D\u0646\u06CC \u0628\u062F\u0648\u0646 LME_15M/LME_DEC27 \u0632\u0646\u062F\u0647 \u0641\u0642\u0637 \u062A\u0627 \u0627\u0641\u0642 \u06F3 \u0645\u0627\u0647 \u0628\u0631\u0627\u06CC Cash \u0641\u0639\u0627\u0644 \u0627\u0633\u062A. \u0628\u06A9\u200C\u062A\u0633\u062A \u0628\u0631 \u062F\u0627\u062F\u0647\u200C\u0627\u06CC \u0627\u0633\u062A \u06A9\u0647 \u0627\u0645\u0631\u0648\u0632 \u062F\u0631 \u062F\u0633\u062A\u0631\u0633 \u0627\u0633\u062A (\u0628\u062F\u0648\u0646 \u0628\u0627\u0632\u0646\u06AF\u0631\u06CC\u200C\u0647\u0627\u06CC \u062A\u0627\u0631\u06CC\u062E\u06CC \u0645\u0646\u0628\u0639).",
+    ...s.licenseNotes.map((x) => `- \u0645\u062C\u0648\u0632: ${x}`),
+    `- \u0645\u0646\u0627\u0628\u0639 \u062F\u0627\u062F\u0647: ${[...new Set(s.dataHealth.map((d) => d.src).filter(Boolean))].join("\u060C ")}.`,
+    ""
+  );
+  push("**\u067E\u06CC\u0627\u0645\u062F \u0628\u0631\u0627\u06CC \u0645\u0639\u0627\u0645\u0644\u0647\u200C\u06AF\u0631:** \u067E\u06CC\u0634 \u0627\u0632 \u0627\u062A\u06A9\u0627 \u0628\u0647 \u062E\u0631\u0648\u062C\u06CC\u200C\u0647\u0627\u06CC \u0628\u062E\u0634 \u06F5 \u062A\u0627 \u06F7\u060C \u067E\u0627\u0631\u0627\u0645\u062A\u0631\u0647\u0627\u06CC \u0642\u0631\u0627\u0631\u062F\u0627\u062F (\u062A\u0648\u0644\u06CC\u0646\u06AF\u060C \u0644\u062C\u0633\u062A\u06CC\u06A9\u060C \u062A\u0623\u0645\u06CC\u0646 \u0645\u0627\u0644\u06CC) \u0648 \u0636\u0631\u0627\u06CC\u0628 \u0641\u0646\u06CC \u0631\u0627 \u062F\u0631 config \u062A\u0623\u06CC\u06CC\u062F \u0648 \u062A\u0627\u0631\u06CC\u062E\u200C\u06AF\u0630\u0627\u0631\u06CC \u06A9\u0646\u06CC\u062F.", "");
+  return L.join("\n");
+}
+function chain(s) {
+  const ev = s.events.find((e) => e.categories.some((c) => /ساختار|LME/.test(c)));
+  const c3 = s.signals.find((x) => x.id === "X_C3")?.value;
+  if (!ev || !c3) return "\u0634\u0648\u0627\u0647\u062F \u06A9\u0627\u0641\u06CC \u0646\u06CC\u0633\u062A";
+  return `${ev.date} \xAB${ev.title}\xBB [\u062F\u0627\u0646\u0634 \u0628\u06CC\u0631\u0648\u0646\u06CC \u2014 \u0646\u06CC\u0627\u0632 \u0628\u0647 \u062A\u0623\u06CC\u06CC\u062F] \u2190 \u0633\u0627\u0632\u0648\u06A9\u0627\u0631: \u06A9\u0645\u0628\u0648\u062F \u0641\u0644\u0632 \u0642\u0627\u0628\u0644\u200C\u062A\u062D\u0648\u06CC\u0644 \u062F\u0631 \u0627\u0646\u0628\u0627\u0631\u0647\u0627\u06CC LME \u0648 \u0645\u062F\u0627\u062E\u0644\u0647\u0654 \u0628\u0648\u0631\u0633 [\u0627\u0633\u062A\u0646\u0628\u0627\u0637 \u062A\u062D\u0644\u06CC\u0644\u06CC] \u2190 \u0634\u0627\u062E\u0635: X_C3 = ${fmt2(c3.v, 1)} USD/t \u27E6${c3.ts.slice(0, 10)} \xB7 CALC \xB7 ${c3.fresh}\u27E7 [\u0648\u0627\u0642\u0639\u06CC\u062A \u062F\u0627\u062F\u0647] \u2190 \u0627\u062B\u0631 \u0628\u0631 \u0628\u0627\u0632\u0627\u0631: Cash \u0628\u0627\u0644\u0627\u062A\u0631 \u0627\u0632 3M\u060C \u067E\u0631\u06CC\u0645\u06CC\u0648\u0645 \u0641\u06CC\u0632\u06CC\u06A9\u06CC \u0648 \u0642\u06CC\u0645\u062A QP \u0646\u0632\u062F\u06CC\u06A9 \u0628\u0627\u0644\u0627 \u2190 \u067E\u06CC\u0627\u0645\u062F \u0628\u0631\u0627\u06CC \u0645\u0639\u0627\u0645\u0644\u0647\u200C\u06AF\u0631: \u0641\u0631\u0648\u0634 \u0628\u0627 QP \u0646\u0632\u062F\u06CC\u06A9\u200C\u062A\u0631 \u0633\u0648\u062F\u0645\u0646\u062F\u062A\u0631 \u0627\u0633\u062A \u0627\u0645\u0627 \u0631\u06CC\u0633\u06A9 \u0628\u0627\u0632\u06AF\u0634\u062A \u0628\u06A9\u200C\u0648\u0627\u0631\u0650\u06CC\u0634\u0646 \u0628\u0627\u0644\u0627\u0633\u062A`;
+}
+function actionFor(id, op) {
+  if (/LME|X_C3/.test(id)) return op === "xb" || op === "<" ? "\u0628\u0627\u0632\u0628\u06CC\u0646\u06CC \u0646\u0633\u0628\u062A \u067E\u0648\u0634\u0634 \u0641\u0631\u0648\u0634\u061B \u0628\u0631\u0631\u0633\u06CC \u062C\u0644\u0648 \u0627\u0646\u062F\u0627\u062E\u062A\u0646 \u0642\u06CC\u0645\u062A\u200C\u06AF\u0630\u0627\u0631\u06CC" : "\u0628\u0627\u0632\u0628\u06CC\u0646\u06CC \u0633\u0646\u0627\u0631\u06CC\u0648\u061B \u0628\u0631\u0631\u0633\u06CC \u062A\u0639\u0648\u06CC\u0642 \u0642\u06CC\u0645\u062A\u200C\u06AF\u0630\u0627\u0631\u06CC \u0641\u0631\u0648\u0634";
+  if (/IMP_ARB/.test(id)) return "\u0628\u0627\u0632\u0628\u06CC\u0646\u06CC \u062F\u06CC\u062F\u06AF\u0627\u0647 \u062A\u0642\u0627\u0636\u0627\u06CC \u0686\u06CC\u0646 \u0648 \u067E\u0631\u06CC\u0645\u06CC\u0648\u0645 \u0622\u0633\u06CC\u0627";
+  if (/CWR/.test(id)) return "\u067E\u0627\u06CC\u0634 \u0627\u062D\u062A\u0645\u0627\u0644 \u062A\u0634\u062F\u06CC\u062F \u0628\u06A9\u200C\u0648\u0627\u0631\u0650\u06CC\u0634\u0646";
+  if (/TRADER/.test(id)) return "\u062A\u0648\u0642\u0641 \u0642\u0631\u0627\u0631\u062F\u0627\u062F\u0647\u0627\u06CC \u062C\u062F\u06CC\u062F \u062A\u0627 \u0628\u0627\u0632\u0628\u06CC\u0646\u06CC \u062D\u0627\u0634\u06CC\u0647";
+  return "\u0628\u0627\u0632\u0628\u06CC\u0646\u06CC";
+}
+function collectNumbers(o, out = []) {
+  if (typeof o === "number" && Number.isFinite(o)) out.push(o);
+  else if (Array.isArray(o)) for (const x of o) collectNumbers(x, out);
+  else if (o && typeof o === "object") for (const v of Object.values(o)) collectNumbers(v, out);
+  return out;
+}
+function validateReport(text, pack) {
+  const nums = collectNumbers(pack);
+  const pool = [...nums, ...nums.map((x) => x * 100), ...nums.map((x) => -x), ...nums.map((x) => -x * 100)];
+  pool.sort((a, b) => a - b);
+  const clean = text.replace(/⟦[^⟧]*⟧/g, " ").replace(/`[^`]*`/g, " ").replace(/\d{4}-\d{2}-\d{2}(T[\d:.]+Z?)?/g, " ").replace(/https?:\/\/\S+/g, " ").replace(/«[^»]*»/g, " ");
+  const re = /(?<![A-Za-z_\d.])[-−]?\d[\d,]*(?:\.\d+)?(?![\dA-Za-z_])/g;
+  const unmatched = [];
+  let checked = 0;
+  for (const m of clean.match(re) || []) {
+    const raw = m.replace("\u2212", "-");
+    const v = Number(raw.replace(/,/g, ""));
+    if (!Number.isFinite(v)) continue;
+    checked++;
+    const dec = (raw.split(".")[1] || "").length;
+    const tol = 0.5 * 10 ** -dec + 1e-9;
+    let lo = 0;
+    let hi = pool.length - 1;
+    while (lo < hi) {
+      const mid = lo + hi >> 1;
+      if (pool[mid] < v - tol) lo = mid + 1;
+      else hi = mid;
+    }
+    if (!(Math.abs(pool[lo] - v) <= tol)) unmatched.push(m);
+  }
+  return { ok: unmatched.length === 0, unmatched, checked };
+}
+function renderHtml(md) {
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  const out = [];
+  const lines = md.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    if (/^\|/.test(l)) {
+      const rows = [];
+      while (i < lines.length && /^\|/.test(lines[i])) {
+        if (!/^\|[-:| ]+\|$/.test(lines[i])) rows.push(lines[i]);
+        i++;
+      }
+      i--;
+      out.push("<table>" + rows.map((r, k) => `<tr>${r.slice(1, -1).split("|").map((c) => `<${k ? "td" : "th"}>${inline(c.trim())}</${k ? "td" : "th"}>`).join("")}</tr>`).join("") + "</table>");
+    } else if (/^### /.test(l)) out.push(`<h3>${inline(l.slice(4))}</h3>`);
+    else if (/^## /.test(l)) out.push(`<h2>${inline(l.slice(3))}</h2>`);
+    else if (/^# /.test(l)) out.push(`<h1>${inline(l.slice(2))}</h1>`);
+    else if (/^> /.test(l)) out.push(`<blockquote>${inline(l.slice(2))}</blockquote>`);
+    else if (/^- /.test(l)) out.push(`<li>${inline(l.slice(2))}</li>`);
+    else if (l.trim()) out.push(`<p>${inline(l)}</p>`);
+  }
+  return `<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>ALX Insight</title><style>body{font-family:Vazirmatn,Tahoma,sans-serif;max-width:1100px;margin:auto;padding:16px;line-height:1.8}table{border-collapse:collapse;margin:8px 0;font-size:13px}td,th{border:1px solid #bbb;padding:3px 6px}th{background:#eee}blockquote{color:#555;border-right:3px solid #999;margin:6px 0;padding-right:8px}code{direction:ltr;unicode-bidi:embed}</style><body>${out.join("\n")}</body></html>`;
+}
+
+// src/analysis/http.ts
+function hubDataSource(hub) {
+  return {
+    instruments: () => hub.instruments,
+    latest: (id) => Array.from(hub.latest.get(id)?.values() || []).map((q2) => ({ id: q2.id, v: q2.v, ts: q2.ts, src: q2.src, cad: q2.cad, delayed: q2.delayed, flags: q2.flags, note: q2.note })),
+    history: (id, days) => hub.store.history(id, days).map(([date, v, src]) => ({ date, v, src })),
+    news: (limit) => hub.store.news(limit),
+    now: () => Date.now()
+  };
+}
+function slimState(s, keep = 260) {
+  return {
+    ...s,
+    signals: s.signals.map((x) => ({ ...x, history: x.history.slice(-keep) })),
+    trader: { ...s.trader, history: s.trader.history.slice(-keep) }
+  };
+}
+var json = (body, status = 200) => ({ status, type: "json", body });
+function handleAnalysis(route, q2, engine, cfg2, ds) {
+  if (!engine || !cfg2) return json({ detail: "analysis section missing or disabled in config.yaml" }, 503);
+  try {
+    switch (route) {
+      case "state":
+        return json(slimState(engine.state()));
+      case "signals": {
+        const s = engine.state();
+        return json({ asOf: s.asOf, base: s.base, signals: s.signals.map((x) => ({ ...x, history: x.history.slice(-260) })) });
+      }
+      case "drivers": {
+        const id = String(q2.id || "LME_3M");
+        const s = engine.state();
+        const da = new DataAccess(ds, cfg2);
+        const sig = new SignalEngine(da, cfg2).run(SIGNALS);
+        const factors = cfg2.attribution_factors[id] || ["DXY", "BRENT", "USDCNY", "SHFE_AL"].filter((f) => f !== id);
+        return json({ id, attribution: attribute(id, factors, da, cfg2, sig), edges: s.graph.tests.filter((t) => t.from === id || t.to === id), events: s.events.filter((x) => x.nodes.includes(id)).slice(0, 30) });
+      }
+      case "graph":
+        return json(engine.state().graph);
+      case "forecast": {
+        const s = engine.state();
+        const id = q2.id ? String(q2.id) : null;
+        const h = q2.h ? Number(q2.h) : null;
+        return json({ asOf: s.asOf, forecasts: s.forecasts.filter((f) => (!id || f.id === id) && (!h || f.h === h)), backtests: s.backtests.filter((b) => !id || b.id === id) });
+      }
+      case "scenarios": {
+        const s = engine.state();
+        return json({ asOf: s.asOf, scenarios: s.scenarios, rules: s.rules });
+      }
+      case "trader-margin": {
+        const ov = {};
+        for (const [k, v] of Object.entries(q2)) {
+          const n2 = Number(v);
+          if (v !== void 0 && v !== "" && Number.isFinite(n2)) ov[k] = n2;
+        }
+        return json(traderMargin(new DataAccess(ds, cfg2), cfg2, ov));
+      }
+      case "track-record": {
+        const s = engine.state();
+        return json({ live: s.trackRecord, backtests: s.backtests });
+      }
+      case "evidence":
+        return json(buildEvidence(engine.state(), cfg2));
+      case "report": {
+        if (String(q2.lang || "fa") !== "fa") return json({ detail: "only lang=fa is supported" }, 400);
+        const format = String(q2.format || "md");
+        const pack = buildEvidence(engine.state(), cfg2);
+        const md = renderMarkdown(pack);
+        const v = validateReport(md, pack);
+        if (!v.ok) return json({ detail: "report rejected by validator: numbers not in evidence pack", unmatched: v.unmatched.slice(0, 50) }, 500);
+        if (format === "md") return { status: 200, type: "text/markdown", body: md };
+        if (format === "html") return { status: 200, type: "text/html", body: renderHtml(md) };
+        if (format === "pdf") return json({ detail: "PDF rendering is not bundled (no headless browser); open format=html and print to PDF" }, 501);
+        return json({ detail: "format must be md|html|pdf" }, 400);
+      }
+      default:
+        return json({ detail: "not found" }, 404);
+    }
+  } catch (e) {
+    return json({ detail: e instanceof Error ? e.message : String(e) }, 500);
+  }
+}
+
+// src/china-prices-data.ts
+var CHINA_PRICES_DATA = {
+  "generatedAt": "2026-12-15T12:00:03.223Z",
+  "method": "Tavily search + Firecrawl search/scrape\u061B \u0641\u0642\u0637 \u0627\u0639\u062F\u0627\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F \u06A9\u0647 \u062D\u062F\u0627\u0642\u0644 \u062F\u0648 \u062F\u0627\u0645\u0646\u0647\u0654 \u0645\u0633\u062A\u0642\u0644 \u062F\u0631 \u0628\u0627\u0632\u0647\u0654 \u062D\u062F\u0627\u06A9\u062B\u0631 \u06CC\u06A9 \u0631\u0648\u0632\u060C \u0628\u0627 \u0627\u062E\u062A\u0644\u0627\u0641 \u062D\u062F\u0627\u06A9\u062B\u0631 \u06F0\u066B\u06F5\u066A \u062A\u0623\u06CC\u06CC\u062F \u06A9\u0646\u0646\u062F.",
+  "providers": [
+    "Tavily",
+    "Firecrawl"
+  ],
+  "discovery": {
+    "Chalco alumina and aluminium daily quoted price December 15 2026": {
+      "tavily": 5,
+      "firecrawl": 5
+    },
+    "China Hongqiao aluminium ingot price December 15 2026": {
+      "tavily": 5,
+      "firecrawl": 5
+    },
+    "SMM alumina index December 2026 China": {
+      "tavily": 5,
+      "firecrawl": 0
+    },
+    "SMM A00 aluminium ingot price December 15 2026": {
+      "tavily": 5,
+      "firecrawl": 0
+    },
+    "SHFE metals close price December 14 2026": {
+      "tavily": 5,
+      "firecrawl": 0
+    }
+  },
+  "summary": {
+    "verifiedRows": 24,
+    "companiesVerified": 3,
+    "companiesChecked": 51,
+    "unverifiedCompanies": 48,
+    "sourceDomains": 10
+  },
+  "rows": [
+    {
+      "id": "chalco_al_east",
+      "category": "company",
+      "company": "Chalco (Chinalco)",
+      "companyFa": "\u0686\u0627\u0644\u06A9\u0648 (China Aluminum Corporation of China)",
+      "product": "\u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 A00 (AL99.70) \u2014 \u0634\u0631\u0642 \u0686\u06CC\u0646 (East China)",
+      "productEn": "A00 aluminium ingot (AL99.70) \u2014 East China",
+      "scope": "East China",
+      "unit": "CNY/t",
+      "note": "\u062A\u062D\u0648\u06CC\u0644 \u0646\u0642\u062F\u06CC\u061B \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A \u0686\u0627\u0644\u06A9\u0648 \u0628\u0627 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 19950,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+          "url": "https://www.chalco.com/cpyfw/cpbj/2020bj/202612/t20261215_183679.html",
+          "domain": "chalco.com",
+          "value": 19950,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E2D\u56FD\u91D1\u5C5E\u8D44\u8BAF\u7F51 (i001.com) \u2014 Chalco daily quote",
+          "url": "http://www.i001.com/showxjs_002_0_302728.shtml",
+          "domain": "i001.com",
+          "value": 19950,
+          "date": "2026-12-15",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/chalco/2026/12-15/1797315874673835.shtml",
+          "domain": "market.cnal.com",
+          "value": 19950,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "chalco_al_south",
+      "category": "company",
+      "company": "Chalco (Chinalco)",
+      "companyFa": "\u0686\u0627\u0644\u06A9\u0648 (China Aluminum Corporation of China)",
+      "product": "\u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 A00 (AL99.70) \u2014 \u062C\u0646\u0648\u0628 \u0686\u06CC\u0646 (South China)",
+      "productEn": "A00 aluminium ingot (AL99.70) \u2014 South China",
+      "scope": "South China",
+      "unit": "CNY/t",
+      "note": "\u062A\u062D\u0648\u06CC\u0644 \u0646\u0642\u062F\u06CC\u061B \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A \u0686\u0627\u0644\u06A9\u0648 \u0628\u0627 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 19920,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+          "url": "https://www.chalco.com/cpyfw/cpbj/2020bj/202612/t20261215_183679.html",
+          "domain": "chalco.com",
+          "value": 19920,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E2D\u56FD\u91D1\u5C5E\u8D44\u8BAF\u7F51 (i001.com) \u2014 Chalco daily quote",
+          "url": "http://www.i001.com/showxjs_002_0_302728.shtml",
+          "domain": "i001.com",
+          "value": 19920,
+          "date": "2026-12-15",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/chalco/2026/12-15/1797315874673835.shtml",
+          "domain": "market.cnal.com",
+          "value": 19920,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "chalco_al_southwest",
+      "category": "company",
+      "company": "Chalco (Chinalco)",
+      "companyFa": "\u0686\u0627\u0644\u06A9\u0648 (China Aluminum Corporation of China)",
+      "product": "\u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 A00 (AL99.70) \u2014 \u062C\u0646\u0648\u0628\u200C\u063A\u0631\u0628 \u0686\u06CC\u0646 (Southwest China)",
+      "productEn": "A00 aluminium ingot (AL99.70) \u2014 Southwest China",
+      "scope": "Southwest China",
+      "unit": "CNY/t",
+      "note": "\u062A\u062D\u0648\u06CC\u0644 \u0646\u0642\u062F\u06CC\u061B \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A \u0686\u0627\u0644\u06A9\u0648 \u0628\u0627 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 19920,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+          "url": "https://www.chalco.com/cpyfw/cpbj/2020bj/202612/t20261215_183679.html",
+          "domain": "chalco.com",
+          "value": 19920,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E2D\u56FD\u91D1\u5C5E\u8D44\u8BAF\u7F51 (i001.com) \u2014 Chalco daily quote",
+          "url": "http://www.i001.com/showxjs_002_0_302728.shtml",
+          "domain": "i001.com",
+          "value": 19920,
+          "date": "2026-12-15",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/chalco/2026/12-15/1797315874673835.shtml",
+          "domain": "market.cnal.com",
+          "value": 19920,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "chalco_al_central",
+      "category": "company",
+      "company": "Chalco (Chinalco)",
+      "companyFa": "\u0686\u0627\u0644\u06A9\u0648 (China Aluminum Corporation of China)",
+      "product": "\u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 A00 (AL99.70) \u2014 \u0645\u0631\u06A9\u0632 \u0686\u06CC\u0646 / \u0698\u0648\u0646\u06AF\u06CC\u0648\u0627\u0646 (Central China)",
+      "productEn": "A00 aluminium ingot (AL99.70) \u2014 Central China",
+      "scope": "Central China",
+      "unit": "CNY/t",
+      "note": "\u062A\u062D\u0648\u06CC\u0644 \u0646\u0642\u062F\u06CC\u061B \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A \u0686\u0627\u0644\u06A9\u0648 \u0628\u0627 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 19880,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+          "url": "https://www.chalco.com/cpyfw/cpbj/2020bj/202612/t20261215_183679.html",
+          "domain": "chalco.com",
+          "value": 19880,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E2D\u56FD\u91D1\u5C5E\u8D44\u8BAF\u7F51 (i001.com) \u2014 Chalco daily quote",
+          "url": "http://www.i001.com/showxjs_002_0_302728.shtml",
+          "domain": "i001.com",
+          "value": 19880,
+          "date": "2026-12-15",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/chalco/2026/12-15/1797315874673835.shtml",
+          "domain": "market.cnal.com",
+          "value": 19880,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "chalco_ao_shandong",
+      "category": "company",
+      "company": "Chalco (Chinalco)",
+      "companyFa": "\u0686\u0627\u0644\u06A9\u0648 (China Aluminum Corporation of China)",
+      "product": "\u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0645\u062A\u0627\u0644\u0648\u0631\u0698\u06CC\u06A9\u06CC \u2014 \u0634\u0627\u0646\u062F\u0648\u0646\u06AF",
+      "productEn": "Smelter-grade alumina \u2014 Shandong",
+      "scope": "Shandong",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0646\u0642\u062F\u06CC \u0627\u0639\u0644\u0627\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648\u061B \u0628\u0627 \u062A\u0628\u0644\u06CC\u063A\u0627\u062A/\u0628\u0627\u0632\u0646\u0634\u0631 \u0645\u0633\u062A\u0642\u0644 \u062A\u0623\u06CC\u06CC\u062F \u0634\u062F.",
+      "value": 2675,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+          "url": "https://www.chalco.com/cpyfw/cpbj/2020bj/202612/t20261215_183679.html",
+          "domain": "chalco.com",
+          "value": 2675,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E2D\u56FD\u91D1\u5C5E\u8D44\u8BAF\u7F51 (i001.com) \u2014 Chalco daily quote",
+          "url": "http://www.i001.com/showxjs_002_0_302728.shtml",
+          "domain": "i001.com",
+          "value": 2675,
+          "date": "2026-12-15",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/chalco/2026/12-15/1797315874673835.shtml",
+          "domain": "market.cnal.com",
+          "value": 2675,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "chalco_ao_henan",
+      "category": "company",
+      "company": "Chalco (Chinalco)",
+      "companyFa": "\u0686\u0627\u0644\u06A9\u0648 (China Aluminum Corporation of China)",
+      "product": "\u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0645\u062A\u0627\u0644\u0648\u0631\u0698\u06CC\u06A9\u06CC \u2014 \u0647\u0646\u0627\u0646",
+      "productEn": "Smelter-grade alumina \u2014 Henan",
+      "scope": "Henan",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0646\u0642\u062F\u06CC \u0627\u0639\u0644\u0627\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648\u061B \u0628\u0627 \u062A\u0628\u0644\u06CC\u063A\u0627\u062A/\u0628\u0627\u0632\u0646\u0634\u0631 \u0645\u0633\u062A\u0642\u0644 \u062A\u0623\u06CC\u06CC\u062F \u0634\u062F.",
+      "value": 2705,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+          "url": "https://www.chalco.com/cpyfw/cpbj/2020bj/202612/t20261215_183679.html",
+          "domain": "chalco.com",
+          "value": 2705,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E2D\u56FD\u91D1\u5C5E\u8D44\u8BAF\u7F51 (i001.com) \u2014 Chalco daily quote",
+          "url": "http://www.i001.com/showxjs_002_0_302728.shtml",
+          "domain": "i001.com",
+          "value": 2705,
+          "date": "2026-12-15",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/chalco/2026/12-15/1797315874673835.shtml",
+          "domain": "market.cnal.com",
+          "value": 2705,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "chalco_ao_shanxi",
+      "category": "company",
+      "company": "Chalco (Chinalco)",
+      "companyFa": "\u0686\u0627\u0644\u06A9\u0648 (China Aluminum Corporation of China)",
+      "product": "\u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0645\u062A\u0627\u0644\u0648\u0631\u0698\u06CC\u06A9\u06CC \u2014 \u0634\u0627\u0646\u0634\u06CC",
+      "productEn": "Smelter-grade alumina \u2014 Shanxi",
+      "scope": "Shanxi",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0646\u0642\u062F\u06CC \u0627\u0639\u0644\u0627\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648\u061B \u0628\u0627 \u062A\u0628\u0644\u06CC\u063A\u0627\u062A/\u0628\u0627\u0632\u0646\u0634\u0631 \u0645\u0633\u062A\u0642\u0644 \u062A\u0623\u06CC\u06CC\u062F \u0634\u062F.",
+      "value": 2705,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+          "url": "https://www.chalco.com/cpyfw/cpbj/2020bj/202612/t20261215_183679.html",
+          "domain": "chalco.com",
+          "value": 2705,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E2D\u56FD\u91D1\u5C5E\u8D44\u8BAF\u7F51 (i001.com) \u2014 Chalco daily quote",
+          "url": "http://www.i001.com/showxjs_002_0_302728.shtml",
+          "domain": "i001.com",
+          "value": 2705,
+          "date": "2026-12-15",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/chalco/2026/12-15/1797315874673835.shtml",
+          "domain": "market.cnal.com",
+          "value": 2705,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "chalco_ao_guizhou",
+      "category": "company",
+      "company": "Chalco (Chinalco)",
+      "companyFa": "\u0686\u0627\u0644\u06A9\u0648 (China Aluminum Corporation of China)",
+      "product": "\u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0645\u062A\u0627\u0644\u0648\u0631\u0698\u06CC\u06A9\u06CC \u2014 \u06AF\u0648\u0626\u06CC\u0698\u0648",
+      "productEn": "Smelter-grade alumina \u2014 Guizhou",
+      "scope": "Guizhou",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0646\u0642\u062F\u06CC \u0627\u0639\u0644\u0627\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648\u061B \u0628\u0627 \u062A\u0628\u0644\u06CC\u063A\u0627\u062A/\u0628\u0627\u0632\u0646\u0634\u0631 \u0645\u0633\u062A\u0642\u0644 \u062A\u0623\u06CC\u06CC\u062F \u0634\u062F.",
+      "value": 2715,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+          "url": "https://www.chalco.com/cpyfw/cpbj/2020bj/202612/t20261215_183679.html",
+          "domain": "chalco.com",
+          "value": 2715,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E2D\u56FD\u91D1\u5C5E\u8D44\u8BAF\u7F51 (i001.com) \u2014 Chalco daily quote",
+          "url": "http://www.i001.com/showxjs_002_0_302728.shtml",
+          "domain": "i001.com",
+          "value": 2715,
+          "date": "2026-12-15",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/chalco/2026/12-15/1797315874673835.shtml",
+          "domain": "market.cnal.com",
+          "value": 2715,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "chalco_ao_guangxi",
+      "category": "company",
+      "company": "Chalco (Chinalco)",
+      "companyFa": "\u0686\u0627\u0644\u06A9\u0648 (China Aluminum Corporation of China)",
+      "product": "\u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0645\u062A\u0627\u0644\u0648\u0631\u0698\u06CC\u06A9\u06CC \u2014 \u06AF\u0648\u0627\u0646\u06AF\u0634\u06CC",
+      "productEn": "Smelter-grade alumina \u2014 Guangxi",
+      "scope": "Guangxi",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0646\u0642\u062F\u06CC \u0627\u0639\u0644\u0627\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648\u061B \u0628\u0627 \u062A\u0628\u0644\u06CC\u063A\u0627\u062A/\u0628\u0627\u0632\u0646\u0634\u0631 \u0645\u0633\u062A\u0642\u0644 \u062A\u0623\u06CC\u06CC\u062F \u0634\u062F.",
+      "value": 2630,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+          "url": "https://www.chalco.com/cpyfw/cpbj/2020bj/202612/t20261215_183679.html",
+          "domain": "chalco.com",
+          "value": 2630,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E2D\u56FD\u91D1\u5C5E\u8D44\u8BAF\u7F51 (i001.com) \u2014 Chalco daily quote",
+          "url": "http://www.i001.com/showxjs_002_0_302728.shtml",
+          "domain": "i001.com",
+          "value": 2630,
+          "date": "2026-12-15",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/chalco/2026/12-15/1797315874673835.shtml",
+          "domain": "market.cnal.com",
+          "value": 2630,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "hongqiao_al",
+      "category": "company",
+      "company": "China Hongqiao",
+      "companyFa": "\u0686\u0627\u06CC\u0646\u0627 \u0647\u0648\u0646\u06AF\u200C\u0686\u06CC\u0627\u0626\u0648 (China Hongqiao / Weiqiao)",
+      "product": "\u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 \u0634\u0645\u0634 (Hongqiao Aluminium Ingot)",
+      "productEn": "Hongqiao aluminium ingot",
+      "scope": "China spot",
+      "unit": "CNY/t",
+      "note": "\u0634\u0645\u0634 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 \u0647\u0648\u0646\u06AF\u200C\u0686\u06CC\u0627\u0626\u0648\u061B \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 \u0628\u0627\u0632\u0627\u0631.",
+      "value": 20130,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "AluSeek \u2014 China aluminium spot prices",
+          "url": "https://www.aluseek.com/prices",
+          "domain": "aluseek.com",
+          "value": 20130,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u5927\u6CA5\u94DD\u6750\u7F51 (lvdingjia.com) \u2014 daily spot prices",
+          "url": "https://www.lvdingjia.com/price/hongqiao",
+          "domain": "lvdingjia.com",
+          "value": 20130,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-15/1797304714673827.shtml",
+          "domain": "market.cnal.com",
+          "value": 20130,
+          "date": "2026-12-15",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "baotai_adc12",
+      "category": "company",
+      "company": "Jiangxi Baotai",
+      "companyFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "product": "\u0622\u0644\u06CC\u0627\u0698 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 ADC12",
+      "productEn": "Aluminium alloy ingot ADC12",
+      "scope": "China ex-works (tax included)",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u06AF\u0631\u0648\u0647 \u0628\u0627\u0626\u0648\u062A\u0627\u06CC\u061B \u0628\u0627 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (lvdingjia / cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 20700,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official daily sales prices",
+          "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/1.html",
+          "domain": "baotaigroup.com.cn",
+          "value": 20700,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u5927\u6CA5\u94DD\u6750\u7F51 (lvdingjia.com) \u2014 daily spot prices",
+          "url": "https://www.lvdingjia.com/price/bt_lvding/",
+          "domain": "lvdingjia.com",
+          "value": 20700,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-14/1797229777673764.shtml",
+          "domain": "market.cnal.com",
+          "value": 20600,
+          "date": "2026-12-14",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "baotai_adc12f",
+      "category": "company",
+      "company": "Jiangxi Baotai",
+      "companyFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "product": "\u0622\u0644\u06CC\u0627\u0698 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 ADC12-F",
+      "productEn": "Aluminium alloy ingot ADC12-F",
+      "scope": "China ex-works (tax included)",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u06AF\u0631\u0648\u0647 \u0628\u0627\u0626\u0648\u062A\u0627\u06CC\u061B \u0628\u0627 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (lvdingjia / cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 20200,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official daily sales prices",
+          "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/1.html",
+          "domain": "baotaigroup.com.cn",
+          "value": 20200,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u5927\u6CA5\u94DD\u6750\u7F51 (lvdingjia.com) \u2014 daily spot prices",
+          "url": "https://www.lvdingjia.com/price/bt_lvding/",
+          "domain": "lvdingjia.com",
+          "value": 20200,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-14/1797229777673764.shtml",
+          "domain": "market.cnal.com",
+          "value": 20100,
+          "date": "2026-12-14",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "baotai_alsi9cu3",
+      "category": "company",
+      "company": "Jiangxi Baotai",
+      "companyFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "product": "\u0622\u0644\u06CC\u0627\u0698 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 AlSi9Cu3",
+      "productEn": "Aluminium alloy ingot AlSi9Cu3",
+      "scope": "China ex-works (tax included)",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u06AF\u0631\u0648\u0647 \u0628\u0627\u0626\u0648\u062A\u0627\u06CC\u061B \u0628\u0627 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (lvdingjia / cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 21600,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official daily sales prices",
+          "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/1.html",
+          "domain": "baotaigroup.com.cn",
+          "value": 21600,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u5927\u6CA5\u94DD\u6750\u7F51 (lvdingjia.com) \u2014 daily spot prices",
+          "url": "https://www.lvdingjia.com/price/bt_lvding/",
+          "domain": "lvdingjia.com",
+          "value": 21600,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-14/1797229777673764.shtml",
+          "domain": "market.cnal.com",
+          "value": 21500,
+          "date": "2026-12-14",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "baotai_a380",
+      "category": "company",
+      "company": "Jiangxi Baotai",
+      "companyFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "product": "\u0622\u0644\u06CC\u0627\u0698 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 A380",
+      "productEn": "Aluminium alloy ingot A380",
+      "scope": "China ex-works (tax included)",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u06AF\u0631\u0648\u0647 \u0628\u0627\u0626\u0648\u062A\u0627\u06CC\u061B \u0628\u0627 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (lvdingjia / cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 22300,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official daily sales prices",
+          "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/1.html",
+          "domain": "baotaigroup.com.cn",
+          "value": 22300,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u5927\u6CA5\u94DD\u6750\u7F51 (lvdingjia.com) \u2014 daily spot prices",
+          "url": "https://www.lvdingjia.com/price/bt_lvding/",
+          "domain": "lvdingjia.com",
+          "value": 22300,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-14/1797229777673764.shtml",
+          "domain": "market.cnal.com",
+          "value": 22200,
+          "date": "2026-12-14",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "baotai_ac2b",
+      "category": "company",
+      "company": "Jiangxi Baotai",
+      "companyFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "product": "\u0622\u0644\u06CC\u0627\u0698 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 AC2B",
+      "productEn": "Aluminium alloy ingot AC2B",
+      "scope": "China ex-works (tax included)",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u06AF\u0631\u0648\u0647 \u0628\u0627\u0626\u0648\u062A\u0627\u06CC\u061B \u0628\u0627 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (lvdingjia / cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 21800,
+      "date": "2026-12-15",
+      "verifiedBy": 3,
+      "sources": [
+        {
+          "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official daily sales prices",
+          "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/1.html",
+          "domain": "baotaigroup.com.cn",
+          "value": 21800,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u5927\u6CA5\u94DD\u6750\u7F51 (lvdingjia.com) \u2014 daily spot prices",
+          "url": "https://www.lvdingjia.com/price/bt_lvding/",
+          "domain": "lvdingjia.com",
+          "value": 21800,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-14/1797229777673764.shtml",
+          "domain": "market.cnal.com",
+          "value": 21700,
+          "date": "2026-12-14",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "baotai_diecast",
+      "category": "company",
+      "company": "Jiangxi Baotai",
+      "companyFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "product": "\u0634\u0645\u0634 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 \u0631\u06CC\u062E\u062A\u06AF\u06CC (\u538B\u94F8\u94DD)",
+      "productEn": "Die-cast aluminium ingot (\u538B\u94F8\u94DD)",
+      "scope": "China ex-works (tax included)",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u06AF\u0631\u0648\u0647 \u0628\u0627\u0626\u0648\u062A\u0627\u06CC\u061B \u0628\u0627 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (lvdingjia / cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 19700,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official daily sales prices",
+          "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/1.html",
+          "domain": "baotaigroup.com.cn",
+          "value": 19700,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u5927\u6CA5\u94DD\u6750\u7F51 (lvdingjia.com) \u2014 daily spot prices",
+          "url": "https://www.lvdingjia.com/price/bt_lvding/",
+          "domain": "lvdingjia.com",
+          "value": 19700,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-14/1797229777673764.shtml",
+          "domain": "market.cnal.com",
+          "value": 19600,
+          "date": "2026-12-14",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": false
+        }
+      ]
+    },
+    {
+      "id": "baotai_rod_6063_1",
+      "category": "company",
+      "company": "Jiangxi Baotai",
+      "companyFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "product": "\u0645\u06CC\u0644\u0647\u0654 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 6063 \u062F\u0631\u062C\u0647 \u06CC\u06A9 (\u0622\u0647\u0646 \u2264 0.25\u066A)",
+      "productEn": "6063 aluminium rod, grade 1 (Fe \u2264 0.25%)",
+      "scope": "China ex-works (tax included)",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u06AF\u0631\u0648\u0647 \u0628\u0627\u0626\u0648\u062A\u0627\u06CC\u061B \u0628\u0627 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (lvdingjia / cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 20600,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official daily sales prices",
+          "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/165.html",
+          "domain": "baotaigroup.com.cn",
+          "value": 20600,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-14/1797229777673764.shtml",
+          "domain": "market.cnal.com",
+          "value": 20500,
+          "date": "2026-12-14",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "baotai_rod_6063_2",
+      "category": "company",
+      "company": "Jiangxi Baotai",
+      "companyFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "product": "\u0645\u06CC\u0644\u0647\u0654 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 6063 \u062F\u0631\u062C\u0647 \u062F\u0648 (\u0622\u0647\u0646 0.25\u20130.35\u066A)",
+      "productEn": "6063 aluminium rod, grade 2 (Fe 0.25\u20130.35%)",
+      "scope": "China ex-works (tax included)",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u06AF\u0631\u0648\u0647 \u0628\u0627\u0626\u0648\u062A\u0627\u06CC\u061B \u0628\u0627 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (lvdingjia / cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 20500,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official daily sales prices",
+          "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/165.html",
+          "domain": "baotaigroup.com.cn",
+          "value": 20500,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-14/1797229777673764.shtml",
+          "domain": "market.cnal.com",
+          "value": 20400,
+          "date": "2026-12-14",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "baotai_rod_6061f",
+      "category": "company",
+      "company": "Jiangxi Baotai",
+      "companyFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "product": "\u0645\u06CC\u0644\u0647\u0654 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 6061-F (\u0622\u0647\u0646 > 0.35\u066A)",
+      "productEn": "6061-F aluminium rod (Fe > 0.35%)",
+      "scope": "China ex-works (tax included)",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A \u0641\u0631\u0648\u0634 \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u06AF\u0631\u0648\u0647 \u0628\u0627\u0626\u0648\u062A\u0627\u06CC\u061B \u0628\u0627 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (lvdingjia / cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 20200,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official daily sales prices",
+          "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/165.html",
+          "domain": "baotaigroup.com.cn",
+          "value": 20200,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 daily price tables",
+          "url": "https://market.cnal.com/other/2026/12-14/1797229777673764.shtml",
+          "domain": "market.cnal.com",
+          "value": 20100,
+          "date": "2026-12-14",
+          "via": "\u4E16\u94DD\u7F51 daily table",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "smm_ao",
+      "category": "index",
+      "company": "SMM",
+      "companyFa": "\u0634\u0627\u0646\u06AF\u0647\u0627\u06CC \u0645\u062A\u0627\u0644\u0632 \u0645\u0627\u0631\u06A9\u062A (SMM)",
+      "product": "\u0634\u0627\u062E\u0635 \u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0686\u06CC\u0646 (Al\u2082O\u2083 \u2265 98.5%)",
+      "productEn": "SMM China Alumina Index (Al\u2082O\u2083 \u2265 98.5%)",
+      "scope": "China ex-works",
+      "unit": "CNY/t",
+      "note": "\u0634\u0627\u062E\u0635 SMM\u061B \u062A\u0627\u0631\u06CC\u062E SMM \u06F1\u06F4 \u062F\u0633\u0627\u0645\u0628\u0631 \u0648 AluSeek \u06F1\u06F5 \u062F\u0633\u0627\u0645\u0628\u0631\u060C \u0627\u062E\u062A\u0644\u0627\u0641 \u06F0\u066B\u06F0\u06F5 \u06CC\u0648\u0627\u0646 (\u06A9\u0645\u062A\u0631 \u0627\u0632 \u06F0\u066B\u06F5\u066A).",
+      "value": 2635.83,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "Shanghai Metals Market (SMM) news",
+          "url": "https://news.metal.com/newscontent/GPMJS6FJ7DSUC6DYOX3VT2VF6RZOQ242TF5GCKI-smm-alumina-index-shows-mixed-movements-across-regions-on-december-14",
+          "domain": "news.metal.com",
+          "value": 2635.88,
+          "date": "2026-12-14",
+          "via": "Tavily/Firecrawl discovery + Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "AluSeek \u2014 China aluminium spot prices",
+          "url": "https://www.aluseek.com/prices",
+          "domain": "aluseek.com",
+          "value": 2635.83,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "smm_al",
+      "category": "index",
+      "company": "SMM",
+      "companyFa": "\u0634\u0627\u0646\u06AF\u0647\u0627\u06CC \u0645\u062A\u0627\u0644\u0632 \u0645\u0627\u0631\u06A9\u062A (SMM)",
+      "product": "\u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 A00 \u2014 \u0634\u0627\u062E\u0635 \u0634\u0627\u0646\u06AF\u0647\u0627\u06CC/\u0634\u0631\u0642 \u0686\u06CC\u0646",
+      "productEn": "SMM A00 Aluminium Ingot (Shanghai / East China)",
+      "scope": "Shanghai / East China",
+      "unit": "CNY/t",
+      "note": "\u0634\u0627\u062E\u0635 \u0646\u0642\u062F\u06CC SMM A00\u061B \u0628\u0627 \u0642\u06CC\u0645\u062A \u0628\u0627\u0632\u0627\u0631 Shanghai A00 \u062F\u0631 AluSeek \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F.",
+      "value": 19950,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "Worthwill \u2014 SMM China aluminium price",
+          "url": "https://www.worthwillaluminium.com/aluminum-price/smm/",
+          "domain": "worthwillaluminium.com",
+          "value": 19950,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "AluSeek \u2014 China aluminium spot prices",
+          "url": "https://www.aluseek.com/prices",
+          "domain": "aluseek.com",
+          "value": 19950,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "changjiang_al",
+      "category": "index",
+      "company": "Changjiang",
+      "companyFa": "\u0686\u0627\u0646\u06AF\u200C\u062C\u06CC\u0627\u0646\u06AF (Changjiang Nonferrous Metals)",
+      "product": "\u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 A00 \u2014 \u0628\u0627\u0632\u0627\u0631 \u0686\u0627\u0646\u06AF\u200C\u062C\u06CC\u0627\u0646\u06AF",
+      "productEn": "Changjiang A00 Aluminium",
+      "scope": "China spot",
+      "unit": "CNY/t",
+      "note": "\u0642\u06CC\u0645\u062A A00 \u0686\u0627\u0646\u06AF\u200C\u062C\u06CC\u0627\u0646\u06AF\u061B \u062F\u0648 \u0645\u0646\u0628\u0639 \u0628\u0627\u0632\u0627\u0631 \u0645\u0633\u062A\u0642\u0644.",
+      "value": 19950,
+      "date": "2026-12-15",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "Worthwill \u2014 SMM China aluminium price",
+          "url": "https://www.worthwillaluminium.com/aluminum-price/changjiang/",
+          "domain": "worthwillaluminium.com",
+          "value": 19950,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "AluSeek \u2014 China aluminium spot prices",
+          "url": "https://www.aluseek.com/prices",
+          "domain": "aluseek.com",
+          "value": 19950,
+          "date": "2026-12-15",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "shfe_al",
+      "category": "exchange",
+      "company": "SHFE",
+      "companyFa": "\u0628\u0648\u0631\u0633 \u0622\u062A\u06CC \u0634\u0627\u0646\u06AF\u0647\u0627\u06CC (SHFE)",
+      "product": "\u0641\u06CC\u0648\u0686\u0631\u0632 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 \u2014 \u0642\u0631\u0627\u0631\u062F\u0627\u062F \u0627\u0635\u0644\u06CC\u060C \u0642\u06CC\u0645\u062A \u067E\u0627\u06CC\u0627\u0646\u06CC",
+      "productEn": "SHFE Aluminium main contract close",
+      "scope": "Contract 2702",
+      "unit": "CNY/t",
+      "note": "\u0642\u0631\u0627\u0631\u062F\u0627\u062F \u0627\u0635\u0644\u06CC 2702\u061B \u062A\u0637\u0628\u06CC\u0642 \u062C\u062F\u0648\u0644 Worldal \u0628\u0627 \u0633\u0631\u06CC \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0633\u06CC\u0646\u0627.",
+      "value": 18860,
+      "date": "2026-12-14",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "Worldal / cnal.com \u2014 SHFE close table",
+          "url": "http://www.worldal.com/market/shfe/2026-12-14/179723178275615.shtml",
+          "domain": "worldal.com",
+          "value": 18860,
+          "date": "2026-12-14",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "stock2.finance.sina.com.cn",
+          "url": "https://stock2.finance.sina.com.cn/futures/api/jsonp.php",
+          "domain": "stock2.finance.sina.com.cn",
+          "value": 18860,
+          "date": "2026-12-14",
+          "via": "Sina daily K-line feed",
+          "agrees": true
+        }
+      ]
+    },
+    {
+      "id": "shfe_ao",
+      "category": "exchange",
+      "company": "SHFE",
+      "companyFa": "\u0628\u0648\u0631\u0633 \u0622\u062A\u06CC \u0634\u0627\u0646\u06AF\u0647\u0627\u06CC (SHFE)",
+      "product": "\u0641\u06CC\u0648\u0686\u0631\u0632 \u0622\u0644\u0648\u0645\u06CC\u0646\u0627 \u2014 \u0642\u0631\u0627\u0631\u062F\u0627\u062F \u0627\u0635\u0644\u06CC\u060C \u0642\u06CC\u0645\u062A \u067E\u0627\u06CC\u0627\u0646\u06CC",
+      "productEn": "SHFE Alumina main contract close",
+      "scope": "Contract 2702",
+      "unit": "CNY/t",
+      "note": "\u0642\u0631\u0627\u0631\u062F\u0627\u062F \u0627\u0635\u0644\u06CC 2702\u061B \u062A\u0637\u0628\u06CC\u0642 \u062C\u062F\u0648\u0644 Worldal \u0628\u0627 \u0633\u0631\u06CC \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0633\u06CC\u0646\u0627.",
+      "value": 2628,
+      "date": "2026-12-14",
+      "verifiedBy": 2,
+      "sources": [
+        {
+          "name": "Worldal / cnal.com \u2014 SHFE close table",
+          "url": "http://www.worldal.com/market/shfe/2026-12-14/179723178275615.shtml",
+          "domain": "worldal.com",
+          "value": 2628,
+          "date": "2026-12-14",
+          "via": "Firecrawl scrape",
+          "agrees": true
+        },
+        {
+          "name": "stock2.finance.sina.com.cn",
+          "url": "https://stock2.finance.sina.com.cn/futures/api/jsonp.php",
+          "domain": "stock2.finance.sina.com.cn",
+          "value": 2628,
+          "date": "2026-12-14",
+          "via": "Sina daily K-line feed",
+          "agrees": true
+        }
+      ]
+    }
+  ],
+  "companies": [
+    {
+      "name": "Chalco (Chinalco)",
+      "nameFa": "\u0686\u0627\u0644\u06A9\u0648",
+      "status": "verified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (i001\u060C cnal) \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F."
+    },
+    {
+      "name": "China Hongqiao / Weiqiao",
+      "nameFa": "\u0686\u0627\u06CC\u0646\u0627 \u0647\u0648\u0646\u06AF\u200C\u0686\u06CC\u0627\u0626\u0648 / \u0648\u06CC\u200C\u0686\u06CC\u0627\u0626\u0648",
+      "status": "verified",
+      "source": {
+        "name": "\u4E16\u94DD\u7F51 (cnal.com) \u2014 China Hongqiao daily price",
+        "url": "https://market.cnal.com/hongqiao/"
+      },
+      "note": "\u0634\u0645\u0634 A00 \u0631\u0648\u0632\u0627\u0646\u0647 \u0628\u0627 \u0633\u0647 \u0645\u0646\u0628\u0639 \u0645\u0633\u062A\u0642\u0644 (AluSeek\u060C lvdingjia\u060C cnal) \u062A\u0623\u06CC\u06CC\u062F \u0634\u062F."
+    },
+    {
+      "name": "Jiangxi Baotai",
+      "nameFa": "\u062C\u06CC\u0627\u0646\u06AF\u0634\u06CC \u0628\u0627\u0626\u0648\u062A\u0627\u06CC (\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2)",
+      "status": "verified",
+      "source": {
+        "name": "\u6C5F\u897F\u4FDD\u592A\u6709\u8272\u91D1\u5C5E\u96C6\u56E2 \u2014 official sales prices",
+        "url": "https://www.baotaigroup.com.cn/index/offer/index/catid/1.html"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0634\u0645\u0634 \u0622\u0644\u06CC\u0627\u0698\u06CC \u0648 \u0645\u06CC\u0644\u0647\u0654 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 \u0628\u0627 lvdingjia \u0648 cnal \u062A\u0637\u0628\u06CC\u0642 \u062F\u0627\u062F\u0647 \u0634\u062F."
+    },
+    {
+      "name": "Shandong Xinfa",
+      "nameFa": "\u0634\u0627\u0646\u062F\u0648\u0646\u06AF \u0634\u06CC\u0646\u200C\u0641\u0627",
+      "status": "unverified",
+      "note": "\u0633\u0627\u06CC\u062A \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A\u061B \u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.",
+      "source": {
+        "name": "\u4FE1\u53D1\u96C6\u56E2\u6709\u9650\u516C\u53F8 \u2014 official website",
+        "url": "https://www.xinfagroup.com.cn/"
+      }
+    },
+    {
+      "name": "East Hope (Sanmenxia)",
+      "nameFa": "\u0627\u06CC\u0633\u062A \u0647\u0648\u067E (\u0633\u0627\u0646\u0645\u0646\u200C\u0634\u06CC\u0627)",
+      "status": "unverified",
+      "source": {
+        "name": "\u4E1C\u65B9\u5E0C\u671B\u7535\u5B50\u9500\u552E\u7CFB\u7EDF \u2014 official product price list",
+        "url": "https://dzxs.easthope.cn/product?cateid=20"
+      },
+      "note": "\u0633\u0627\u0645\u0627\u0646\u0647\u0654 \u0641\u0631\u0648\u0634 \u0631\u0633\u0645\u06CC \u0642\u06CC\u0645\u062A \u0645\u062D\u0635\u0648\u0644 (Al99.70) \u062F\u0627\u0631\u062F\u060C \u0627\u0645\u0627 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u0645\u0633\u062A\u0642\u0644\u0650 \u0647\u0645\u200C\u0631\u0648\u0632 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Nanshan",
+      "nameFa": "\u0646\u0627\u0646\u0634\u0627\u0646",
+      "status": "unverified",
+      "note": "\u0633\u0627\u06CC\u062A \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A\u061B \u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.",
+      "source": {
+        "name": "\u5357\u5C71\u94DD\u4E1A (Nanshan Aluminium) \u2014 official website",
+        "url": "https://www.nanshan.com.cn/"
+      }
+    },
+    {
+      "name": "Hangzhou Jinjiang",
+      "nameFa": "\u0647\u0627\u0646\u06AF\u0698\u0648 \u062C\u06CC\u0646\u200C\u062C\u06CC\u0627\u0646\u06AF",
+      "status": "unverified",
+      "note": "\u0633\u0627\u06CC\u062A \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A\u061B \u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.",
+      "source": {
+        "name": "\u676D\u5DDE\u9526\u6C5F\u96C6\u56E2 \u2014 official website",
+        "url": "http://www.jinjiang-group.com/"
+      }
+    },
+    {
+      "name": "Guangxi Huasheng",
+      "nameFa": "\u06AF\u0648\u0627\u0646\u06AF\u0634\u06CC \u0647\u0648\u0622\u0634\u0646\u06AF",
+      "status": "unverified",
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F.",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      }
+    },
+    {
+      "name": "Wanji Xiangjiang",
+      "nameFa": "\u0648\u0627\u0646\u062C\u06CC \u0634\u06CC\u0627\u0646\u06AF\u200C\u062C\u06CC\u0627\u0646\u06AF",
+      "status": "unverified",
+      "note": "\u0633\u0627\u06CC\u062A \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A\u061B \u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.",
+      "source": {
+        "name": "\u4E07\u57FA\u63A7\u80A1\u96C6\u56E2 \u2014 official aluminium product page",
+        "url": "http://wanjigroup.com/home-prod-cid-42.html"
+      }
+    },
+    {
+      "name": "Henan Wanji Aluminium",
+      "nameFa": "\u0647\u0646\u0627\u0646 \u0648\u0627\u0646\u200C\u062C\u06CC \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645",
+      "status": "unverified",
+      "source": {
+        "name": "\u751F\u610F\u793E (100ppi.com) \u2014 aluminium producer price quotes",
+        "url": "https://al.100ppi.com/price/"
+      },
+      "note": "\u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0642\u06CC\u0645\u062A \u062A\u0648\u0644\u06CC\u062F\u06A9\u0646\u0646\u062F\u06AF\u0627\u0646 \u751F\u610F\u793E (100ppi) \u0622\u0645\u062F\u0647\u060C \u0627\u0645\u0627 \u0642\u06CC\u0645\u062A \u0647\u0645\u200C\u0631\u0648\u0632 \u0627\u0632 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u0645\u0633\u062A\u0642\u0644 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Yidian Group \u2014 Shanxian Hengkang",
+      "nameFa": "\u0627\u06CC\u200C\u062F\u06CC\u0627\u0646 \u2014 \u0634\u0627\u0646\u200C\u0634\u06CC\u0627\u0646 \u0647\u0650\u0646\u200C\u06A9\u0627\u0646\u06AF",
+      "status": "unverified",
+      "source": {
+        "name": "\u751F\u610F\u793E (100ppi.com) \u2014 aluminium producer price quotes",
+        "url": "https://al.100ppi.com/price/"
+      },
+      "note": "\u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0642\u06CC\u0645\u062A \u062A\u0648\u0644\u06CC\u062F\u06A9\u0646\u0646\u062F\u06AF\u0627\u0646 \u751F\u610F\u793E (100ppi) \u0622\u0645\u062F\u0647\u060C \u0627\u0645\u0627 \u0642\u06CC\u0645\u062A \u0647\u0645\u200C\u0631\u0648\u0632 \u0627\u0632 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u0645\u0633\u062A\u0642\u0644 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Yidian Group \u2014 Henan Yugang Longquan",
+      "nameFa": "\u0627\u06CC\u200C\u062F\u06CC\u0627\u0646 \u2014 \u0647\u0646\u0627\u0646 \u06CC\u0648\u06AF\u0627\u0646\u06AF \u0644\u0648\u0646\u06AF\u200C\u0686\u0648\u0627\u0646",
+      "status": "unverified",
+      "source": {
+        "name": "\u751F\u610F\u793E (100ppi.com) \u2014 aluminium producer price quotes",
+        "url": "https://al.100ppi.com/price/"
+      },
+      "note": "\u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0642\u06CC\u0645\u062A \u062A\u0648\u0644\u06CC\u062F\u06A9\u0646\u0646\u062F\u06AF\u0627\u0646 \u751F\u610F\u793E (100ppi) \u0622\u0645\u062F\u0647\u060C \u0627\u0645\u0627 \u0642\u06CC\u0645\u062A \u0647\u0645\u200C\u0631\u0648\u0632 \u0627\u0632 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u0645\u0633\u062A\u0642\u0644 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Yidian Group \u2014 Luoyang Yugang Longquan",
+      "nameFa": "\u0627\u06CC\u200C\u062F\u06CC\u0627\u0646 \u2014 \u0644\u0648\u0626\u0648\u06CC\u0627\u0646\u06AF \u06CC\u0648\u06AF\u0627\u0646\u06AF \u0644\u0648\u0646\u06AF\u200C\u0686\u0648\u0627\u0646",
+      "status": "unverified",
+      "source": {
+        "name": "\u751F\u610F\u793E (100ppi.com) \u2014 aluminium producer price quotes",
+        "url": "https://al.100ppi.com/price/"
+      },
+      "note": "\u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0642\u06CC\u0645\u062A \u062A\u0648\u0644\u06CC\u062F\u06A9\u0646\u0646\u062F\u06AF\u0627\u0646 \u751F\u610F\u793E (100ppi) \u0622\u0645\u062F\u0647\u060C \u0627\u0645\u0627 \u0642\u06CC\u0645\u062A \u0647\u0645\u200C\u0631\u0648\u0632 \u0627\u0632 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u0645\u0633\u062A\u0642\u0644 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Huanghe Xinye",
+      "nameFa": "\u0647\u0648\u0627\u0646\u06AF\u200C\u0647\u0647 \u0634\u06CC\u0646\u200C\u06CC\u0647",
+      "status": "unverified",
+      "source": {
+        "name": "\u751F\u610F\u793E (100ppi.com) \u2014 aluminium producer price quotes",
+        "url": "https://al.100ppi.com/price/"
+      },
+      "note": "\u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0642\u06CC\u0645\u062A \u062A\u0648\u0644\u06CC\u062F\u06A9\u0646\u0646\u062F\u06AF\u0627\u0646 \u751F\u610F\u793E (100ppi) \u0622\u0645\u062F\u0647\u060C \u0627\u0645\u0627 \u0642\u06CC\u0645\u062A \u0647\u0645\u200C\u0631\u0648\u0632 \u0627\u0632 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u0645\u0633\u062A\u0642\u0644 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Xinjiang Jiarun",
+      "nameFa": "\u0634\u06CC\u0646\u200C\u062C\u06CC\u0627\u0646\u06AF \u062C\u06CC\u0627\u0631\u0648\u0646",
+      "status": "unverified",
+      "source": {
+        "name": "\u751F\u610F\u793E (100ppi.com) \u2014 aluminium producer price quotes",
+        "url": "https://al.100ppi.com/price/"
+      },
+      "note": "\u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0642\u06CC\u0645\u062A \u062A\u0648\u0644\u06CC\u062F\u06A9\u0646\u0646\u062F\u06AF\u0627\u0646 \u751F\u610F\u793E (100ppi) \u0622\u0645\u062F\u0647\u060C \u0627\u0645\u0627 \u0642\u06CC\u0645\u062A \u0647\u0645\u200C\u0631\u0648\u0632 \u0627\u0632 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u0645\u0633\u062A\u0642\u0644 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Shaanxi Nonferrous Yulin New Materials",
+      "nameFa": "\u0634\u0627\u0622\u0646\u0634\u06CC \u063A\u06CC\u0631\u0622\u0647\u0646\u06CC \u06CC\u0648\u0644\u06CC\u0646 \u0646\u06CC\u0648 \u0645\u062A\u0631\u06CC\u0627\u0644\u0632",
+      "status": "unverified",
+      "source": {
+        "name": "\u751F\u610F\u793E (100ppi.com) \u2014 aluminium producer price quotes",
+        "url": "https://al.100ppi.com/price/"
+      },
+      "note": "\u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0642\u06CC\u0645\u062A \u062A\u0648\u0644\u06CC\u062F\u06A9\u0646\u0646\u062F\u06AF\u0627\u0646 \u751F\u610F\u793E (100ppi) \u0622\u0645\u062F\u0647\u060C \u0627\u0645\u0627 \u0642\u06CC\u0645\u062A \u0647\u0645\u200C\u0631\u0648\u0632 \u0627\u0632 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u0645\u0633\u062A\u0642\u0644 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "Qinghai Baihe Aluminium",
+      "nameFa": "\u0686\u06CC\u0646\u06AF\u200C\u0647\u0627\u06CC \u0628\u0627\u06CC\u200C\u0647\u0647 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645",
+      "status": "unverified",
+      "source": {
+        "name": "\u751F\u610F\u793E (100ppi.com) \u2014 aluminium producer price quotes",
+        "url": "https://al.100ppi.com/price/"
+      },
+      "note": "\u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u0642\u06CC\u0645\u062A \u062A\u0648\u0644\u06CC\u062F\u06A9\u0646\u0646\u062F\u06AF\u0627\u0646 \u751F\u610F\u793E (100ppi) \u0622\u0645\u062F\u0647\u060C \u0627\u0645\u0627 \u0642\u06CC\u0645\u062A \u0647\u0645\u200C\u0631\u0648\u0632 \u0627\u0632 \u0645\u0646\u0628\u0639 \u062F\u0648\u0645 \u0645\u0633\u062A\u0642\u0644 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F."
+    },
+    {
+      "name": "State Power Investment (SPIC)",
+      "nameFa": "\u0633\u0631\u0645\u0627\u06CC\u0647\u200C\u06AF\u0630\u0627\u0631\u06CC \u0628\u0631\u0642 \u062F\u0648\u0644\u062A\u06CC (SPIC)",
+      "status": "unverified",
+      "note": "\u0633\u0627\u06CC\u062A \u0631\u0633\u0645\u06CC \u0628\u062E\u0634 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645\u061B \u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.",
+      "source": {
+        "name": "\u56FD\u5BB6\u7535\u6295\u96C6\u56E2\u94DD\u7535\u6295\u8D44\u6709\u9650\u516C\u53F8 \u2014 official website",
+        "url": "http://ldgs.spic.com.cn/"
+      }
+    },
+    {
+      "name": "Qiya Group",
+      "nameFa": "\u0686\u06CC\u200C\u06CC\u0627 \u06AF\u0631\u0648\u067E",
+      "status": "unverified",
+      "note": "\u0633\u0627\u06CC\u062A \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A\u061B \u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.",
+      "source": {
+        "name": "\u5176\u4E9A\u96C6\u56E2 \u2014 official website",
+        "url": "http://www.qylyjt.cn/"
+      }
+    },
+    {
+      "name": "Joinworld (Xinjiang Zhonghe)",
+      "nameFa": "\u0634\u06CC\u0646\u200C\u062C\u06CC\u0627\u0646\u06AF \u0698\u0648\u0646\u06AF\u200C\u0647\u0647",
+      "status": "unverified",
+      "note": "\u0633\u0627\u06CC\u062A \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A\u061B \u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.",
+      "source": {
+        "name": "\u65B0\u7586\u4F17\u548C \u2014 official product center",
+        "url": "https://www.joinworld.com/prduct_list.html"
+      }
+    },
+    {
+      "name": "Geely Baikuang",
+      "nameFa": "\u06AF\u06CC\u0644\u06CC \u0628\u0627\u06CC\u200C\u06A9\u0648\u0622\u0646\u06AF",
+      "status": "unverified",
+      "note": "\u0633\u0627\u06CC\u062A \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A\u061B \u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.",
+      "source": {
+        "name": "\u5409\u5229\u767E\u77FF\u96C6\u56E2 \u2014 official website",
+        "url": "https://www.jlbkjt.com/"
+      }
+    },
+    {
+      "name": "Dongxing Aluminium",
+      "nameFa": "\u062F\u0648\u0646\u06AF\u200C\u0634\u06CC\u0646\u06AF \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645",
+      "status": "unverified",
+      "note": "\u0633\u0627\u06CC\u062A \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A \u0645\u0627\u062F\u0631 (\u06AF\u0631\u0648\u0647 \u062C\u06CC\u0648\u06AF\u0627\u0646\u06AF)\u061B \u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.",
+      "source": {
+        "name": "\u9152\u6CC9\u94A2\u94C1\u96C6\u56E2 (parent of \u7518\u8083\u4E1C\u5174\u94DD\u4E1A) \u2014 official website",
+        "url": "https://www.jiugang.com/"
+      }
+    },
+    {
+      "name": "Qingtongxia Aluminium",
+      "nameFa": "\u0686\u06CC\u0646\u06AF\u200C\u062A\u0648\u0646\u06AF\u200C\u0634\u06CC\u0627 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645",
+      "status": "unverified",
+      "note": "\u0633\u0627\u06CC\u062A \u0631\u0633\u0645\u06CC \u0628\u062E\u0634 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645\u061B \u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.",
+      "source": {
+        "name": "\u56FD\u5BB6\u7535\u6295\u96C6\u56E2\u94DD\u7535\u6295\u8D44\u6709\u9650\u516C\u53F8 \u2014 official website",
+        "url": "http://ldgs.spic.com.cn/"
+      }
+    },
+    {
+      "name": "Jiaozuo Wanfang",
+      "nameFa": "\u062C\u06CC\u0627\u0626\u0648\u0698\u0648 \u0648\u0627\u0646\u200C\u0641\u0627\u0646\u06AF",
+      "status": "unverified",
+      "note": "\u0633\u0627\u06CC\u062A \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A\u061B \u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.",
+      "source": {
+        "name": "\u7126\u4F5C\u4E07\u65B9\u94DD\u4E1A \u2014 official electrolytic aluminium page",
+        "url": "https://www.jzwfal.com/products_list/2.html"
+      }
+    },
+    {
+      "name": "Guizhou Guanglv",
+      "nameFa": "\u06AF\u0648\u0626\u06CC\u0698\u0648 \u06AF\u0648\u0627\u0646\u06AF\u200C\u0644\u0648",
+      "status": "unverified",
+      "note": "\u0633\u0627\u06CC\u062A \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A\u061B \u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.",
+      "source": {
+        "name": "\u5E7F\u94DD\u96C6\u56E2 \u2014 official alumina page",
+        "url": "http://www.gzga.com.cn/cn/industrial/class/380.html"
+      }
+    },
+    {
+      "name": "Henan Zhongfu",
+      "nameFa": "\u0647\u0646\u0627\u0646 \u0698\u0648\u0646\u06AF\u200C\u0641\u0648",
+      "status": "unverified",
+      "note": "\u0633\u0627\u06CC\u062A \u0631\u0633\u0645\u06CC \u0634\u0631\u06A9\u062A\u061B \u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0639\u0645\u0648\u0645\u06CC \u0627\u0632 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F\u061B \u0639\u062F\u062F\u06CC \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.",
+      "source": {
+        "name": "\u6CB3\u5357\u4E2D\u5B5A\u5B9E\u4E1A \u2014 official website",
+        "url": "https://www.zfsy.com.cn/"
+      }
+    },
+    {
+      "name": "Chalco Chongqing",
+      "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u0686\u0648\u0646\u06AF\u200C\u0686\u06CC\u0646\u06AF",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Chalco Guizhou Huajin",
+      "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u06AF\u0648\u0626\u06CC\u0698\u0648 \u0647\u0648\u0622\u062C\u06CC\u0646",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Chalco Guangxi Pingguo",
+      "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u06AF\u0648\u0627\u0646\u06AF\u0634\u06CC \u067E\u06CC\u0646\u06AF\u200C\u06AF\u0648",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Chalco Shandong",
+      "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u0634\u0627\u0646\u062F\u0648\u0646\u06AF",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Chalco Shanxi New Material",
+      "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u0634\u0627\u0646\u0634\u06CC \u0646\u06CC\u0648 \u0645\u062A\u0631\u06CC\u0627\u0644",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Chalco Shanxi Huaxing",
+      "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u0634\u0627\u0646\u0634\u06CC \u0647\u0648\u0622\u0634\u06CC\u0646\u06AF",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Chalco Xinghua Technology",
+      "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u0634\u06CC\u0646\u06AF\u200C\u0647\u0648\u0627 \u062A\u06A9\u0646\u0648\u0644\u0648\u0698\u06CC",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Chalco Zhengzhou",
+      "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u0698\u0646\u06AF\u0698\u0648",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Chalco Zhongzhou",
+      "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u0698\u0648\u0646\u06AF\u0698\u0648",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Chalco Zunyi",
+      "nameFa": "\u0686\u0627\u0644\u06A9\u0648 \u0632\u0648\u0646\u06CC\u06CC",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Guixi Huayin",
+      "nameFa": "\u06AF\u0648\u06CC\u06CC\u200C\u0634\u06CC \u0647\u0648\u0622\u06CC\u06CC\u0646",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Jiaokou",
+      "nameFa": "\u062C\u06CC\u0627\u0626\u0648\u06A9\u0648",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Kaiman",
+      "nameFa": "\u06A9\u0627\u06CC\u0645\u0627\u0646",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Lubei",
+      "nameFa": "\u0644\u0648\u0628\u06CC",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Luneng Jinbei",
+      "nameFa": "\u0644\u0648\u0646\u0646\u06AF \u062C\u06CC\u0646\u200C\u0628\u06CC",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Nanchuan",
+      "nameFa": "\u0646\u0627\u0646\u0686\u0648\u0627\u0646",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Pingdingshan",
+      "nameFa": "\u067E\u06CC\u0646\u06AF\u200C\u062F\u06CC\u0646\u06AF\u200C\u0634\u0627\u0646",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Shanxi Tongde",
+      "nameFa": "\u0634\u0627\u0646\u0634\u06CC \u062A\u0648\u0646\u06AF\u200C\u062F\u0647",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Wusheng (Pinglu)",
+      "nameFa": "\u0648\u0648\u0634\u0646\u06AF (\u067E\u06CC\u0646\u06AF\u200C\u0644\u0648)",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Yangquan",
+      "nameFa": "\u06CC\u0627\u0646\u06AF\u200C\u0686\u0648\u0627\u0646",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Yimei",
+      "nameFa": "\u06CC\u06CC\u200C\u0645\u06CC",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Yunnan",
+      "nameFa": "\u06CC\u0648\u0646\u200C\u0646\u0627\u0646",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Zhongmei",
+      "nameFa": "\u0698\u0648\u0646\u06AF\u200C\u0645\u06CC",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Dingtai Tuoyuan",
+      "nameFa": "\u062F\u06CC\u0646\u06AF\u200C\u062A\u0627\u06CC \u062A\u0648\u0626\u0648\u06CC\u0648\u0627\u0646",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    },
+    {
+      "name": "Zhengzhou Institute",
+      "nameFa": "\u0645\u0624\u0633\u0633\u0647 \u0698\u0646\u06AF\u0698\u0648",
+      "status": "unverified",
+      "source": {
+        "name": "China Aluminum Corporation (Chalco) \u2014 official daily quote",
+        "url": "https://www.chalco.com/cpyfw/cpbj/"
+      },
+      "note": "\u0642\u06CC\u0645\u062A \u0645\u0646\u0637\u0642\u0647\u200C\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0631\u06A9\u062A \u062F\u0631 \u0644\u06CC\u0633\u062A \u0631\u0648\u0632\u0627\u0646\u0647\u0654 \u0631\u0633\u0645\u06CC \u0686\u0627\u0644\u06A9\u0648 \u0645\u0646\u062A\u0634\u0631 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0639\u062F\u062F \u0645\u062C\u0632\u0627 \u0628\u0627 \u062F\u0648 \u0645\u0646\u0628\u0639 \u0645\u0639\u062A\u0628\u0631 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F."
+    }
+  ],
+  "indices": [
+    {
+      "key": "smm_ao",
+      "name": "SMM Alumina Index",
+      "status": "verified",
+      "note": "\u0634\u0627\u062E\u0635 \u0622\u0644\u0648\u0645\u06CC\u0646\u0627\u06CC \u0686\u06CC\u0646\u061B \u062A\u0623\u06CC\u06CC\u062F \u062F\u0648 \u0645\u0646\u0628\u0639."
+    },
+    {
+      "key": "smm_al",
+      "name": "SMM A00 Aluminium",
+      "status": "verified",
+      "note": "\u0634\u0627\u062E\u0635 A00\u061B \u062A\u0623\u06CC\u06CC\u062F \u062F\u0648 \u0645\u0646\u0628\u0639."
+    }
+  ],
+  "reference": {
+    "lmeOfficialSettlement": {
+      "value": 3071,
+      "date": "2026-12-14",
+      "unit": "USD/t"
+    },
+    "smmA00UsdReference": {
+      "value": 2983,
+      "date": "2026-12-15",
+      "unit": "USD/t"
+    }
+  }
+};
+
+// src/china-prices.ts
+function chinaPricesPayload() {
+  return CHINA_PRICES_DATA;
+}
+
+// src/ai-context.ts
+var n = (v, d = 1) => typeof v === "number" && Number.isFinite(v) ? v.toFixed(d) : "\u2014";
+function formatAnalysisContext(s) {
+  const lines = [`\u0645\u0648\u062A\u0648\u0631 \u062A\u062D\u0644\u06CC\u0644 (ALX Insight Engine) \u2014 \u062A\u0627\u0631\u06CC\u062E \u062F\u0627\u062F\u0647 ${s.asOf}:`];
+  if (s.regimes?.length) {
+    lines.push(
+      "\u0631\u0698\u06CC\u0645\u200C\u0647\u0627\u06CC \u0628\u0627\u0632\u0627\u0631: " + s.regimes.map((r) => `${r.segment}: ${r.label} (\u0627\u0639\u062A\u0645\u0627\u062F ${r.confidence})`).join("\u061B ")
+    );
+  }
+  const sigs = (s.signals || []).filter((x) => x.value && Number.isFinite(x.value.v)).slice(0, 16).map((x) => `${x.label}=${n(x.value.v, Math.abs(x.value.v) < 10 ? 3 : 1)}${x.unit ? " " + x.unit : ""}`);
+  if (sigs.length) lines.push("\u0633\u06CC\u06AF\u0646\u0627\u0644\u200C\u0647\u0627: " + sigs.join("\u061B "));
+  const targetIds = /* @__PURE__ */ new Set(["LME_CASH", "LME_3M", "SHFE_AO", "SHFE_AL", "USDCNY", "DXY"]);
+  const fcs = (s.forecasts || []).filter((f) => targetIds.has(f.id) && (f.h === 5 || f.h === 21)).map(
+    (f) => `${f.id} \u0627\u0641\u0642 ${f.h} \u0631\u0648\u0632\u0647: P10/P50/P90 = ${n(f.p10, 0)}/${n(f.p50, 0)}/${n(f.p90, 0)}${f.unit ? " " + f.unit : ""} \xB7 \u0627\u0639\u062A\u0645\u0627\u062F ${f.confidence.level}`
+  );
+  if (fcs.length) lines.push("\u067E\u06CC\u0634\u200C\u0628\u06CC\u0646\u06CC\u200C\u0647\u0627: " + fcs.join("\u061B "));
+  if (s.trader) {
+    const tr = s.trader;
+    const parts = [`\u0627\u0633\u067E\u0631\u062F \u0646\u0627\u062E\u0627\u0644\u0635 ${n(tr.grossSpread, 1)} USD/t`, `\u0627\u0633\u067E\u0631\u062F \u062E\u0627\u0644\u0635 ${n(tr.netSpread, 1)} USD/t`];
+    if (tr.partial?.length) parts.push("\u062C\u0632\u0626\u06CC: " + tr.partial.join("\u060C "));
+    if (!tr.ok) parts.push("\u0645\u062D\u0627\u0633\u0628\u0647 \u06A9\u0627\u0645\u0644 \u0646\u06CC\u0633\u062A");
+    lines.push("\u062D\u0627\u0634\u06CC\u0647\u0654 \u062A\u0628\u062F\u06CC\u0644 \u0645\u0639\u0627\u0645\u0644\u0647\u200C\u06AF\u0631: " + parts.join(" \xB7 "));
+  }
+  if (s.votes) {
+    lines.push(
+      `\u0631\u0623\u06CC\u200C\u06AF\u06CC\u0631\u06CC \u0633\u06CC\u06AF\u0646\u0627\u0644\u200C\u0647\u0627 \u0628\u0631\u0627\u06CC ${s.votes.target}: \u0627\u0645\u062A\u06CC\u0627\u0632 \u062E\u0627\u0644\u0635 ${n(s.votes.net, 2)}${s.votes.conflict ? " (\u062A\u0639\u0627\u0631\u0636 \u0633\u06CC\u06AF\u0646\u0627\u0644\u200C\u0647\u0627)" : ""} \xB7 ${s.votes.rule}`
+    );
+  }
+  if (s.scenarios) {
+    const sc = s.scenarios.items.slice(0, 5).map((x) => `${x.name} (\u0627\u062D\u062A\u0645\u0627\u0644 ${n((x.probability || 0) * 100, 0)}\u066A): ${x.mechanism}`).join("\u061B ");
+    if (sc) lines.push(`\u0633\u0646\u0627\u0631\u06CC\u0648\u0647\u0627 (${s.scenarios.target}\u060C ${s.scenarios.h} \u0631\u0648\u0632\u0647): ${sc}`);
+  }
+  return lines.join("\n");
+}
+function formatChinaPricesContext(p) {
+  const lines = [`\u0642\u06CC\u0645\u062A\u200C\u0647\u0627\u06CC \u062A\u0623\u06CC\u06CC\u062F\u0634\u062F\u0647\u0654 \u0686\u06CC\u0646 (\u0633\u0627\u062E\u062A ${String(p.generatedAt || "").slice(0, 10)}):`];
+  for (const r of (p.rows || []).slice(0, 18)) {
+    const src = (r.sources || []).map((s) => s.domain).filter(Boolean).slice(0, 3).join("\u060C ");
+    lines.push(
+      `- ${r.company}${r.companyFa ? " (" + r.companyFa + ")" : ""} | ${r.product}${r.scope ? " \u2014 " + r.scope : ""} | ${r.value ?? "\u2014"} ${r.unit || ""} | \u062A\u0627\u0631\u06CC\u062E ${String(r.date || "\u2014").slice(0, 10)} | \u062A\u0623\u06CC\u06CC\u062F ${r.verifiedBy || 0} \u0645\u0646\u0628\u0639${src ? " (" + src + ")" : ""}`
+    );
+  }
+  if (!p.rows?.length) lines.push("- \u062F\u0627\u062F\u0647\u0654 \u062A\u0623\u06CC\u06CC\u062F\u0634\u062F\u0647\u200C\u0627\u06CC \u0645\u0648\u062C\u0648\u062F \u0646\u06CC\u0633\u062A.");
+  return lines.join("\n");
+}
+
 // sites/app.ts
+var insight = null;
+function getInsight() {
+  if (insight) return insight;
+  const raw = cfg.analysis;
+  const base = requireAnalysisConfig(raw ? JSON.parse(JSON.stringify(raw)) : null);
+  if (!base || base.enabled === false) return insight = { engine: null, cfg: null };
+  const w = raw.worker || {};
+  if (w.monte_carlo_paths) base.monte_carlo = { ...base.monte_carlo, paths: w.monte_carlo_paths };
+  if (w.backtest_max_origins) base.backtest = { ...base.backtest, max_origins: w.backtest_max_origins };
+  if (w.forecast_targets) base.forecast_targets = w.forecast_targets;
+  base.alerts = { ...base.alerts, enabled: false };
+  return insight = { engine: new InsightEngine(hubDataSource(getHub()), base, new MemoryForecastStore()), cfg: base };
+}
+function aiSectionContext() {
+  const parts = [];
+  try {
+    const ins = getInsight();
+    const st = ins.engine?.state();
+    if (st) parts.push(formatAnalysisContext(st));
+  } catch {
+  }
+  try {
+    parts.push(formatChinaPricesContext(chinaPricesPayload()));
+  } catch {
+  }
+  return parts.join("\n\n");
+}
 async function aiTest(env, prompt) {
   const out = await jarvisRespond(env, prompt, 200);
   if (!out.ok) {
@@ -3785,9 +8618,9 @@ function instrumentExplainRow(id) {
   const inst = insts[id];
   if (!inst) return null;
   const snap = hub.snapshot();
-  const q = bestQuote(snap, id);
+  const q2 = bestQuote2(snap, id);
   const pts = hub.store.history(id, 40);
-  const dayAgo = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+  const dayAgo = (n2) => new Date(Date.now() - n2 * 864e5).toISOString().slice(0, 10);
   const t7 = dayAgo(7);
   const t30 = dayAgo(30);
   const changeOf = (target) => {
@@ -3804,7 +8637,7 @@ function instrumentExplainRow(id) {
     };
   };
   const lastPoint = pts.length > 0 ? pts[pts.length - 1] : null;
-  const latest = q?.v ?? (lastPoint ? lastPoint[1] : null);
+  const latest = q2?.v ?? (lastPoint ? lastPoint[1] : null);
   const c7 = changeOf(t7);
   const c30 = changeOf(t30);
   return {
@@ -3816,10 +8649,10 @@ function instrumentExplainRow(id) {
     status: latest === null ? "off" : "ok",
     note: latest === null ? "\u062F\u0627\u062F\u0647\u200C\u0627\u06CC \u0628\u0631\u0627\u06CC \u0627\u06CC\u0646 \u0634\u0627\u062E\u0635 \u062B\u0628\u062A \u0646\u0634\u062F\u0647 \u0627\u0633\u062A" : "",
     latest,
-    src: q?.src ?? (lastPoint ? lastPoint[2] : null),
-    asOf: q?.ts ?? (lastPoint ? lastPoint[0] : null),
-    bid: q?.bid ?? null,
-    ask: q?.ask ?? null,
+    src: q2?.src ?? (lastPoint ? lastPoint[2] : null),
+    asOf: q2?.ts ?? (lastPoint ? lastPoint[0] : null),
+    bid: q2?.bid ?? null,
+    ask: q2?.ask ?? null,
     change7: c7.pct,
     change30: c30.pct,
     delta7: c7.delta,
@@ -3833,7 +8666,8 @@ async function aiPrepare(env, body) {
   await refresh(env);
   const f = focusPayload();
   const rows = f.rows || [];
-  const market = formatMarketRows(rows, f.generatedAt);
+  const extraCtx = aiSectionContext();
+  const market = formatMarketRows(rows, f.generatedAt) + (extraCtx ? "\n\n" + extraCtx : "");
   const news = aiNewsContext();
   const rawTask = String(body.task || "chat").toLowerCase();
   if (rawTask === "explain") {
@@ -4008,7 +8842,7 @@ var CORS = {
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "*"
 };
-function json(data, status = 200) {
+function json2(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...CORS }
@@ -4026,8 +8860,8 @@ function csvCell(val) {
   return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 function num(v, fallback) {
-  const n = Number(v);
-  return Number.isFinite(n) ? n : fallback;
+  const n2 = Number(v);
+  return Number.isFinite(n2) ? n2 : fallback;
 }
 async function metalchartsPayload(refreshFlag) {
   const hub = getHub();
@@ -4231,15 +9065,15 @@ async function fxCorrelation(query) {
       });
     }
   }
-  const pearson = (xs2, ys2) => {
+  const pearson2 = (xs2, ys2) => {
     if (xs2.length < 3 || xs2.length !== ys2.length) return null;
-    const n = xs2.length;
-    const mx = xs2.reduce((s, v) => s + v, 0) / n;
-    const my = ys2.reduce((s, v) => s + v, 0) / n;
+    const n2 = xs2.length;
+    const mx = xs2.reduce((s, v) => s + v, 0) / n2;
+    const my = ys2.reduce((s, v) => s + v, 0) / n2;
     let numerator = 0;
     let dx2 = 0;
     let dy2 = 0;
-    for (let i = 0; i < n; i++) {
+    for (let i = 0; i < n2; i++) {
       const dx = xs2[i] - mx;
       const dy = ys2[i] - my;
       numerator += dx * dy;
@@ -4252,7 +9086,7 @@ async function fxCorrelation(query) {
   };
   const xs = aligned.map((p) => p.aluminiumPrice);
   const ys = aligned.map((p) => p.fxRate);
-  const levelCorrelation = pearson(xs, ys);
+  const levelCorrelation = pearson2(xs, ys);
   const rx = [];
   const ry = [];
   for (let i = 1; i < aligned.length; i++) {
@@ -4263,7 +9097,7 @@ async function fxCorrelation(query) {
       ry.push((aligned[i].fxRate - prevF) / prevF);
     }
   }
-  const returnsCorrelation = pearson(rx, ry);
+  const returnsCorrelation = pearson2(rx, ry);
   const aluStart = aligned[0]?.aluminiumPrice;
   const aluEnd = aligned[aligned.length - 1]?.aluminiumPrice;
   const fxStart = aligned[0]?.fxRate;
@@ -4334,31 +9168,27 @@ var FOCUS_DEFS = [
   { key: "lme_cash", label: "\u0642\u06CC\u0645\u062A \u0631\u0648\u0632 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 \u0644\u0646\u062F\u0646 (\u0646\u0642\u062F\u06CC)", sub: "LME cash \xB7 Westmetall", unit: "USD/t", ids: ["LME_CASH"] },
   { key: "lme_stock", label: "\u062D\u062C\u0645 \u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 \u0639\u0631\u0636\u0647\u200C\u0634\u062F\u0647\u0654 \u0631\u0648\u0632 (LME)", sub: "LME \u062B\u0628\u062A\u200C\u0634\u062F\u0647 \u062F\u0631 \u0627\u0646\u0628\u0627\u0631", unit: "t", ids: ["LME_STOCK"] },
   { key: "smm_ao", label: "\u0622\u0644\u0648\u0645\u06CC\u0646\u0627 \u2014 SMM", sub: "SMM", unit: "CNY/t", ids: [], unavailable: "SMM \u0628\u062F\u0648\u0646 \u0627\u0634\u062A\u0631\u0627\u06A9 \u0633\u0627\u0632\u0645\u0627\u0646\u06CC \u0648 \u06A9\u0644\u06CC\u062F API \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u062F\u0647\u062F" },
-  { key: "smm_al", label: "\u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 \u2014 SMM", sub: "SMM", unit: "CNY/t", ids: [], unavailable: "SMM \u0628\u062F\u0648\u0646 \u0627\u0634\u062A\u0631\u0627\u06A9 \u0633\u0627\u0632\u0645\u0627\u0646\u06CC \u0648 \u06A9\u0644\u06CC\u062F API \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u062F\u0647\u062F" },
-  { key: "mysteel_ao", label: "\u0622\u0644\u0648\u0645\u06CC\u0646\u0627 \u2014 Mysteel", sub: "Mysteel", unit: "CNY/t", ids: [], unavailable: "Mysteel \u0627\u0634\u062A\u0631\u0627\u06A9 \u067E\u0648\u0644\u06CC \u062F\u0627\u0631\u062F \u0648 \u0646\u0633\u062E\u0647\u0654 \u0631\u0627\u06CC\u06AF\u0627\u0646 \u0648 \u0628\u062F\u0648\u0646 \u06A9\u0644\u06CC\u062F \u0646\u062F\u0627\u0631\u062F" },
-  { key: "mysteel_al", label: "\u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 \u2014 Mysteel", sub: "Mysteel", unit: "CNY/t", ids: [], unavailable: "Mysteel \u0627\u0634\u062A\u0631\u0627\u06A9 \u067E\u0648\u0644\u06CC \u062F\u0627\u0631\u062F \u0648 \u0646\u0633\u062E\u0647\u0654 \u0631\u0627\u06CC\u06AF\u0627\u0646 \u0648 \u0628\u062F\u0648\u0646 \u06A9\u0644\u06CC\u062F \u0646\u062F\u0627\u0631\u062F" },
-  { key: "alibaba_ao", label: "\u0622\u0644\u0648\u0645\u06CC\u0646\u0627 \u2014 Alibaba", sub: "1688 / Alibaba", unit: "CNY/t", ids: [], unavailable: "Alibaba/1688 \u067E\u0634\u062A \u0648\u0631\u0648\u062F \u0648 \u0636\u062F\u200C\u0631\u0628\u0627\u062A \u0627\u0633\u062A \u0648 \u0642\u06CC\u0645\u062A \u0634\u0627\u062E\u0635 \u0645\u0646\u062A\u0634\u0631 \u0646\u0645\u06CC\u200C\u06A9\u0646\u062F" },
-  { key: "alibaba_al", label: "\u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 \u2014 Alibaba", sub: "1688 / Alibaba", unit: "CNY/t", ids: [], unavailable: "Alibaba/1688 \u067E\u0634\u062A \u0648\u0631\u0648\u062F \u0648 \u0636\u062F\u200C\u0631\u0628\u0627\u062A \u0627\u0633\u062A \u0648 \u0642\u06CC\u0645\u062A \u0634\u0627\u062E\u0635 \u0645\u0646\u062A\u0634\u0631 \u0646\u0645\u06CC\u200C\u06A9\u0646\u062F" }
+  { key: "smm_al", label: "\u0622\u0644\u0648\u0645\u06CC\u0646\u06CC\u0648\u0645 \u2014 SMM", sub: "SMM", unit: "CNY/t", ids: [], unavailable: "SMM \u0628\u062F\u0648\u0646 \u0627\u0634\u062A\u0631\u0627\u06A9 \u0633\u0627\u0632\u0645\u0627\u0646\u06CC \u0648 \u06A9\u0644\u06CC\u062F API \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u062F\u0647\u062F" }
 ];
-function bestQuote(snap, id) {
+function bestQuote2(snap, id) {
   const per = snap[id];
   if (!per) return null;
   let best = null;
-  for (const [src, q] of Object.entries(per || {})) {
-    const v = Number(q.v);
+  for (const [src, q2] of Object.entries(per || {})) {
+    const v = Number(q2.v);
     if (!Number.isFinite(v)) continue;
-    const rawTs = String(q.ts ?? "");
-    const ms = Number(q.ts_epoch) * 1e3 || Date.parse(rawTs) || 0;
+    const rawTs = String(q2.ts ?? "");
+    const ms = Number(q2.ts_epoch) * 1e3 || Date.parse(rawTs) || 0;
     if (!best || ms > best.t) {
       best = {
         v,
         src,
         ts: rawTs,
         t: ms,
-        bid: typeof q.bid === "number" ? q.bid : void 0,
-        ask: typeof q.ask === "number" ? q.ask : void 0,
-        note: typeof q.note === "string" ? q.note : void 0,
-        delayed: Boolean(q.delayed)
+        bid: typeof q2.bid === "number" ? q2.bid : void 0,
+        ask: typeof q2.ask === "number" ? q2.ask : void 0,
+        note: typeof q2.note === "string" ? q2.note : void 0,
+        delayed: Boolean(q2.delayed)
       };
     }
   }
@@ -4367,7 +9197,7 @@ function bestQuote(snap, id) {
 function focusPayload() {
   const hub = getHub();
   const snap = hub.snapshot();
-  const dayAgo = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+  const dayAgo = (n2) => new Date(Date.now() - n2 * 864e5).toISOString().slice(0, 10);
   const t7 = dayAgo(7);
   const t30 = dayAgo(30);
   const changeOf = (pts, target) => {
@@ -4412,16 +9242,16 @@ function focusPayload() {
       };
     }
     const { id, pts } = seriesOf2(def.ids);
-    const q = bestQuote(snap, id);
+    const q2 = bestQuote2(snap, id);
     const lastPoint = pts.length > 0 ? pts[pts.length - 1] : null;
-    const latest = q?.v ?? (lastPoint ? lastPoint[1] : null);
-    const asOf = q?.ts ?? (lastPoint ? lastPoint[0] : null);
+    const latest = q2?.v ?? (lastPoint ? lastPoint[1] : null);
+    const asOf2 = q2?.ts ?? (lastPoint ? lastPoint[0] : null);
     const c7 = changeOf(pts, t7);
     const c30 = changeOf(pts, t30);
     let extra = null;
     if (def.extraIds && def.extraIds.length > 0) {
       const ex = seriesOf2(def.extraIds);
-      const exq = bestQuote(snap, ex.id);
+      const exq = bestQuote2(snap, ex.id);
       const exLast = ex.pts.length > 0 ? ex.pts[ex.pts.length - 1] : null;
       const e7 = changeOf(ex.pts, t7);
       const e30 = changeOf(ex.pts, t30);
@@ -4448,11 +9278,11 @@ function focusPayload() {
       status: latest === null ? "off" : "ok",
       note: latest === null ? "\u062F\u0627\u062F\u0647\u0654 \u0627\u06CC\u0646 \u0645\u0646\u0628\u0639 \u062F\u0631 \u06F3\u06F0 \u0631\u0648\u0632 \u06AF\u0630\u0634\u062A\u0647 \u062B\u0628\u062A \u0646\u0634\u062F\u0647 \u0627\u0633\u062A" : "",
       latest,
-      src: q?.src ?? (lastPoint ? lastPoint[2] : null),
-      asOf,
-      delayed: q?.delayed ?? false,
-      bid: q?.bid ?? null,
-      ask: q?.ask ?? null,
+      src: q2?.src ?? (lastPoint ? lastPoint[2] : null),
+      asOf: asOf2,
+      delayed: q2?.delayed ?? false,
+      bid: q2?.bid ?? null,
+      ask: q2?.ask ?? null,
       series7: pts.filter((p) => p[0] >= t7).map((p) => [p[0], p[1]]),
       series30: pts.map((p) => [p[0], p[1]]),
       change7: c7.pct,
@@ -4521,7 +9351,7 @@ var app_default = {
         if (route === "bootstrap") {
           await refresh(env, { force: true });
           const hub = getHub();
-          return json({
+          return json2({
             version: VERSION,
             serverTime: (/* @__PURE__ */ new Date()).toISOString(),
             uptime_s: Math.round(utcnow() - hub.started),
@@ -4534,7 +9364,7 @@ var app_default = {
         if (route === "health") {
           await refresh(env);
           const hub = getHub();
-          return json({
+          return json2({
             ok: true,
             version: VERSION,
             mode: "worker-static",
@@ -4546,56 +9376,71 @@ var app_default = {
           });
         }
         if (route === "catalog") {
-          return json({ instruments: Object.values(getHub().instruments) });
+          return json2({ instruments: Object.values(getHub().instruments) });
         }
         if (route === "snapshot") {
           await refresh(env);
-          return json(getHub().snapshot());
+          return json2(getHub().snapshot());
         }
         if (route === "history") {
           await refresh(env);
           const hub = getHub();
           const id = String(url.searchParams.get("id") || "");
           const days = num(url.searchParams.get("days") ?? 400, 400);
-          if (!(id in hub.instruments)) return json({ detail: "unknown id" }, 404);
-          return json({ id, points: hub.store.history(id, days) });
+          if (!(id in hub.instruments)) return json2({ detail: "unknown id" }, 404);
+          return json2({ id, points: hub.store.history(id, days) });
         }
         if (route === "news") {
           await refresh(env);
           const limit = Math.min(300, Math.max(1, Math.round(num(url.searchParams.get("limit") ?? 100, 100))));
-          return json({ items: getHub().store.news(limit) });
+          return json2({ items: getHub().store.news(limit) });
         }
         if (route === "news/events") {
           await refresh(env);
-          return json(await newsEvents(url.searchParams));
+          return json2(await newsEvents(url.searchParams));
         }
         if (route === "metalcharts/aluminium") {
           await refresh(env);
           const refreshFlag = url.searchParams.get("refresh") === "1" || url.searchParams.get("refresh") === "true";
-          return json(await metalchartsPayload(refreshFlag));
+          return json2(await metalchartsPayload(refreshFlag));
         }
         if (route === "focus") {
           await refresh(env);
-          return json(focusPayload());
+          return json2(focusPayload());
         }
         if (route === "anomalies") {
           await refresh(env);
-          return json(anomaliesPayload());
+          return json2(anomaliesPayload());
+        }
+        if (route === "focus") {
+          await refresh(env);
+          return json2(focusPayload(getHub(), statusMap()));
+        }
+        if (route === "china-prices") {
+          return json2(chinaPricesPayload());
+        }
+        if (route.startsWith("analysis/")) {
+          await refresh(env);
+          const ins = getInsight();
+          const q2 = Object.fromEntries(url.searchParams.entries());
+          const out = handleAnalysis(route.slice("analysis/".length), q2, ins.engine, ins.cfg, hubDataSource(getHub()));
+          if (out.type === "json") return json2(out.body, out.status);
+          return new Response(String(out.body), { status: out.status, headers: { "content-type": `${out.type}; charset=utf-8`, "cache-control": "no-store", ...CORS } });
         }
         if (route === "ai/test") {
           const prompt = String(url.searchParams.get("prompt") || "Reply with exactly: OK").slice(0, 500);
           const out = await aiTest(env, prompt);
-          return json(out.body, out.status);
+          return json2(out.body, out.status);
         }
         if (route === "ai/chat" && request.method === "POST") {
           const body = await request.json().catch(() => ({}));
           const out = await aiChat(env, body);
           if (out.stream) return out.stream;
-          return json(out.body, out.status);
+          return json2(out.body, out.status);
         }
         if (route === "fx/correlation") {
           await refresh(env);
-          return json(await fxCorrelation(url.searchParams));
+          return json2(await fxCorrelation(url.searchParams));
         }
         if (route === "export.csv") {
           await refresh(env);
@@ -4606,7 +9451,7 @@ var app_default = {
         if (route === "manual" && request.method === "POST") {
           const token = env.ALX_GATEWAY_TOKEN || "";
           if (token && request.headers.get("x-alx-token") !== token) {
-            return json({ detail: "invalid token" }, 401);
+            return json2({ detail: "invalid token" }, 401);
           }
           const body = await request.json().catch(() => ({}));
           const result = await getHub().publish({
@@ -4617,11 +9462,11 @@ var app_default = {
             note: typeof body.note === "string" ? body.note : "",
             force: true
           });
-          return json(result, result.ok ? 200 : 422);
+          return json2(result, result.ok ? 200 : 422);
         }
-        return json({ detail: "not found" }, 404);
+        return json2({ detail: "not found" }, 404);
       } catch (e) {
-        return json({ detail: e instanceof Error ? e.message : String(e) }, 500);
+        return json2({ detail: e instanceof Error ? e.message : String(e) }, 500);
       }
     }
     const res = await env.ASSETS.fetch(request);

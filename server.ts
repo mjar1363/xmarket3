@@ -36,6 +36,11 @@ import {
   type AiRequest,
 } from './src/ai.ts';
 import { detectAnomalies } from './src/insights.ts';
+import { attachAnalysis } from './src/analysis/index.ts';
+import { attachSqlite, type Persistence } from './src/storage/sqlite.ts';
+import { focusPayload } from './src/focus.ts';
+import { chinaPricesPayload } from './src/china-prices.ts';
+import { formatAnalysisContext, formatChinaPricesContext } from './src/ai-context.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -131,6 +136,7 @@ export function createGatewayServer(cfg: GatewayConfig) {
   const liveGraphPath = path.join(__dirname, 'public/live-graph.js');
   const rechartsBundlePath = path.join(__dirname, 'public/recharts-metalcharts.js');
   const aiAssistantPath = path.join(__dirname, 'public/ai-assistant.js');
+  const analysisTabPath = path.join(__dirname, 'public/analysis-tab.js');
   app.get('/', (_req, res) => {
     res.sendFile(dashboardPath);
   });
@@ -149,6 +155,13 @@ export function createGatewayServer(cfg: GatewayConfig) {
   app.get('/ai-assistant.js', (_req, res) => {
     res.type('application/javascript').sendFile(aiAssistantPath);
   });
+  app.get('/analysis-tab.js', (_req, res) => {
+    res.type('application/javascript').sendFile(analysisTabPath);
+  });
+
+  // ALX Insight Engine (additive: /api/analysis/* + WS type "analysis")
+  const analysis = attachAnalysis(app, hub, cfg);
+  let persistence: Persistence | null = null;
 
   app.get('/api/health', (_req, res) => {
     res.json({
@@ -653,7 +666,18 @@ export function createGatewayServer(cfg: GatewayConfig) {
         extra: null,
       });
     }
-    const market = formatMarketRows(rows, new Date().toISOString());
+    let market = formatMarketRows(rows, new Date().toISOString());
+    const extra: string[] = [];
+    try {
+      const st = analysis.engine?.state();
+      if (st) extra.push(formatAnalysisContext(st));
+    } catch (e) {
+      hub.note('warn', `ai context analysis: ${e instanceof Error ? e.message : String(e)}`);
+    }
+    try {
+      extra.push(formatChinaPricesContext(chinaPricesPayload()));
+    } catch { /* china data optional */ }
+    if (extra.length) market += '\n\n' + extra.join('\n\n');
     const news = formatNewsList(hub.store.news(40) as never, 25);
     return { market, news, rows };
   };
@@ -695,6 +719,19 @@ export function createGatewayServer(cfg: GatewayConfig) {
     const { input, maxTokens, task } = buildAiInput(body, { market: ctx.market, news: ctx.news });
     return { status: 200, input, maxTokens, followups: suggestFollowups(task) };
   };
+
+  app.get('/api/focus', (_req, res) => {
+    res.json(focusPayload(hub, hub.status()));
+  });
+
+  app.get('/api/china-prices', (_req, res) => {
+    res.json(chinaPricesPayload());
+  });
+
+  app.get('/api/ai/status', (_req, res) => {
+    const t = aiTarget(aiEnv());
+    res.json({ ok: Boolean(t.key), model: AI_MODEL, provider: t.base });
+  });
 
   app.get('/api/ai/test', async (req, res) => {
     const prompt = String(req.query.prompt || 'Reply with exactly: OK').slice(0, 500);
@@ -917,7 +954,14 @@ export function createGatewayServer(cfg: GatewayConfig) {
   const adapters = buildAdapters(hub, cfg);
   hub.adapters = adapters;
 
-  const start = () => {
+  const start = async () => {
+    // load persisted history BEFORE adapters publish, then hook writes (no-op without node:sqlite)
+    try {
+      persistence = await attachSqlite(hub, cfg, __dirname);
+      if (persistence.forecastStore) analysis.setStore(persistence.forecastStore);
+    } catch (e) {
+      hub.note('err', `sqlite init failed: ${e instanceof Error ? e.message : String(e)}`);
+    }
     hub.startPump();
     for (const a of Object.values(adapters)) {
       if (a.enabled) {
@@ -929,9 +973,12 @@ export function createGatewayServer(cfg: GatewayConfig) {
       .map(([k]) => k)
       .join(', ');
     console.info(`ALX Gateway ${VERSION} started with adapters: ${enabledNames}`);
+    analysis.start();
   };
 
   const stop = () => {
+    analysis.stop();
+    persistence?.close();
     for (const a of Object.values(adapters)) {
       a.stop();
     }
@@ -949,7 +996,7 @@ const host = '0.0.0.0';
 
 const gw = createGatewayServer(cfg);
 gw.server.listen(port, host, () => {
-  gw.start();
+  void gw.start();
   console.info(`ALX Gateway listening on http://${host}:${port}`);
 });
 

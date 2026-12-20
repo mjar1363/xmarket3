@@ -37,6 +37,44 @@ import {
   type AiRequest,
 } from '../src/ai.ts';
 import { detectAnomalies } from '../src/insights.ts';
+import { cfg as gatewayCfg } from './gateway.ts';
+import { requireAnalysisConfig, type AnalysisConfig } from '../src/analysis/config.ts';
+import { InsightEngine, MemoryForecastStore } from '../src/analysis/engine.ts';
+import { handleAnalysis, hubDataSource } from '../src/analysis/http.ts';
+import { focusPayload } from '../src/focus.ts';
+import { chinaPricesPayload } from '../src/china-prices.ts';
+import { formatAnalysisContext, formatChinaPricesContext } from '../src/ai-context.ts';
+
+// ---------------------------------------------------------------------------- ALX Insight Engine (stateless Worker variant)
+// Same engine/handler as the Node gateway; forecasts are kept in memory only (no SQLite in the Worker) and the
+// heavy settings are reduced via analysis.worker to stay inside the Worker CPU budget.
+let insight: { engine: InsightEngine | null; cfg: AnalysisConfig | null } | null = null;
+function getInsight() {
+  if (insight) return insight;
+  const raw = (gatewayCfg as unknown as { analysis?: Record<string, unknown> }).analysis;
+  const base = requireAnalysisConfig(raw ? JSON.parse(JSON.stringify(raw)) : null);
+  if (!base || base.enabled === false) return (insight = { engine: null, cfg: null });
+  const w = ((raw as Record<string, unknown>).worker || {}) as { monte_carlo_paths?: number; backtest_max_origins?: number; forecast_targets?: string[] };
+  if (w.monte_carlo_paths) base.monte_carlo = { ...base.monte_carlo, paths: w.monte_carlo_paths };
+  if (w.backtest_max_origins) base.backtest = { ...base.backtest, max_origins: w.backtest_max_origins };
+  if (w.forecast_targets) base.forecast_targets = w.forecast_targets;
+  base.alerts = { ...base.alerts, enabled: false }; // no outbound webhooks from the public Worker
+  return (insight = { engine: new InsightEngine(hubDataSource(getHub()), base, new MemoryForecastStore()), cfg: base });
+}
+
+function aiSectionContext(): string {
+  const parts: string[] = [];
+  try {
+    const ins = getInsight();
+    const st = ins.engine?.state();
+    if (st) parts.push(formatAnalysisContext(st));
+  } catch { /* analysis optional */ }
+  try {
+    parts.push(formatChinaPricesContext(chinaPricesPayload()));
+  } catch { /* china data optional */ }
+  return parts.join('\n\n');
+}
+
 
 interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> };
@@ -131,7 +169,8 @@ async function aiPrepare(env: Env, body: AiRequest): Promise<AiPrepared> {
   await refresh(env);
   const f = focusPayload() as unknown as { generatedAt?: string; rows?: Array<Record<string, unknown>> };
   const rows = f.rows || [];
-  const market = formatMarketRows(rows, f.generatedAt);
+  const extraCtx = aiSectionContext();
+  const market = formatMarketRows(rows, f.generatedAt) + (extraCtx ? '\n\n' + extraCtx : '');
   const news = aiNewsContext();
   const rawTask = String(body.task || 'chat').toLowerCase();
   if (rawTask === 'explain') {
@@ -717,10 +756,6 @@ const FOCUS_DEFS: FocusDef[] = [
   { key: 'lme_stock', label: 'حجم آلومینیوم عرضه‌شدهٔ روز (LME)', sub: 'LME ثبت‌شده در انبار', unit: 't', ids: ['LME_STOCK'] },
   { key: 'smm_ao', label: 'آلومینا — SMM', sub: 'SMM', unit: 'CNY/t', ids: [], unavailable: 'SMM بدون اشتراک سازمانی و کلید API داده نمی‌دهد' },
   { key: 'smm_al', label: 'آلومینیوم — SMM', sub: 'SMM', unit: 'CNY/t', ids: [], unavailable: 'SMM بدون اشتراک سازمانی و کلید API داده نمی‌دهد' },
-  { key: 'mysteel_ao', label: 'آلومینا — Mysteel', sub: 'Mysteel', unit: 'CNY/t', ids: [], unavailable: 'Mysteel اشتراک پولی دارد و نسخهٔ رایگان و بدون کلید ندارد' },
-  { key: 'mysteel_al', label: 'آلومینیوم — Mysteel', sub: 'Mysteel', unit: 'CNY/t', ids: [], unavailable: 'Mysteel اشتراک پولی دارد و نسخهٔ رایگان و بدون کلید ندارد' },
-  { key: 'alibaba_ao', label: 'آلومینا — Alibaba', sub: '1688 / Alibaba', unit: 'CNY/t', ids: [], unavailable: 'Alibaba/1688 پشت ورود و ضد‌ربات است و قیمت شاخص منتشر نمی‌کند' },
-  { key: 'alibaba_al', label: 'آلومینیوم — Alibaba', sub: '1688 / Alibaba', unit: 'CNY/t', ids: [], unavailable: 'Alibaba/1688 پشت ورود و ضد‌ربات است و قیمت شاخص منتشر نمی‌کند' },
 ];
 
 interface FocusQuote {
@@ -1002,6 +1037,24 @@ export default {
         if (route === 'anomalies') {
           await refresh(env);
           return json(anomaliesPayload());
+        }
+
+        if (route === 'focus') {
+          await refresh(env);
+          return json(focusPayload(getHub(), statusMap()));
+        }
+
+        if (route === 'china-prices') {
+          return json(chinaPricesPayload());
+        }
+
+        if (route.startsWith('analysis/')) {
+          await refresh(env);
+          const ins = getInsight();
+          const q = Object.fromEntries(url.searchParams.entries());
+          const out = handleAnalysis(route.slice('analysis/'.length), q, ins.engine, ins.cfg, hubDataSource(getHub()));
+          if (out.type === 'json') return json(out.body, out.status);
+          return new Response(String(out.body), { status: out.status, headers: { 'content-type': `${out.type}; charset=utf-8`, 'cache-control': 'no-store', ...CORS } });
         }
 
         if (route === 'ai/test') {

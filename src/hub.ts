@@ -15,8 +15,12 @@ export const SRC_PRIORITY: Record<string, number> = {
   CNBC: 4,
   NAVASAN: 4,
   CSV: 4,
+  SINA: 3,
+  NYFED: 4,
+  FRED: 4,
   YAHOO: 5,
   HTTP: 5,
+  EXCHANGERATE_API: 5,
   MANUAL: 6,
   SIM: 8,
 };
@@ -190,6 +194,8 @@ export class Store {
   private ticks: StoredTick[] = [];
   private dailyMap = new Map<string, Map<string, Map<string, number>>>();
   private newsMap = new Map<string, StoredNews>();
+  /** optional persistence hook (src/storage/sqlite.ts); called for every daily value written */
+  onDaily?: (iid: string, date: string, src: string, v: number) => void;
 
   tick(q: QuoteItem): void {
     this.ticks.push({
@@ -219,6 +225,7 @@ export class Store {
       byDate.set(date, bySrc);
     }
     bySrc.set(src, v);
+    if (this.onDaily) this.onDaily(iid, date, src, v);
   }
 
   commit(): void {

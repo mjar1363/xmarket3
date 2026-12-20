@@ -1531,6 +1531,95 @@ export class FinancialNewsAdapter extends Adapter {
   }
 }
 
+// ============================================================================ Effective Fed Funds Rate (NY Fed EFFR → FRED DFF fallback, keyless)
+// Ported from the Worker (sites/gateway.ts pullFedRate) so the Node gateway also feeds US_FFR (Insight Engine: carry & finance cost).
+export class FedRateAdapter extends Adapter {
+  name = 'fedrate';
+  src = 'NYFED';
+
+  static parseNyFed(j: { refRates?: Array<{ effectiveDate?: string; percentRate?: number }> }): Array<[string, number]> {
+    const pts: Array<[string, number]> = [];
+    for (const r of j.refRates || []) {
+      if (r.effectiveDate && typeof r.percentRate === 'number' && Number.isFinite(r.percentRate)) pts.push([r.effectiveDate.slice(0, 10), r.percentRate]);
+    }
+    return pts.sort((a, b) => a[0].localeCompare(b[0]));
+  }
+
+  static parseFred(csv: string): Array<[string, number]> {
+    const pts: Array<[string, number]> = [];
+    for (const line of csv.replace(/^\uFEFF/, '').split(/\r?\n/).slice(1)) {
+      const [d, v] = line.split(',');
+      const n = Number((v || '').trim());
+      if (/^\d{4}-\d{2}-\d{2}$/.test((d || '').trim()) && Number.isFinite(n)) pts.push([(d || '').trim(), n]);
+    }
+    return pts.sort((a, b) => a[0].localeCompare(b[0]));
+  }
+
+  async run(): Promise<void> {
+    const every = Math.max(3600, Number(this.cfg.interval_seconds ?? 21600));
+    const n = Math.max(30, Number(this.cfg.history_days ?? 400));
+    while (!this.stopFlag) {
+      try {
+        let pts: Array<[string, number]> = [];
+        let src = 'NYFED';
+        try {
+          const r = await fetch(`https://markets.newyorkfed.org/api/rates/unsecured/effr/last/${Math.min(n, 1000)}.json`, { headers: UA, signal: AbortSignal.timeout(20000) });
+          if (!r.ok) throw new Error(`NY Fed HTTP ${r.status}`);
+          pts = FedRateAdapter.parseNyFed(await r.json());
+          if (!pts.length) throw new Error('no EFFR rows');
+        } catch (e) {
+          src = 'FRED';
+          const start = new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+          const r = await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF&cosd=${start}`, { headers: UA, signal: AbortSignal.timeout(20000) });
+          if (!r.ok) throw new Error(`${e instanceof Error ? e.message : String(e)}; FRED HTTP ${r.status}`);
+          pts = FedRateAdapter.parseFred(await r.text());
+          if (!pts.length) throw new Error('no EFFR/DFF rows');
+        }
+        await this.hub.publishHistory('US_FFR', src, pts);
+        const [d, v] = pts[pts.length - 1];
+        await this.emit({ id: 'US_FFR', v, ts: d, cad: 'd', src, note: src === 'NYFED' ? 'NY Fed EFFR' : 'FRED DFF' });
+        this.ok(`${src} ${v}% (${d}) · ${pts.length} rows`);
+      } catch (e) {
+        this.err(e instanceof Error ? e.message : String(e));
+      }
+      await sleep(every * 1000);
+    }
+  }
+}
+
+
+const RSS_HEADERS = {
+  'User-Agent': UA['User-Agent'],
+  Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*',
+};
+
+// Fetch one feed and parse it. Network errors and 5xx/429 responses are retried (3 tries); other 4xx are not.
+export async function fetchRssFeed(feed: { name?: string; url: string }, include: string[]): Promise<NewsInput[]> {
+  let lastErr: unknown = new Error('feed fetch failed');
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      if (attempt > 0) await sleep(1000 * 2 ** (attempt - 1));
+      const r = await fetch(feed.url, { headers: RSS_HEADERS, signal: AbortSignal.timeout(20000) });
+      if (!r.ok) {
+        const e = new Error(`HTTP ${r.status}`) as Error & { noRetry?: boolean };
+        if (r.status >= 400 && r.status < 500 && r.status !== 429) e.noRetry = true;
+        throw e;
+      }
+      let items = RssAdapter.parse(await r.text(), feed.name || 'rss');
+      if (include.length > 0) {
+        items = items.filter((n) =>
+          include.some((k) => `${n.title || ''} ${n.summary || ''}`.toLowerCase().includes(k)),
+        );
+      }
+      return items;
+    } catch (e) {
+      lastErr = e;
+      if ((e as { noRetry?: boolean }).noRetry) break;
+    }
+  }
+  throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
+}
+
 export function buildAdapters(hub: Hub, cfg: GatewayConfig): Record<string, Adapter> {
   const acfg = cfg.adapters || {};
   return {
@@ -1541,6 +1630,7 @@ export function buildAdapters(hub: Hub, cfg: GatewayConfig): Record<string, Adap
     ecb: new FrankfurterAdapter(hub, acfg.ecb),
     treasury: new TreasuryAdapter(hub, acfg.treasury),
     bdi: new BdiAdapter(hub, acfg.bdi),
+    fedrate: new FedRateAdapter(hub, acfg.fedrate),
     tgju: new TgjuAdapter(hub, acfg.tgju),
     exchangerate: new ExchangeRateApiAdapter(hub, acfg.exchangerate || { enabled: true }),
     financialnews: new FinancialNewsAdapter(hub, acfg.financialnews || { enabled: true }),

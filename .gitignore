@@ -6,3 +6,6 @@ node_modules/
 *.pid
 .env
 .DS_Store
+
+# local sqlite runtime files
+alx.db*

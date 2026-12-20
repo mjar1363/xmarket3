@@ -418,8 +418,12 @@ function patchDashboard(html) {
   }
   const liveAnchor = '<section id="live" class="pane" hidden>';
   if (!html.includes(liveAnchor)) throw new Error('dashboard patch anchor missing: live pane');
-  html = html.replace(liveAnchor, `${liveAnchor}\n${FOCUS_HTML}`);
-  html = html.replace('  function gwStatus(ad) {', `${FOCUS_JS}\n${REST_FALLBACK}\n  function gwStatus(ad) {`);
+  if (!html.includes('id="alxF"')) {
+    html = html.replace(liveAnchor, `${liveAnchor}\n${FOCUS_HTML}`);
+    html = html.replace('  function gwStatus(ad) {', `${FOCUS_JS}\n${REST_FALLBACK}\n  function gwStatus(ad) {`);
+  } else {
+    html = html.replace('  function gwStatus(ad) {', `${REST_FALLBACK}\n  function gwStatus(ad) {`);
+  }
   html = html.replace('ws.onopen = () => { GW.tries = 0;', 'ws.onopen = () => { restStop(); GW.tries = 0;');
   html = html.replace(
     "ws.onclose = () => { setConn('GW', GW.manualClose ? 'off' : 'err',",
@@ -433,6 +437,10 @@ writeFileSync(`${ROOT}sites/public/index.html`, dashboard);
 writeFileSync(`${ROOT}sites/public/Aluminium-Terminal-Live-FA.html`, dashboard);
 copyFileSync(`${ROOT}public/live-graph.js`, `${ROOT}sites/public/live-graph.js`);
 copyFileSync(`${ROOT}public/ai-assistant.js`, `${ROOT}sites/public/ai-assistant.js`);
+copyFileSync(`${ROOT}public/analysis-tab.js`, `${ROOT}sites/public/analysis-tab.js`);
+for (const f of ['Vazirmatn.woff2', 'favicon.ico']) {
+  if (existsSync(`${ROOT}public/${f}`)) copyFileSync(`${ROOT}public/${f}`, `${ROOT}sites/public/${f}`);
+}
 copyFileSync(`${ROOT}node_modules/cytoscape/dist/cytoscape.min.js`, `${ROOT}sites/public/vendor/cytoscape.min.js`);
 
 const recharts = `${ROOT}public/recharts-metalcharts.js`;

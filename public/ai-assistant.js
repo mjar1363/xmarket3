@@ -2130,6 +2130,49 @@
     });
     refreshResult();
   }
+  // Injects host AI tool buttons into the China prices and Insight Engine tabs.
+  function injectSectionAi(id, title, buttons) {
+    var root = document.getElementById(id);
+    if (!root) return;
+    var cardId = 'alxAiSec_' + id;
+    if (root.querySelector('#' + cardId)) return;
+    var card = document.createElement('div');
+    card.id = cardId;
+    card.className = 'alx-card alx-smart';
+    card.style.margin = '10px 0';
+    var h = document.createElement('div');
+    h.className = 'alx-ins-h';
+    var b = document.createElement('b');
+    b.textContent = title;
+    h.appendChild(b);
+    card.appendChild(h);
+    var bar = document.createElement('div');
+    bar.className = 'alx-ma-actions';
+    for (var i = 0; i < buttons.length; i++) {
+      (function (def) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = def.label;
+        if (def.primary) btn.className = 'primary';
+        btn.addEventListener('click', function () { def.run(); });
+        bar.appendChild(btn);
+      })(buttons[i]);
+    }
+    card.appendChild(bar);
+    root.insertBefore(card, root.firstChild ? root.firstChild.nextSibling : null);
+  }
+  function enhanceSections() {
+    injectSectionAi('china', 'دستیار هوشمند بازار چین', [
+      { label: 'تحلیل قیمت‌های چین با AI', primary: true, run: function () { runTask('chat', 'تحلیل هوشمند قیمت‌های تأییدشدهٔ چین', 'قیمت‌های تأییدشدهٔ شرکت‌ها و شاخص‌های چین را که در دادهٔ زمینه آمده تحلیل کن: روند قیمت آلومینا و آلومینیوم، مقایسه با شاخص‌های جهانی، محرک‌ها و پیامد آن برای بازار. فقط از داده‌های ارائه‌شده استفاده کن.'); } },
+      { label: 'خلاصهٔ روزانه', run: function () { runBrief('day'); } },
+      { label: 'نمودار هوشمند', run: function () { runViz('chart', 'نمودار هوشمند از داده‌های زنده', 'مقایسهٔ تغییر ۳۰ روزهٔ شاخص‌های متصل و مهم‌ترین یافته‌ها را به‌صورت نمودار نشان بده.'); } }
+    ]);
+    injectSectionAi('insight', 'دستیار هوشمند موتور تحلیل', [
+      { label: 'تفسیر چشم‌انداز با AI', primary: true, run: function () { runTask('chat', 'تفسیر خروجی موتور تحلیل', 'بر پایهٔ خروجی موتور تحلیل در دادهٔ زمینه (رژیم‌ها، سیگنال‌ها، پیش‌بینی‌ها، حاشیهٔ تبدیل و سناریوها) چشم‌انداز بازار، ریسک‌ها و موارد نیازمند پایش را تحلیل کن. فقط از اعداد ارائه‌شده استفاده کن.'); } },
+      { label: 'خلاصهٔ هفتگی', run: function () { runBrief('week'); } },
+      { label: 'نقشهٔ ذهنی', run: function () { runViz('mindmap', 'نقشهٔ ذهنی بازار آلومینیوم', 'تصویر کلی بازار آلومینیوم و محرک‌های اصلی آن را با داده‌های زنده و اخیر نشان بده.'); } }
+    ]);
+  }
   function enhanceMargin() {
     var root = document.getElementById('margin');
     if (!root) return;
@@ -2255,7 +2298,8 @@
     enhanceFocusRows();
     enhanceWeiRows();
     enhanceMargin();
-    setInterval(function () { enhanceNews(); enhanceFocus(); enhanceFocusRows(); enhanceWeiRows(); enhanceMargin(); }, 4000);
+    enhanceSections();
+    setInterval(function () { enhanceNews(); enhanceFocus(); enhanceFocusRows(); enhanceWeiRows(); enhanceMargin(); enhanceSections(); }, 4000);
     setInterval(function () { loadAnomalies(); enhanceMargin(); }, 60000);
   }
 
@@ -2272,6 +2316,9 @@
     explainPoint: function (key, date, id, win) { explainPoint(key, '', date, '', win || 30); },
     chart: function (prompt) { runViz('chart', 'نمودار هوشمند از داده‌های زنده', prompt || 'مقایسهٔ تغییر ۳۰ روزهٔ شاخص‌های متصل و مهم‌ترین یافته‌ها را به‌صورت نمودار نشان بده.'); },
     mindmap: function (prompt) { runViz('mindmap', 'نقشهٔ ذهنی بازار آلومینیوم', prompt || 'تصویر کلی بازار آلومینیوم و محرک‌های اصلی آن را با داده‌های زنده و اخیر نشان بده.'); },
-    summary: function () { runVizSummary(); }
+    summary: function () { runVizSummary(); },
+    brief: function (period) { runBrief(period === 'week' ? 'week' : 'day'); },
+    analyzeChina: function () { runTask('chat', 'تحلیل هوشمند قیمت‌های تأییدشدهٔ چین', 'قیمت‌های تأییدشدهٔ شرکت‌ها و شاخص‌های چین را تحلیل کن و پیامد آن برای بازار آلومینا و آلومینیوم را بگو. فقط از داده‌های ارائه‌شده استفاده کن.'); },
+    analyzeInsight: function () { runTask('chat', 'تفسیر خروجی موتور تحلیل', 'بر پایهٔ خروجی موتور تحلیل، چشم‌انداز و ریسک‌های بازار را تحلیل کن. فقط از اعداد ارائه‌شده استفاده کن.'); }
   };
 })();

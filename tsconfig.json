@@ -12,5 +12,5 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["server.ts", "src/**/*.ts", "src/**/*.tsx"]
+  "include": ["server.ts", "src/**/*.ts", "src/**/*.tsx", "test/**/*.ts"]
 }
